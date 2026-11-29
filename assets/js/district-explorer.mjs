@@ -9,6 +9,7 @@ function render(blueprint){
  district=blueprint.districts.find(d=>d.id===requested)||blueprint.districts.find(d=>d.id==="civic");
  document.title=district.name+" | District Explorer";$("district-title").textContent=district.name;$("hud-district").textContent=district.name;$("district-id").textContent=district.id;$("district-summary").textContent=descriptions[district.id]||"Explore this part of the city.";
  const center=district.polygon.reduce((sum,p)=>[sum[0]+p[0]/district.polygon.length,sum[1]+p[1]/district.polygon.length],[0,0]);position={x:center[0],y:center[1]};
+ const xs=district.polygon.map(p=>p[0]),ys=district.polygon.map(p=>p[1]);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);const pad=55;$("world").setAttribute("viewBox",(minX-pad)+" "+(minY-pad)+" "+(maxX-minX+pad*2)+" "+(maxY-minY+pad*2));
  $("world-districts").replaceChildren();
  for(const d of blueprint.districts){const poly=svg("polygon",{points:d.polygon.map(p=>p.join(",")).join(" "),fill:d.id===district.id?"#416b45":"#1b302f",stroke:d.id===district.id?"#d4bd76":"#47615a","stroke-width":d.id===district.id?5:2,opacity:d.id===district.id?1:.55});$("world-districts").append(poly);}
  $("world-routes").replaceChildren();
