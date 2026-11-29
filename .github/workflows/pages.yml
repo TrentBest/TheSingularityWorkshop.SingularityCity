@@ -54,11 +54,13 @@ jobs:
           test -s index.html
           test -s atlas.html
           test -s district.html
+          test -s building.html
           test -s concept.html
           test -s sourcebooks.html
           test -s sourcebook.html
           test -s data/sourcebooks.json
           test -s assets/js/district-explorer.mjs
+          test -s assets/js/building-explorer.mjs
           test -s assets/js/concept.mjs
           test -s assets/js/sourcebooks.mjs
           test -s assets/js/sourcebook.mjs
@@ -202,6 +204,7 @@ jobs:
           test -s .github/workflows/ciai-evidence.yml
           node --check assets/js/city.js
           node --check assets/js/district-explorer.mjs
+          node --check assets/js/building-explorer.mjs
           node --check assets/js/concept.mjs
           node --check assets/js/sourcebooks.mjs
           node --check assets/js/sourcebook.mjs
@@ -235,7 +238,7 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p _site
-          cp index.html mall.html thinking.html maps.html atlas.html district.html concept.html sourcebooks.html sourcebook.html _site/
+          cp index.html mall.html thinking.html maps.html atlas.html district.html building.html concept.html sourcebooks.html sourcebook.html _site/
           cp -R assets data docs schemas _site/
           mkdir -p _site/visualization-lab
           cp -R _visualize/samples/SoldierField/WebGpuRunner/. _site/visualization-lab/
@@ -245,11 +248,13 @@ jobs:
           test -s _site/index.html
           test -s _site/atlas.html
           test -s _site/district.html
+          test -s _site/building.html
           test -s _site/concept.html
           test -s _site/sourcebooks.html
           test -s _site/sourcebook.html
           test -s _site/data/sourcebooks.json
           test -s _site/assets/js/district-explorer.mjs
+          test -s _site/assets/js/building-explorer.mjs
           test -s _site/assets/js/concept.mjs
           test -s _site/assets/js/sourcebook.mjs
           test -s _site/mall.html
