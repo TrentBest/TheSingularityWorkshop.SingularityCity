@@ -1,0 +1,30 @@
+const blueprintUrl="data/city-blueprint.json";
+const requested=new URLSearchParams(location.search).get("district")||"civic";
+const svgNS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const svg=(name,attrs={})=>{const n=document.createElementNS(svgNS,name);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
+let district,position={x:450,y:295},keys=new Set(),last=0;
+const descriptions={workshop:"The creator district: workshops, laboratories, studios and places where new capabilities are made.",civic:"The civic heart: public institutions, gathering places, services and the everyday machinery of city life.",transit:"A junction of routes and connections. Follow the lines that make distant places reachable.",underworks:"Below the civic surface: municipal service spaces, maintenance corridors and hidden infrastructure.",waterfront:"A working edge between city and sea: harbor activity, logistics, construction and public access."};
+function render(blueprint){
+ district=blueprint.districts.find(d=>d.id===requested)||blueprint.districts.find(d=>d.id==="civic");
+ document.title=district.name+" | District Explorer";$("district-title").textContent=district.name;$("hud-district").textContent=district.name;$("district-id").textContent=district.id;$("district-summary").textContent=descriptions[district.id]||"Explore this part of the city.";
+ const center=district.polygon.reduce((sum,p)=>[sum[0]+p[0]/district.polygon.length,sum[1]+p[1]/district.polygon.length],[0,0]);position={x:center[0],y:center[1]};
+ $("world-districts").replaceChildren();
+ for(const d of blueprint.districts){const poly=svg("polygon",{points:d.polygon.map(p=>p.join(",")).join(" "),fill:d.id===district.id?"#416b45":"#1b302f",stroke:d.id===district.id?"#d4bd76":"#47615a","stroke-width":d.id===district.id?5:2,opacity:d.id===district.id?1:.55});$("world-districts").append(poly);}
+ $("world-routes").replaceChildren();
+ for(const route of blueprint.routes){const points=route.points.map(p=>p.join(",")).join(" ");$("world-routes").append(svg("polyline",{points,fill:"none",stroke:"#8d8a70","stroke-width":route.kind==="transit"?15:10,"stroke-linecap":"square",opacity:.75}));$("world-routes").append(svg("polyline",{points,fill:"none",stroke:"#d2c79c","stroke-width":2,"stroke-dasharray":"8 10",opacity:.7}));}
+ $("world-buildings").replaceChildren();const g=district.parcelGrid;
+ for(let row=0;row<g.rows;row++)for(let col=0;col<g.columns;col++){const seed=(blueprint.generation.seed+row*13+col*7+district.id.length*19)%100;if(seed/100>g.occupancy)continue;const x=g.origin[0]+col*(g.width+g.gap),y=g.origin[1]+row*(g.height+g.gap),w=g.width,h=g.height;const building=svg("g");building.append(svg("rect",{x,y,width:w,height:h,fill:"#9a8d67",stroke:"#d9c58c","stroke-width":2,rx:2}));building.append(svg("rect",{x:x+5,y:y+5,width:w-10,height:h-10,fill:"#5d6c58",stroke:"#334b40","stroke-width":2}));$("world-buildings").append(building);}
+ $("world-decor").replaceChildren();
+ for(let i=0;i<32;i++){const x=(i*137+district.id.length*41)%880+10,y=(i*83+district.id.length*67)%570+10;if(Math.abs(x-position.x)<55&&Math.abs(y-position.y)<55)continue;$("world-decor").append(svg("circle",{cx:x,cy:y,r:i%4===0?8:4,fill:i%4===0?"#3c8050":"#6e9650",stroke:"#a1b96a","stroke-width":1}));}
+ drawPlayer();updateHud();
+}
+function drawPlayer(){const root=$("world-player");root.replaceChildren();const g=svg("g",{transform:"translate("+position.x+" "+position.y+")","aria-label":"Player"});g.append(svg("ellipse",{cx:0,cy:10,rx:13,ry:6,fill:"#101a18",opacity:.5}));g.append(svg("rect",{x:-9,y:-12,width:18,height:20,fill:"#315d9a",stroke:"#c5d5eb","stroke-width":2,rx:2}));g.append(svg("rect",{x:-7,y:-21,width:14,height:12,fill:"#d8b78a",stroke:"#473c31","stroke-width":2,rx:2}));g.append(svg("rect",{x:-8,y:-23,width:16,height:6,fill:"#6b4c2c"}));g.append(svg("rect",{x:-10,y:6,width:7,height:9,fill:"#57432d"}));g.append(svg("rect",{x:3,y:6,width:7,height:9,fill:"#57432d"}));root.append(g);}
+function updateHud(){$("hud-position").textContent=Math.round(position.x)+", "+Math.round(position.y);$("district-coordinates").textContent=Math.round(position.x)+" / "+Math.round(position.y);}
+function move(dt){const speed=125*dt;let dx=0,dy=0;if(keys.has("ArrowLeft")||keys.has("a"))dx--;if(keys.has("ArrowRight")||keys.has("d"))dx++;if(keys.has("ArrowUp")||keys.has("w"))dy--;if(keys.has("ArrowDown")||keys.has("s"))dy++;if(dx&&dy){dx*=.707;dy*=.707;}position.x=Math.max(12,Math.min(888,position.x+dx*speed));position.y=Math.max(12,Math.min(578,position.y+dy*speed));drawPlayer();updateHud();}
+function loop(time){const dt=Math.min(.05,(time-last)/1000||0);last=time;move(dt);requestAnimationFrame(loop);}
+window.addEventListener("keydown",event=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(event.key))event.preventDefault();keys.add(event.key);if(event.key==="Enter")$("district-summary").textContent="You are exploring "+district.name+". Landmark interactions will be connected to City place identities in the next slice.";});
+window.addEventListener("keyup",event=>keys.delete(event.key));window.addEventListener("blur",()=>keys.clear());
+document.querySelectorAll("[data-move]").forEach(button=>{const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[button.dataset.move];button.addEventListener("pointerdown",event=>{event.preventDefault();keys.add(key);});for(const type of ["pointerup","pointercancel","pointerleave"])button.addEventListener(type,()=>keys.delete(key));});
+$("atlas-return").addEventListener("click",()=>location.href="atlas.html");
+fetch(blueprintUrl).then(r=>{if(!r.ok)throw new Error("City blueprint unavailable");return r.json();}).then(render).then(()=>requestAnimationFrame(loop)).catch(error=>{$("district-title").textContent="District unavailable";$("district-summary").textContent=error.message;});
