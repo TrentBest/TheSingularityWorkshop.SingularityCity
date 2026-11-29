@@ -228,14 +228,14 @@ function renderBlueprint(blueprint) {
   districtBlueprint=blueprint;
   for(const district of blueprint.districts) {
     const polygon=svg("polygon",{points:district.polygon.map(point=>point.join(",")).join(" "),class:"district-shape "+district.className,"data-district":district.id,tabindex:"0",role:"button","aria-label":"Select "+district.name});
-    polygon.addEventListener("click",()=>{window.location.href="atlas.html";});
+    polygon.addEventListener("click",()=>selectDistrict(district.id));
     polygon.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectDistrict(district.id);}});
     districts?.append(polygon);
     const center=district.polygon.reduce((sum,point)=>[sum[0]+point[0]/district.polygon.length,sum[1]+point[1]/district.polygon.length],[0,0]);
     const label=svg("text",{x:center[0],y:center[1],class:"map-label","text-anchor":"middle"});
     label.textContent=district.name.toUpperCase();
     label.setAttribute("data-district-label",district.id);
-    label.addEventListener("click",()=>{window.location.href="atlas.html";});
+    label.addEventListener("click",()=>selectDistrict(district.id));
     labels?.append(label);
     for(const parcel of generateParcels(district,blueprint.generation.seed)) {
       allParcels.push(parcel);
