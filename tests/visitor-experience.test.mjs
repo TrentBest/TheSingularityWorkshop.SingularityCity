@@ -21,7 +21,7 @@ test("nested building reader renders authored floors and room identities",async(
  const html=await read("building.html"),reader=await read("assets/js/building-explorer.mjs"),model=await json("data/districts/civic-quarter.json");
  assert.match(html,/building-explorer\\.mjs/);assert.match(reader,/data\\/districts\\/civic-quarter\\.json/);
  for(const building of model.buildings)for(const room of building.rooms){assert.ok(reader.includes("room.name"));assert.ok(room.id.startsWith("civic-room-"));}
- assert.match(reader,/Floor /);assert.match(reader,/room geometry is an illustrative layout/);
+ assert.match(reader,/Floor /);assert.match(reader,/Room geometry is an illustrative layout/);
 });
 test("system cards resolve to concept pages and sourcebook readers load authored sources",async()=>{
  const city=await read("assets/js/city.js"),concept=await read("concept.html"),reader=await read("sourcebook.html"),readerJs=await read("assets/js/sourcebook.mjs"),books=await json("data/sourcebooks.json");
