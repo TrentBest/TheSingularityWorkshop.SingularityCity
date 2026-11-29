@@ -191,3 +191,7 @@ body.mode-renderer .district-experience{border-color:var(--cyan)}
 .hyper-visualization-caption a{font:10px 'DM Mono',monospace;color:var(--cyan);text-decoration:none}
 .hyper-visualization-caption a:hover{text-decoration:underline}
 @media(max-width:700px){.hyper-visualization{padding:12px}.hyper-visualization-frame iframe{height:1280px}.hyper-visualization-caption{align-items:flex-start;flex-direction:column}}
+
+/* Atlas and visitor-facing concept entrances. */
+.atlas-open-link{font:10px 'DM Mono',monospace;letter-spacing:.1em;color:var(--cyan);border:1px solid #3b6478;padding:9px 12px;white-space:nowrap}.atlas-open-link:hover{background:#123247}.sourcebook-prompt{margin:18px 0 0;color:var(--muted);font-size:12px}.sourcebook-prompt a{color:var(--cyan)}
+@media(max-width:700px){.map-head{flex-wrap:wrap}.atlas-open-link{order:3}}
