@@ -1,0 +1,85 @@
+{
+  "schema": "singularity-city.sourcebooks.v1",
+  "books": [
+    {
+      "id": "nonplayer-characters",
+      "title": "Nonplayer Characters",
+      "descriptor": "docs/books/nonplayer-characters.book.json",
+      "source": "docs/books/nonplayer-characters.md",
+      "cover": "docs/books/covers/nonplayer-characters.svg",
+      "summary": "People, identity, agency, relationships and everyday life."
+    },
+    {
+      "id": "thieves-and-shadow-work",
+      "title": "Thieves & Shadow Work",
+      "descriptor": "docs/books/thieves-and-shadow-work.book.json",
+      "source": "docs/books/thieves-and-shadow-work.md",
+      "cover": "docs/books/covers/thieves-and-shadow-work.svg",
+      "summary": "Characters who live between the rules—and the consequences their choices create."
+    },
+    {
+      "id": "urban-underworld",
+      "title": "The Urban Underworld",
+      "descriptor": "docs/books/urban-underworld.book.json",
+      "source": "docs/books/urban-underworld.md",
+      "cover": "docs/books/covers/urban-underworld.svg",
+      "summary": "Crews, informal networks, disputed property and the hidden life of a city."
+    },
+    {
+      "id": "law-enforcement-and-public-safety",
+      "title": "Law Enforcement & Public Safety",
+      "descriptor": "docs/books/law-enforcement-and-public-safety.book.json",
+      "source": "docs/books/law-enforcement-and-public-safety.md",
+      "cover": "docs/books/covers/law-enforcement-and-public-safety.svg",
+      "summary": "Public safety, jurisdiction, evidence, response, rights and oversight."
+    },
+    {
+      "id": "justice-courts-and-restitution",
+      "title": "Justice, Courts & Restitution",
+      "descriptor": "docs/books/justice-courts-and-restitution.book.json",
+      "source": "docs/books/justice-courts-and-restitution.md",
+      "cover": "docs/books/covers/justice-courts-and-restitution.svg",
+      "summary": "Due process, findings, remedies, appeals and restorative justice."
+    },
+    {
+      "id": "governance-and-civic-administration",
+      "title": "Governance & Civic Administration",
+      "descriptor": "docs/books/governance-and-civic-administration.book.json",
+      "source": "docs/books/governance-and-civic-administration.md",
+      "cover": "docs/books/covers/governance-and-civic-administration.svg",
+      "summary": "Institutions, offices, jurisdictions, services, budgets and accountability."
+    },
+    {
+      "id": "politics-power-and-public-will",
+      "title": "Politics, Power & Public Will",
+      "descriptor": "docs/books/politics-power-and-public-will.book.json",
+      "source": "docs/books/politics-power-and-public-will.md",
+      "cover": "docs/books/covers/politics-power-and-public-will.svg",
+      "summary": "Political actors, factions, elections, representation and legitimacy."
+    },
+    {
+      "id": "elections-and-player-participation",
+      "title": "Elections & Player Participation",
+      "descriptor": "docs/books/elections-and-player-participation.book.json",
+      "source": "docs/books/elections-and-player-participation.md",
+      "cover": "docs/books/covers/elections-and-player-participation.svg",
+      "summary": "Voting, campaigns, ballot privacy, counts, disputes and appeals."
+    },
+    {
+      "id": "vigilantes-and-civic-justice",
+      "title": "Vigilantes & Civic Justice",
+      "descriptor": "docs/books/vigilantes-and-civic-justice.book.json",
+      "source": "docs/books/vigilantes-and-civic-justice.md",
+      "cover": "docs/books/covers/vigilantes-and-civic-justice.svg",
+      "summary": "Self-appointed protectors, community response, harm and accountability."
+    },
+    {
+      "id": "villains-and-antagonists",
+      "title": "Villains & Antagonists",
+      "descriptor": "docs/books/villains-and-antagonists.book.json",
+      "source": "docs/books/villains-and-antagonists.md",
+      "cover": "docs/books/covers/villains-and-antagonists.svg",
+      "summary": "Antagonist motives, capabilities, organizations, narratives and consequences."
+    }
+  ]
+}
