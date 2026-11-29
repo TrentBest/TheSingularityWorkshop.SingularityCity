@@ -2,6 +2,7 @@ const escapeHtml=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&l
 let currentBook,catalogue;
 function resolveMarkdownUrl(url){
  const resolved=new URL(url,new URL(currentBook.source,location.href));
+ if(resolved.protocol!=="http:"&&resolved.protocol!=="https:")return "#";
  const linkedBook=catalogue.books.find(book=>new URL(book.source,location.href).pathname===resolved.pathname);
  if(linkedBook)return "sourcebook.html?book="+encodeURIComponent(linkedBook.id);
  return resolved.href;
