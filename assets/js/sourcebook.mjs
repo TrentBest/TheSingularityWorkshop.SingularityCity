@@ -4,7 +4,7 @@ function inlineMarkdown(raw){
  value=value.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img alt="$1" src="$2">');
  value=value.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_match,label,url)=>{const safe=/^(https?:|\.\.?\/|#)/i.test(url)?url:"#";return '<a href="'+safe+'">'+label+'</a>';});
  value=value.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
- value=value.replace(/&#96;([^&#]+)&#96;/g,"<code>$1</code>");
+ value=value.replace(/\\x60([^\\x60]+)\\x60/g,"<code>$1</code>");
  return value;
 }
 function renderMarkdown(source){
