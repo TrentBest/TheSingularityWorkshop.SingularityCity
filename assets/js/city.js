@@ -7,6 +7,7 @@ const terrainUrl = new URL("../../data/terrain/city-terrain.json", import.meta.u
 const mapLayersUrl = new URL("../../data/map-layers.json", import.meta.url);
 const svgNamespace = "http://www.w3.org/2000/svg";
 const dialog = document.querySelector("#entry-dialog");
+document.querySelector(".map-canvas")?.addEventListener("click",event=>{if(event.target.closest("button,a,[data-district],[data-place],[data-parcel]"))return;if(event.target.closest(".map-layer-toolbar,.map-legend"))return;window.location.href="atlas.html";});
 let places = new Map();
 let selected = null;
 let selectedDistrictId = null;
@@ -256,7 +257,7 @@ function renderSystems(catalog) {
   grid.replaceChildren();
   for(const system of catalog.systems) {
     const link=document.createElement("a");
-    link.href="docs/CIVIL_SYSTEMS_AND_CITY_THEORY.md#"+system.theoryAnchor;
+    link.href="concept.html?system="+encodeURIComponent(system.id);
     link.className="system-card";
     const code=document.createElement("b"); code.textContent=system.domain.toUpperCase(); link.append(code);
     const title=document.createElement("strong"); title.textContent=system.title; link.append(title);
