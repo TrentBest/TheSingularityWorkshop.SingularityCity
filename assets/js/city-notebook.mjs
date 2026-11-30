@@ -29,7 +29,7 @@ function render(){
   item.append(title,date);history.append(item);
  }
  if(notebook.lastPlaceId&&catalog.places.some(p=>p.id===notebook.lastPlaceId))select.value=notebook.lastPlaceId;
- note.value=notebook.notes[select.value]||"";
+ note.value=notebook.notes[select.value]?.text||"";
 }
 function recordVisit(){
  const placeId=select.value;if(!catalog.places.some(p=>p.id===placeId))return;
