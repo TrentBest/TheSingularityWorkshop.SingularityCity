@@ -6,7 +6,7 @@ const status=$("notebook-status"),select=$("notebook-place"),note=$("notebook-no
 let catalog,notebook;
 function emptyNotebook(){return {schema,revision:0,updatedAt:null,lastPlaceId:null,visits:[],notes:{}};}
 function validNotebook(value){
- return value&&value.schema===schema&&Number.isInteger(value.revision)&&value.revision>=0&&Array.isArray(value.visits)&&value.notes&&typeof value.notes==="object"&&!Array.isArray(value.notes);
+ return value&&value.schema===schema&&Number.isInteger(value.revision)&&value.revision>=0&&(value.updatedAt===null||typeof value.updatedAt==="string")&&(value.lastPlaceId===null||typeof value.lastPlaceId==="string")&&Array.isArray(value.visits)&&value.visits.length<=100&&value.visits.every(item=>item&&typeof item.placeId==="string"&&typeof item.visitedAt==="string")&&value.notes&&typeof value.notes==="object"&&!Array.isArray(value.notes)&&Object.entries(value.notes).every(([id,item])=>/^[a-z0-9][a-z0-9-]*$/.test(id)&&item&&typeof item.text==="string"&&item.text.length<=2000&&typeof item.updatedAt==="string");
 }
 function loadNotebook(){
  try{const raw=localStorage.getItem(storageKey);if(!raw)return emptyNotebook();const parsed=JSON.parse(raw);return validNotebook(parsed)?parsed:emptyNotebook();}
