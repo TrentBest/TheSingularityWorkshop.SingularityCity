@@ -65,6 +65,9 @@ jobs:
           test -s assets/js/sourcebooks.mjs
           test -s assets/js/sourcebook.mjs
           test -s tests/visitor-experience.test.mjs
+          test -s assets/js/city-notebook.mjs
+          test -s tests/city-notebook-contract.test.mjs
+          test -s docs/PERSISTENCE_AND_WORLD_CONTINUITY.md
           test -s mall.html
           test -s assets/css/mall.css
           test -s assets/js/mall.mjs
@@ -209,6 +212,8 @@ jobs:
           node --check assets/js/sourcebooks.mjs
           node --check assets/js/sourcebook.mjs
           node tests/visitor-experience.test.mjs
+          node --check assets/js/city-notebook.mjs
+          node tests/city-notebook-contract.test.mjs
           node --check assets/js/proof-review.mjs
           node --check assets/js/mall.mjs
           node tests/proof-review-contract.test.mjs
