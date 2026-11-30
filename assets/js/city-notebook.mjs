@@ -55,6 +55,7 @@ async function start(){
   notebook=loadNotebook();
   for(const place of catalog.places){const option=document.createElement("option");option.value=place.id;option.textContent=place.title+" · "+place.district;select.append(option);}
   select.addEventListener("change",()=>{note.value=notebook.notes[select.value]?.text||"";});
+  document.addEventListener("city:place-selected",event=>{const id=event.detail?.placeId;if(!catalog.places.some(place=>place.id===id))return;select.value=id;note.value=notebook.notes[id]?.text||"";status.textContent="Map selection linked · "+catalog.places.find(place=>place.id===id).title;});
   $("notebook-visit").addEventListener("click",recordVisit);
   $("notebook-save-note").addEventListener("click",saveNote);
   $("notebook-export").addEventListener("click",exportNotebook);
