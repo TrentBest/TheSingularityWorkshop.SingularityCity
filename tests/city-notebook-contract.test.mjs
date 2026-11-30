@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 const read=path=>readFile(new URL("../"+path,import.meta.url),"utf8");
 test("City Notebook is an explicitly local, versioned visitor continuity surface",async()=>{
- const html=await read("index.html"),module=await read("assets/js/city-notebook.mjs"),doc=await read("docs/PERSISTENCE_AND_WORLD_CONTINUITY.md");
+ const html=await read("index.html"),module=await read("assets/js/city-notebook.mjs"),city=await read("assets/js/city.js"),doc=await read("docs/PERSISTENCE_AND_WORLD_CONTINUITY.md");
  const catalog=JSON.parse(await read("data/places.json"));
  for(const id of ["notebook-place","notebook-note","notebook-visit","notebook-save-note","notebook-export","notebook-history","notebook-status"])assert.ok(html.includes('id="'+id+'"'),id);
  assert.ok(html.includes("city-notebook.mjs"));
@@ -12,6 +12,8 @@ test("City Notebook is an explicitly local, versioned visitor continuity surface
  assert.ok(module.includes("singularity-city.catalog.v1"));
  assert.ok(module.includes("slice(0,100)"));
  assert.ok(module.includes("2,000 characters"));
+ assert.ok(module.includes("city:place-selected"));
+ assert.ok(city.includes('new CustomEvent("city:place-selected"'));
  assert.equal(catalog.places.length,6);
  for(const place of catalog.places)assert.ok(module.includes("catalog.places"));
  assert.ok(doc.includes("does not identify the visitor"));
