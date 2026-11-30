@@ -337,6 +337,7 @@ function selectPlace(id) {
   text("#entry-description",p.detail); text("#entry-action",p.action+"  ↗");
   renderProvenance(p);
   document.querySelectorAll("[data-place]").forEach(n=>n.classList.toggle("selected",n.dataset.place===id));
+  document.dispatchEvent(new CustomEvent("city:place-selected",{detail:{placeId:id}}));
 }
 
 function renderConnectedDistrict(model) {
