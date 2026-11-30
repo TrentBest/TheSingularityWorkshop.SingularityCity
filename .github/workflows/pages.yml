@@ -68,6 +68,7 @@ jobs:
           test -s assets/js/city-notebook.mjs
           test -s tests/city-notebook-contract.test.mjs
           test -s docs/PERSISTENCE_AND_WORLD_CONTINUITY.md
+          test -s schemas/visitor-notebook.schema.json
           test -s mall.html
           test -s assets/css/mall.css
           test -s assets/js/mall.mjs
