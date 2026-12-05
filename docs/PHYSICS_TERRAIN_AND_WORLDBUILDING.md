@@ -85,10 +85,14 @@ The payload carries stable region/dataset/revision IDs; coordinate-frame ID; lin
 
 The included 2×2×2 sample is a synthetic contract fixture only, not generated geology or a Tacoma-aligned dataset.
 
-## City-derived slope interpretation (first analytical layer)
+## City-derived slope interpretation (implemented)
 
 City's pure, renderer-independent `assets/js/terrain-interpretation.mjs` computes a slope angle at each imported elevation sample. It requires explicit metre spacing and the declared row order; it uses central differences internally and one-sided differences at grid boundaries.
 
 The output is a separate `singularity-city.terrain-slope.v1` dataset retaining source dataset identity and provenance, method/version and degree units. It never mutates Physics elevations.
 
-This is descriptive geometry—not geological classification, drainage prediction, buildability verdict, road-grade certification or engineering analysis. No suitability thresholds are invented. Analytical tests cover flat terrain, a plane with known X/Y gradients, anisotropic spacing and invalid-input rejection. Next: expose the derived field as a labelled optional map layer, then add richer interpretations only when their inputs and assumptions are declared.
+The slope is now rendered as a separate, initially hidden map layer through `assets/js/physics-terrain-overlay.mjs`, with its own accessible toggle, source-aware status readout, degree-valued cell metadata and a 0°–90° visual legend. It is derived from the imported Physics snapshot; it does not replace or recolor the source elevation layer.
+
+This is descriptive geometry—not geological classification, drainage prediction, buildability verdict, road-grade certification or engineering analysis. No suitability thresholds are invented. Analytical tests cover flat terrain, a plane with known X/Y gradients, anisotropic spacing and invalid-input rejection. Snapshot tests additionally verify a complete finite slope projection from the checked-in 24×18 Physics export without changing its source samples.
+
+**Next terrain gate:** establish a formally declared transform between Physics' local east/north metre frame and a City-owned spatial frame before attempting to align this sample with civic geography. The current snapshot is not georeferenced; do not overlay it onto Greenhollow, Tacoma or any other real or authored map as though the coordinate spaces already match.
