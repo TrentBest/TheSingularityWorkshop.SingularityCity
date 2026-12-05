@@ -17,11 +17,11 @@
   "dependencies": [
     {
       "repository": "TrentBest/TheSingularityWorkshop.Visualize",
-      "capability": "source-owned WebGPU runner and rendering-policy fixture consumed by the City Pages verification pipeline"
+      "capability": "Visualize WebGPU runner for City Pages"
     },
     {
       "repository": "TrentBest/TheSingularityWorkshop.CiAi",
-      "capability": "pinned Pages artifact deployer and repository/progress contract validation"
+      "capability": "CiAi Pages deployer and contract validator"
     }
   ],
   "extensions": [],
