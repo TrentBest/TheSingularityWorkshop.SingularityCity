@@ -1,0 +1,34 @@
+# Singularity City Pages experience
+
+**Purpose:** publish City as a navigable spatial institution in the Workshop universe. City is not a decorative map or a launcher menu: its authoritative domain is place identity, geography, districts, parcels, structures, routes, civic state, services, and the entrances through which visitors discover independently owned Experiences.
+
+## Authority boundaries
+
+- City owns spatial/civic identities, city-level relationships, visitor navigation, and City-owned records.
+- Physics owns terrain generation and physical evolution; City consumes versioned outputs and preserves spatial identity/provenance.
+- Economy owns economic vocabulary and transaction/settlement semantics; City may present places and fixtures without claiming payment or production commerce.
+- Renderer and Visualize own representation and visual output; City owns the spatial data being represented.
+- StoryBuilder owns authored narrative canon, chronology, claims, and provenance; City does not convert a fixture or visitor notebook into canon.
+- CiAi owns CI evidence and the reusable Pages deployment boundary.
+
+The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner for a bounded visitor lab. That source checkout is an explicit build relationship, not a claim that City owns or duplicates the renderer.
+
+## Build and publication
+
+- Pushes and pull requests targeting `development` validate the static City experience and its source-backed tests.
+- The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, and CiAi repository/progress declarations.
+- CiAi validates the repository manifest and weighted progress declaration.
+- Publication requires a manual `workflow_dispatch` on `development` with explicit `deploy=true`.
+- The deploy job calls CiAi's reusable workflow pinned to `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`.
+
+A successful artifact build does not prove that a public deployment succeeded or that every City service, persistence path, resident, or Experience integration is implemented. The City Notebook remains browser-local unless a separately verified host persistence contract is active.
+
+## CiAi declarations
+
+The repository manifest records the Visualize runner as a Pages build dependency and CiAi as the pinned deployment/validation dependency. Physics, Economy, StoryBuilder, and destination Experiences remain domain relationships unless a source-backed build contract establishes otherwise.
+
+The progress declaration leaves workstream completion unassessed. It does not infer percentages from the number of pages, fixtures, schemas, or documentation files.
+
+## Local verification
+
+The Pages workflow's static validation and Node test commands are the authoritative reproducible path for the current visitor artifact. See `.github/workflows/pages.yml` and the City-specific architecture/model documentation for the exact source and test boundaries.
