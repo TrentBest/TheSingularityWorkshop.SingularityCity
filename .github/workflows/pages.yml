@@ -196,6 +196,9 @@ jobs:
           test -s docs/CIVIC_QUARTER_VERTICAL_SLICE.md
           test -s docs/MAPS_AS_CITY_DATA.md
           test -s docs/CITY_BUILDER_AND_FIRST_PERSON_EXPERIENCE.md
+          test -s docs/MASSIVE_WORLD_SIMULATION_ARCHITECTURE.md
+          test -s docs/PLAYER_EXPERIENCES_AND_FSM_USERIO.md
+          test -s tests/world-experience-architecture.test.mjs
           test -s schemas/city-systems.schema.json
           test -s schemas/city-blueprint.schema.json
           test -s schemas/source-observation.schema.json
@@ -252,6 +255,7 @@ jobs:
           node --check assets/js/spatial-transform.mjs
           node tests/spatial-transform.test.mjs
           node --test tests/physics-terrain-overlay.test.mjs tests/physics-terrain-snapshot.test.mjs
+          node tests/world-experience-architecture.test.mjs
       - name: Assemble the public City experience
         run: |
           set -euxo pipefail
