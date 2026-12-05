@@ -96,3 +96,12 @@ The slope is now rendered as a separate, initially hidden map layer through `ass
 This is descriptive geometry—not geological classification, drainage prediction, buildability verdict, road-grade certification or engineering analysis. No suitability thresholds are invented. Analytical tests cover flat terrain, a plane with known X/Y gradients, anisotropic spacing and invalid-input rejection. Snapshot tests additionally verify a complete finite slope projection from the checked-in 24×18 Physics export without changing its source samples.
 
 **Next terrain gate:** establish a formally declared transform between Physics' local east/north metre frame and a City-owned spatial frame before attempting to align this sample with civic geography. The current snapshot is not georeferenced; do not overlay it onto Greenhollow, Tacoma or any other real or authored map as though the coordinate spaces already match.
+
+
+## Explicit City spatial transform contract (implemented; no georeference assigned)
+
+City now has a pure transform utility at `assets/js/spatial-transform.mjs`. Its `singularity-city.spatial-transform.v1` envelope requires a stable transform ID/version, distinct named source and target frame identities, explicit units for both frames, a finite 2×2 affine matrix, and a finite target-frame translation. The matrix is explicit—including any rotation, reflection, scale or unit conversion—and must be invertible.
+
+`transformSpatialPoint` maps a finite point from the declared source frame to the target frame without mutating the input. `invertSpatialTransform` constructs the algebraic inverse and swaps frame identities/units. Neither function guesses an origin, projection, scale, axis mapping, geodetic datum or georeference. Callers must bind the transform to the actual producer and consumer frames; a frame ID is not itself a transform.
+
+The contract has analytical tests for rotation, scale, translation, explicit metre-to-millimetre conversion, inverse round-trip precision, input immutability and invalid/singular transforms. The test matrix is synthetic contract evidence only. **No transform has been assigned to the current Physics snapshot**, and it remains unaligned with Greenhollow, Tacoma or any other City geography until an authoritative transform and target-frame identity are supplied.
