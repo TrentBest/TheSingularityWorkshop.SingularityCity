@@ -1,0 +1,51 @@
+# Genesis Arrival and Shared City Manifestations
+
+## Visitor experience
+
+The City front door begins with a silent, full-screen progression: untouched landscape, founding settlement, infrastructure, dense urban growth, and the present/future city. The sequence is a visual explanation of a place becoming a civilization. It should not introduce narration, marketing copy, controls or a menu before the world has had time to emerge. A discreet skip control is available for returning visitors and accessibility.
+
+At the end, the visitor chooses a way to inhabit the same place:
+
+- **First person:** WASD/arrow-key movement, mouse look, direct spatial inspection.
+- **Isometric:** click-to-move, click-to-inspect, readable overview and destination selection.
+
+The initial browser proof uses the synthetic Civic Quarter as a shared fixture. The two views are separate manifestations, not separate world models. They must resolve the same City entity IDs and coordinate frame. The isometric proof is a lightweight browser presentation, not a substitute for the full production observer/renderer pipeline.
+
+## Engineering-driven urban growth
+
+The opening sequence is not a collection of unrelated skyline illustrations. Its generated settlement must be explainable from explicit inputs and constraints:
+
+1. Terrain, slope, water, flood exposure, soil/ecological constraints and resource access.
+2. A founding site chosen against those constraints.
+3. Population, food, water, shelter, sanitation and material supply needs.
+4. Street and transit connectivity, parcel access and service capacity.
+5. Building use, floor area, occupancy, construction capacity and utility demand.
+6. Energy, water, waste, mobility and public-service networks.
+7. Density and vertical growth only where land, access, structure, services and demand permit it.
+
+Each generated entity should retain stable identity, purpose, dependencies, inputs, provenance and the rule or decision that produced it. A road is not placed solely because it looks attractive; it connects places and enables movement. A building is not a decorative mesh; it provides a declared function and consumes/depends on services. Density is a consequence of the model, not an artist's slider.
+
+The current Genesis browser animation is a deterministic, authored visual proof of this progression. It is not yet a validated urban-growth simulator, a real population model, or a live connection to City domain simulation. The fixture must remain labelled synthetic until the authoritative generation and simulation systems actually drive it.
+
+## Ownership and runtime
+
+- **City** owns place identity, terrain/spatial references, settlement structure, districts, parcels, streets, buildings, civic relationships and world-specific scenario data.
+- **Physics** owns physical terrain and physical simulation; City consumes validated outputs.
+- **Economy and civic domains** own their authoritative state and constraints.
+- **Renderer** selects observer-relative representation and computational detail.
+- **Visualize** executes presentation work through its selected backend. The current CPU/SVG and browser WebGPU proofs are not a production city renderer.
+- **FSM_API / FSM_COS** provide state and composition foundations; neither makes the City model itself authoritative.
+- **WebApp** provides browser discovery, distribution and browser capabilities.
+- **AnyApp** provides desktop execution, local services, persistence and delegated computation.
+- **MyVR** provides VR device presentation, pose/input and immersive interaction.
+
+One Experience identity and one City world revision may be manifested through browser, desktop and VR. Each manifestation owns its device-specific camera, input, audio/haptics and lifecycle, while domain events return through bounded host authorization. MyVR is not a separate City simulation, and the browser is not a reduced source of truth. Quest support depends on a real WebXR/OpenXR/native adapter and capability validation; this static Pages proof does not claim Quest deployment.
+
+## Evidence ladder
+
+- **Current:** synthetic district data, deterministic canvas time-lapse, browser WebGL first-person fixture, and isometric click-to-move fixture.
+- **Next:** replace the illustrative Genesis growth with a deterministic City-owned settlement model whose output can be inspected and replayed; make both navigation modes consume the same world coordinates and stable identities.
+- **Then:** connect authoritative time, resident/service demand, construction, utilities, mobility and ecological processes; stream observer-relative representations through Renderer and Visualize.
+- **Later:** package the same Experience identity for WebApp, AnyApp and MyVR; validate desktop and Quest capability combinations and synchronized bounded interactions.
+
+Never describe a browser canvas or a synthetic fixture as a live simulation, surveyed city, hardware-verified GPU renderer or Quest-ready application without corresponding evidence.
