@@ -5,6 +5,7 @@ const skip=document.querySelector("#skip-genesis");
 const duration=26000;
 const start=performance.now();
 let finished=false,frame=0;
+document.body.classList.add("genesis-playing");
 const rand=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const buildings=Array.from({length:760},(_,i)=>{const gx=(i%38)-19,gz=Math.floor(i/38)-10;const jitter=(rand(i+4)-.5)*.58;const x=gx*.041+jitter,z=gz*.061+(rand(i+81)-.5)*.035;const dist=Math.hypot(x*.8,z+0.18);const height=2.5+rand(i+200)*11+Math.max(0,1-dist)*13;const phase=Math.min(.99,.19+dist*.21+rand(i+300)*.21);return{x,z,height,phase,w:.012+rand(i+400)*.008,color:rand(i+500)}});
 function resize(){const d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
@@ -32,7 +33,7 @@ if(progress>.55){const a=Math.min(1,(progress-.55)*2);ctx.globalAlpha=a;ctx.stro
 const haze=ctx.createLinearGradient(0,horizon,0,horizon+h*.24);haze.addColorStop(0,"rgba(202,219,210,.28)");haze.addColorStop(1,"rgba(202,219,210,0)");ctx.fillStyle=haze;ctx.fillRect(0,horizon,w,h*.24);
 }
 function render(now){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h){requestAnimationFrame(render);return}if(canvas.width!==Math.round(w*Math.min(devicePixelRatio||1,2)))resize();const elapsed=finished?duration:now-start;const t=Math.min(1,elapsed/duration);ctx.clearRect(0,0,w,h);drawNature(w,h,t);if(t>.12){ctx.save();ctx.globalAlpha=Math.min(1,(t-.12)*2.6);drawCity(w,h,t);ctx.restore()}
-if(t>=1&&!finished){finished=true;chooser.hidden=false;skip.hidden=true;canvas.setAttribute("aria-label","The city has reached its present-day state. Choose a way to enter.");}
+if(t>=1&&!finished){finished=true;chooser.hidden=false;skip.hidden=true;document.body.classList.remove("genesis-playing");canvas.setAttribute("aria-label","The city has reached its present-day state. Choose a way to enter.");}
 frame=requestAnimationFrame(render)}
-skip.addEventListener("click",()=>{if(!finished){finished=true;chooser.hidden=false;skip.hidden=true;drawNature(canvas.clientWidth,canvas.clientHeight,1);drawCity(canvas.clientWidth,canvas.clientHeight,1)}});
+skip.addEventListener("click",()=>{if(!finished){finished=true;chooser.hidden=false;skip.hidden=true;document.body.classList.remove("genesis-playing");drawNature(canvas.clientWidth,canvas.clientHeight,1);drawCity(canvas.clientWidth,canvas.clientHeight,1)}});
 window.addEventListener("resize",resize);resize();canvas.setAttribute("aria-label","A silent time-lapse from untouched nature through settlement growth to a dense futuristic city");requestAnimationFrame(render);
