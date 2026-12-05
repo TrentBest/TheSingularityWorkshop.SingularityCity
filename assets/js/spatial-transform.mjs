@@ -53,10 +53,11 @@ export function transformSpatialPoint(point, transform) {
   const valid = validateSpatialTransform(transform);
   const [a, b, c, d] = valid.matrix;
   const [tx, ty] = valid.translation;
-  return Object.freeze({
-    x: a * point.x + b * point.y + tx,
-    y: c * point.x + d * point.y + ty
-  });
+  const x = a * point.x + b * point.y + tx;
+  const y = c * point.x + d * point.y + ty;
+  if (!Number.isFinite(x) || !Number.isFinite(y))
+    throw new RangeError("Transformed point exceeds the finite numeric range.");
+  return Object.freeze({ x, y });
 }
 
 /** Returns the exact algebraic inverse, retaining the transform's identity/version lineage. */
