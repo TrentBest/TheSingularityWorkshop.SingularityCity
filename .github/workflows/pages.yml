@@ -326,7 +326,7 @@ jobs:
               "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
               "artifactKind": "static-city-experience-with-visualize-webgpu-lab"
           }
-          Path("_site/build.json").write_text(json.dumps(record, indent=2) + "\\n", encoding="utf-8")
+          Path("_site/build.json").write_text(json.dumps(record, indent=2) + chr(10), encoding="utf-8")
           PY
           test -s _site/build.json
           test -s _site/repository.json
