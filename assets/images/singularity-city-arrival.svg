@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+<title id="title">Singularity City at blue hour</title>
+<desc id="desc">A cinematic concept panorama of a vast futuristic coastal city, with layered towers, elevated transit, illuminated streets, a distant orbital elevator, waterfront and atmospheric haze. Concept artwork, not a live simulation capture.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#050b1a"/><stop offset=".48" stop-color="#142b49"/><stop offset=".78" stop-color="#b15f55"/><stop offset="1" stop-color="#f0a66d"/></linearGradient>
+ <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#e9a078" stop-opacity="0"/><stop offset="1" stop-color="#e9a078" stop-opacity=".45"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#244e69"/><stop offset="1" stop-color="#071725"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#2c6480"/><stop offset=".45" stop-color="#102941"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+ <linearGradient id="tower" x2="0" y2="1"><stop stop-color="#4b7891"/><stop offset=".3" stop-color="#1d3d58"/><stop offset="1" stop-color="#091827"/></linearGradient>
+ <pattern id="windows" width="22" height="30" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="5" height="11" rx="1" fill="#ffd89a" opacity=".82"/><rect x="14" y="5" width="4" height="11" rx="1" fill="#7be7e2" opacity=".48"/></pattern>
+ <pattern id="fine" width="13" height="19" patternUnits="userSpaceOnUse"><path d="M3 3v8" stroke="#b8e5e8" stroke-opacity=".3" stroke-width="2"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="1800" height="1000" fill="url(#sky)"/>
+<circle cx="1320" cy="305" r="100" fill="#ffca91" opacity=".2" filter="url(#soft)"/><circle cx="1320" cy="305" r="46" fill="#ffd8a7" opacity=".8"/>
+<g fill="#d8e7f5" opacity=".5"><circle cx="170" cy="120" r="2"/><circle cx="390" cy="85" r="1.5"/><circle cx="640" cy="150" r="2"/><circle cx="900" cy="92" r="1.4"/><circle cx="1080" cy="178" r="1.5"/><circle cx="1530" cy="115" r="2"/><circle cx="1690" cy="220" r="1.4"/></g>
+<path d="M0 620Q300 570 540 620T1030 600T1450 620T1800 580V1000H0Z" fill="#273d52" opacity=".55"/>
+<!-- distant skyline -->
+<g fill="#142c42" opacity=".85">
+<path d="M0 620V480h55v-70h28v210h54V505h40v-90h22v205h62V450h45v-70h22v260h60V500h35v-90h25v210h50V455h50v-90h24v250h55V480h48v-70h25v250h55V430h38v-90h28v320h80V465h42v-90h26v245h80V430h50v-75h25v270h60V470h42v-95h30v240h60V450h50v-80h28v260h70V475h38v-85h25v230h65V450h45v-75h25v260h70V470h45v-85h30v235h80V445h45v-80h28v255h80V485h45v-75h25v210h70v-180h40v-75h25v255h80V490h50v-75h28v205h70V470h42v-80h28v230h70V455h50v-90h25v255h70V480h50v-75h25v215h70v-200h50v-65h30v265h70v-210h40v-70h25v280h80v-180h45v-70h25v250h60v-180h45v-80h25v260h90v-210h55v-65h30v275h80v-180h55v-70h25v250h60v-150h50v-85h25v235h80V0H0Z"/>
+</g>
+<!-- orbital lift / distant megastructure -->
+<g opacity=".7"><path d="M1010 610L1060 70L1110 610" fill="#244d68" stroke="#8bcbd4" stroke-width="5"/><path d="M1035 270h55M1028 360h68M1020 455h84" stroke="#a8e8e6" stroke-opacity=".7" stroke-width="3"/><path d="M1060 70V0" stroke="#d9f5f2" stroke-width="3"/><circle cx="1060" cy="65" r="14" fill="#9ce9e4" filter="url(#glow)"/></g>
+<!-- mid city -->
+<g>
+ <path d="M0 735V555h95v-55h60v235h40V490h72v-70h45v315h55V535h80v-90h48v290h48V460h70v-95h55v430h50V505h82v-80h45v375h52V450h85v-100h54v450h52V520h70v-85h50v365h50V470h75v-85h50v415h55V525h75v-75h55v350h60V490h78v-80h45v390h50V540h85v-85h52v375h65V510h80v-85h55v405h80V520h80v-70h55v350h80V500h80v-80h55v400h80V540h75v-65h55v365h80V0H0Z" fill="#10283d"/>
+ <path d="M0 555h95v180H0zm195-65h72v245h-72zm127 45h80v200h-80zm203-75h70v230h-70zm172 45h82v185h-82zm180-55h85v240h-85zm210 50h70v190h-70zm195-30h75v220h-75zm200 50h80v170h-80z" fill="url(#windows)" opacity=".62"/>
+</g>
+<!-- foreground signature towers -->
+<g>
+ <path d="M90 820V460l55-70 56 70v360Z" fill="url(#tower)" stroke="#6eb6c7" stroke-opacity=".6" stroke-width="2"/>
+ <path d="M112 460l33-180 34 180Z" fill="#315c78" stroke="#8dd7df" stroke-width="2"/>
+ <path d="M125 455h40v365h-40Z" fill="url(#fine)" opacity=".8"/>
+ <path d="M310 840V370l70-115 72 115v470Z" fill="url(#glass)" stroke="#83cbd3" stroke-opacity=".7" stroke-width="2"/>
+ <path d="M340 370l40-230 42 230Z" fill="#28506c" stroke="#a1e0df" stroke-width="3"/>
+ <path d="M350 390h62v450h-62Z" fill="url(#windows)" opacity=".9"/>
+ <path d="M575 850V300l85-100 88 100v550Z" fill="url(#tower)" stroke="#91d6dd" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M600 300l60-205 62 205Z" fill="#315f79" stroke="#b2e7e2" stroke-width="3"/>
+ <path d="M630 320h60v530h-60Z" fill="url(#windows)"/>
+ <path d="M840 850V410l65-80 68 80v440Z" fill="url(#glass)" stroke="#77c6d0" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M864 410l40-175 43 175Z" fill="#2b5874" stroke="#a0dfe2" stroke-width="2"/>
+ <path d="M875 430h60v420h-60Z" fill="url(#fine)"/>
+ <path d="M1215 860V385l90-130 95 130v475Z" fill="url(#tower)" stroke="#9ad7db" stroke-opacity=".7" stroke-width="2"/>
+ <path d="M1245 385l60-250 65 250Z" fill="#315b74" stroke="#b7e8df" stroke-width="3"/>
+ <path d="M1260 410h85v450h-85Z" fill="url(#windows)"/>
+ <path d="M1495 850V465l60-90 65 90v385Z" fill="url(#glass)" stroke="#7fc8d3" stroke-opacity=".6" stroke-width="2"/>
+ <path d="M1518 465l38-180 42 180Z" fill="#315b74" stroke="#a9e3e2" stroke-width="2"/>
+ <path d="M1525 485h58v365h-58Z" fill="url(#fine)"/>
+</g>
+<!-- aerial transit lines -->
+<g fill="none" stroke-linecap="round"><path d="M0 700Q450 590 900 650T1800 620" stroke="#7bdfe4" stroke-width="5" opacity=".8"/><path d="M0 714Q450 604 900 664T1800 634" stroke="#b2f0e9" stroke-width="2" opacity=".7"/><path d="M0 760Q460 650 920 710T1800 680" stroke="#e6b77d" stroke-width="3" opacity=".55"/></g>
+<g fill="#e5d19e"><rect x="320" y="655" width="38" height="12" rx="6"/><rect x="890" y="650" width="44" height="12" rx="6"/><rect x="1430" y="640" width="42" height="12" rx="6"/></g>
+<!-- waterfront / lower city -->
+<path d="M0 790Q300 730 610 790T1200 785T1800 760V1000H0Z" fill="url(#water)"/>
+<path d="M0 790Q300 730 610 790T1200 785T1800 760" fill="none" stroke="#6bc6d3" stroke-width="4" opacity=".65"/>
+<g stroke="#9bc6d2" stroke-opacity=".4" fill="#17374d"><path d="M80 805l130-35 80 22-140 48Z"/><path d="M450 830l190-55 105 25-200 62Z"/><path d="M1120 820l180-45 100 28-185 50Z"/><path d="M1470 810l150-40 95 20-160 55Z"/></g>
+<g fill="none" stroke="#79c8d3" stroke-opacity=".45"><path d="M100 880h360m-290 25h480m-200 28h520m160-68h400m-300 32h420"/></g>
+<rect width="1800" height="1000" fill="url(#haze)"/>
+<path d="M0 0H1800V1000H0Z" fill="#020b17" opacity=".16"/>
+<path d="M0 0H1800V1000H0Z" fill="none" stroke="#7fe0df" stroke-opacity=".12" stroke-width="2"/>
+</svg>
