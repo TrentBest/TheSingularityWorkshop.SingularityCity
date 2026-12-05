@@ -47,4 +47,9 @@ assert.throws(() => validateSpatialTransform({ ...transform, matrix: [1, 2, 2, 4
 assert.throws(() => validateSpatialTransform({ ...transform, translation: [0] }), /translation/);
 assert.throws(() => validateSpatialTransform({ ...transform, sourceFrame: { id: "", units: "metres" } }), /sourceFrame/);
 assert.throws(() => transformSpatialPoint({ x: NaN, y: 0 }, transform), /finite/);
+assert.throws(() => transformSpatialPoint({ x: Number.MAX_VALUE, y: Number.MAX_VALUE }, {
+  ...transform,
+  matrix: [2, 0, 0, 2],
+  translation: [0, 0]
+}), /finite numeric range/);
 console.log("Validated explicit City spatial transforms: axis rotation, scale, translation, inverse round-trip, and invalid inputs.");
