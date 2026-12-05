@@ -15,9 +15,11 @@ The atlas is a conceptual systems illustration; the browser proof and Visualize'
 
 ## Preview status
 
-The development Pages workflow now passes static validation, assembles the public site, uploads the Pages artifact, and deploys successfully. The earlier deploy-only failure was caused by the `github-pages` environment's deployment-branch restriction; allowing `development` resolved it without changing the City build. City keeps its site-specific validation and assembly local, then calls CiAi's reusable `deploy-pages.yml` at a pinned commit to publish the artifact. Keep `master` release-aligned. The workflow checks out Visualize `development`, validates the Renderer/FSM policy matrix and browser module, and packages the complete WebGPU lab locally under `visualization-lab/` with its exact source revision. The City preview therefore does not depend on Visualize's separate Pages deployment. Published preview: https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/.
+The existing public preview was produced by an earlier successful Pages deployment. The current development workflow now builds and validates the site, packages the Visualize-owned WebGPU lab with its source revision, and uploads an artifact; **it does not publish automatically**. Publication requires a manual `workflow_dispatch` on `development` with `deploy=true`, after the CiAi repository and progress contracts pass.
 
-- **Explore:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
+The Pages artifact now carries exact build provenance and the CiAi declarations. City keeps its site-specific validation and assembly local, then calls CiAi's reusable `deploy-pages.yml` at an immutable revision. See the [Pages experience contract](docs/PAGES_EXPERIENCE.md). No deployment was initiated as part of the governance update.
+
+- **Explore the existing preview:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
 - [Current field notes](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/thinking.html)
 - Proposed handoff to an experience such as [FSM_Dungeon](https://github.com/TrentBest/FSM_Dungeon).
 
