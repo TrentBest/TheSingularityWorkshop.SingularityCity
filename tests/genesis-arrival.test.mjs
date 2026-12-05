@@ -13,7 +13,7 @@ test("City opens with a silent nature-to-city genesis sequence and a real mode c
  assert.match(genesis,/drawNature/);assert.match(genesis,/drawCity/);assert.match(genesis,/duration=26000/);
 });
 test("first-person and isometric manifestations are separately reachable",()=>{
- assert.match(isoHtml,/iso-world/);assert.match(isoHtml,/isometric-city\.mjs/);assert.match(iso,/click-to-move|click.*move/i);
+ assert.match(isoHtml,/iso-world/);assert.match(isoHtml,/isometric-city\.mjs/);assert.match(iso,/canvas\.addEventListener\("click"/);assert.match(iso,/target=\{/);
  assert.match(iso,/data\.buildings/);assert.match(iso,/data\.parcels/);
 });
 test("growth and platform claims retain their evidence boundaries",()=>{
