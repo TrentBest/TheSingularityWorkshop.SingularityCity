@@ -1,0 +1,57 @@
+{
+  "schema": "ciai.progress.v1",
+  "repository": "TrentBest/TheSingularityWorkshop.SingularityCity",
+  "title": "Singularity City spatial and civic world",
+  "updatedUtc": "2026-12-05T03:30:00.000Z",
+  "method": "weighted-workstreams-v1",
+  "workstreams": [
+    {
+      "id": "spatial-identity",
+      "label": "World, district, parcel, place, structure, entrance, and route identities",
+      "weight": 25,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "civic-systems",
+      "label": "Ownership, services, institutions, residents, events, and civic processes",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "visitor-experience",
+      "label": "Atlas, street-level exploration, buildings, venues, and Experience entrances",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "domain-integrations",
+      "label": "Physics terrain, Economy, Visualize, Renderer, and Experience ownership boundaries",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "persistence-governance",
+      "label": "World continuity, visitor notebook, authority, and host-backed persistence",
+      "weight": 10,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "evidence-validation",
+      "label": "Source catalogs, schemas, tests, Pages artifact, and reproducible evidence",
+      "weight": 10,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    }
+  ]
+}
