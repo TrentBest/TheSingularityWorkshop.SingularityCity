@@ -16,25 +16,16 @@
   ],
   "dependencies": [
     {
-      "repository": "TrentBest/TheSingularityWorkshop.Visualize",
-      "capability": "Visualize WebGPU runner for City Pages"
-    },
-    {
       "repository": "TrentBest/TheSingularityWorkshop.CiAi",
       "capability": "CiAi Pages deployer and contract validator"
+    },
+    {
+      "repository": "TrentBest/TheSingularityWorkshop.Visualize",
+      "capability": "Visualize WebGPU runner for City Pages"
     }
   ],
   "extensions": [],
   "relationships": [
-    {
-      "relationshipId": "city-visualize-webgpu-lab",
-      "contractVersion": 1,
-      "kind": "BuildDependency",
-      "sourceRepository": "TrentBest/TheSingularityWorkshop.SingularityCity",
-      "targetRepository": "TrentBest/TheSingularityWorkshop.Visualize",
-      "artifactKind": "webgpu-runner-source-and-policy-tests",
-      "authorityRepository": "TrentBest/TheSingularityWorkshop.Visualize"
-    },
     {
       "relationshipId": "city-ciai-pages",
       "contractVersion": 1,
@@ -43,6 +34,15 @@
       "targetRepository": "TrentBest/TheSingularityWorkshop.CiAi",
       "artifactKind": "pinned-pages-artifact-deployer-and-repository-validator",
       "authorityRepository": "TrentBest/TheSingularityWorkshop.CiAi"
+    },
+    {
+      "relationshipId": "city-visualize-webgpu-lab",
+      "contractVersion": 1,
+      "kind": "BuildDependency",
+      "sourceRepository": "TrentBest/TheSingularityWorkshop.SingularityCity",
+      "targetRepository": "TrentBest/TheSingularityWorkshop.Visualize",
+      "artifactKind": "webgpu-runner-source-and-policy-tests",
+      "authorityRepository": "TrentBest/TheSingularityWorkshop.Visualize"
     }
   ],
   "adp": null
