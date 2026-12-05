@@ -98,6 +98,8 @@ jobs:
           test -s assets/js/city-generator.mjs
           test -s assets/js/physics-terrain-adapter.mjs
           test -s assets/js/terrain-interpretation.mjs
+          test -s assets/js/spatial-transform.mjs
+          test -s tests/spatial-transform.test.mjs
           test -s tests/terrain-interpretation.test.mjs
           test -s tests/physics-terrain-adapter.test.mjs
           test -s tests/physics-terrain-overlay.test.mjs
@@ -247,6 +249,8 @@ jobs:
           node tests/surps-participation-manifest.test.mjs
           node tests/physics-terrain-adapter.test.mjs
           node tests/terrain-interpretation.test.mjs
+          node --check assets/js/spatial-transform.mjs
+          node tests/spatial-transform.test.mjs
           node --test tests/physics-terrain-overlay.test.mjs tests/physics-terrain-snapshot.test.mjs
       - name: Assemble the public City experience
         run: |
