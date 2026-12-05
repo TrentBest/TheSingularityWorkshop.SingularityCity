@@ -255,3 +255,7 @@ body.mode-renderer .district-experience{border-color:var(--cyan)}
 @keyframes manifestation-reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.genesis-arrival{height:calc(100svh - 62px);min-height:500px}.manifestation-choice{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:10px}.manifestation-option{width:100%;padding:16px 18px}.manifestation-option strong{font-size:23px}.genesis-signature{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.manifestation-choice{animation:none}.manifestation-option{transition:none}}
+
+.genesis-playing .topbar{display:none}
+.genesis-playing .genesis-arrival{height:100svh;min-height:100svh}
+.genesis-playing{overflow:hidden}
