@@ -34,7 +34,7 @@ test("checked-in Physics snapshot produces a complete, finite City slope overlay
   assert.ok(cells.every(cell => Number.isFinite(cell.slopeDegrees)));
   assert.ok(cells.every(cell => cell.slopeDegrees >= 0 && cell.slopeDegrees < 90));
   assert.ok(cells.every(cell => cell.normalized >= 0 && cell.normalized < 1));
-  assert.ok(cells.every(cell => /^hsl\\(/.test(cell.color)));
+  assert.ok(cells.every(cell => /^hsl\(/.test(cell.color)));
   assert.deepEqual(terrain.elevation.samples, original);
   assert.equal(terrain.provenance.source.revision, exported.source.revision);
 });
