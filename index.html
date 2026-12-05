@@ -19,18 +19,14 @@
   </header>
 
   <main id="city">
-    <section class="hero hero-arrival" aria-labelledby="arrival-title">
-      <img class="arrival-panorama" src="assets/images/singularity-city-arrival.svg" alt="Concept panorama of a vast futuristic coastal city, with layered towers, elevated transit and a glowing waterfront" fetchpriority="high">
-      <div class="arrival-vignette" aria-hidden="true"></div>
-      <div class="arrival-content">
-        <div class="eyebrow"><span></span> THE SINGULARITY WORKSHOP · CITY NETWORK</div>
-        <p class="arrival-kicker">A WORLD IS WAITING</p>
-        <h1 id="arrival-title">SINGULARITY<br><em>CITY</em></h1>
-        <p class="arrival-promise">An entire civilization to explore. A living world to shape. Countless lives, stories and ways to play.</p>
-        <div class="hero-actions arrival-actions"><a class="primary" href="#districts">ENTER THE CITY <b>↗</b></a><a class="arrival-secondary" href="street.html">Walk the streets</a><a class="arrival-secondary" href="sourcebooks.html">Explore its stories</a></div>
-        <div class="arrival-proof"><span><i></i> CITY PREVIEW</span><span>CONCEPT PANORAMA · NOT A LIVE SIMULATION CAPTURE</span><a href="#provenance">INSPECT THE WORLD MODEL ↓</a></div>
+    <section class="genesis-arrival" id="genesis" aria-label="A silent time-lapse from wilderness to a dense futuristic city">
+      <canvas id="genesis-world" class="genesis-world" aria-label="Untouched nature gradually becomes a dense futuristic city"></canvas>
+      <button id="skip-genesis" class="genesis-skip" type="button">SKIP</button>
+      <div class="manifestation-choice" id="manifestation-choice" hidden>
+        <a class="manifestation-option" href="street.html"><span>01 / FIRST PERSON</span><strong>Walk the city</strong><small>WASD / mouse look / direct inspection</small></a>
+        <a class="manifestation-option" href="isometric.html"><span>02 / ISOMETRIC</span><strong>See the city</strong><small>Click to move / click to inspect</small></a>
       </div>
-      <div class="arrival-coordinate" aria-hidden="true">SECTOR 01 / COASTAL MEGACITY<br>WORLD VIEW · BLUE HOUR</div>
+      <div class="genesis-signature" aria-hidden="true">SINGULARITY CITY</div>
     </section>
 
     <section class="atlas-section" aria-labelledby="atlas-title">
@@ -201,5 +197,6 @@
   <script type="module" src="assets/js/physics-terrain-overlay.mjs"></script>
   <script type="module" src="assets/js/city-experience.mjs"></script>
   <script type="module" src="assets/js/city-notebook.mjs"></script>
+  <script type="module" src="assets/js/city-genesis.mjs"></script>
 </body>
 </html>
