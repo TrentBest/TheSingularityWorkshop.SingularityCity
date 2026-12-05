@@ -199,6 +199,7 @@ jobs:
           test -s docs/MASSIVE_WORLD_SIMULATION_ARCHITECTURE.md
           test -s docs/PLAYER_EXPERIENCES_AND_FSM_USERIO.md
           test -s tests/world-experience-architecture.test.mjs
+          test -s tests/city-arrival-scene.test.mjs
           test -s schemas/city-systems.schema.json
           test -s schemas/city-blueprint.schema.json
           test -s schemas/source-observation.schema.json
@@ -256,6 +257,7 @@ jobs:
           node tests/spatial-transform.test.mjs
           node --test tests/physics-terrain-overlay.test.mjs tests/physics-terrain-snapshot.test.mjs
           node tests/world-experience-architecture.test.mjs
+          node tests/city-arrival-scene.test.mjs
       - name: Assemble the public City experience
         run: |
           set -euxo pipefail
