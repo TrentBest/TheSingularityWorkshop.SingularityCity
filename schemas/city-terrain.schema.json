@@ -59,7 +59,8 @@
         "units",
         "origin",
         "xAxis",
-        "yAxis"
+        "yAxis",
+        "frameId"
       ],
       "properties": {
         "width": {
@@ -81,6 +82,10 @@
         },
         "yAxis": {
           "type": "string"
+        },
+        "frameId": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false
