@@ -35,3 +35,21 @@ blueprint coordinate space. Matching numeric extents alone is not proof of share
 origin, orientation or scale. A future integration should also introduce explicit
 demand, resource and infrastructure-access inputs rather than infer them from the
 fictional economy and construction fixtures.
+
+
+## Explicit terrain-to-blueprint frame mapping
+
+The authored fixtures declare distinct frame identities: `singularity-city-terrain-local-v1`
+and `singularity-city-blueprint-local-v1`. Both declare a north-west origin,
+east-positive X axis, south-positive Y axis and map-unit coordinates. The existing
+[map data contract](MAPS_AS_CITY_DATA.md) establishes that these current fixtures
+share the same local plane.
+
+`data/spatial/terrain-to-blueprint.json` records that fixture relationship as an
+explicit identity affine transform. The site mapper validates frame IDs and units,
+applies the transform, and rejects results outside the blueprint extent. Tests cover
+identity mapping, frame mismatch, singular transforms and out-of-bounds points.
+
+This is a synthetic-fixture contract—not a georeference, survey or production-world
+transform. Production datasets must supply their own frames, provenance and calibrated
+transform; similar extents are never sufficient grounds to reuse this identity.
