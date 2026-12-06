@@ -4,7 +4,11 @@
   "coordinateSpace": {
     "width": 900,
     "height": 590,
-    "units": "map-units"
+    "units": "map-units",
+    "frameId": "singularity-city-blueprint-local-v1",
+    "origin": "north-west",
+    "xAxis": "east",
+    "yAxis": "south"
   },
   "generation": {
     "algorithm": "grid-parcels.v1",
