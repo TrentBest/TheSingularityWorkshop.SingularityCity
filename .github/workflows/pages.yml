@@ -96,6 +96,9 @@ jobs:
           test -s tests/city-experience-channels.test.mjs
           test -s docs/CITY_EXPERIENCE_CHANNELS.md
           test -s assets/js/city-generator.mjs
+          test -s assets/js/site-screening.mjs
+          test -s tests/site-screening.test.mjs
+          test -s docs/TERRAIN_SITE_SCREENING.md
           test -s assets/js/physics-terrain-adapter.mjs
           test -s assets/js/terrain-interpretation.mjs
           test -s assets/js/spatial-transform.mjs
@@ -257,6 +260,8 @@ jobs:
           node tests/terrain-interpretation.test.mjs
           node tests/city-terrain-model.test.mjs
           node --check assets/js/spatial-transform.mjs
+          node --check assets/js/site-screening.mjs
+          node tests/site-screening.test.mjs
           node tests/spatial-transform.test.mjs
           node --test tests/physics-terrain-overlay.test.mjs tests/physics-terrain-snapshot.test.mjs
           node tests/world-experience-architecture.test.mjs
