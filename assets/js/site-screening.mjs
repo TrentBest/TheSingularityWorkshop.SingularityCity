@@ -5,7 +5,10 @@
  * calculate slope, drainage, flood risk, ecological value, legal suitability,
  * infrastructure access, or engineering buildability.
  */
+import { validateSpatialTransform, transformSpatialPoint } from "./spatial-transform.mjs";
+
 export const CITY_SITE_SCREENING_SCHEMA = "singularity-city.site-screening.v1";
+export const CITY_SITE_BLUEPRINT_MAPPING_SCHEMA = "singularity-city.site-blueprint-mapping.v1";
 
 const DEFAULT_POLICY = Object.freeze({
   landCoverDisposition: Object.freeze({
@@ -129,4 +132,34 @@ export function screenTerrainCandidateSites(terrain, policy = DEFAULT_POLICY) {
     ]),
     sites: Object.freeze(sites)
   });
+}
+
+
+/**
+ * Maps screened representative points into the blueprint frame.
+ * Matching extents or unit labels are never treated as proof of alignment.
+ */
+export function mapScreenedSitesToBlueprint(screening, blueprint, transform) {
+  if (!screening || !Array.isArray(screening.sites) || !screening.coordinateSpace || !blueprint?.coordinateSpace)
+    throw new TypeError("Screening results and a blueprint coordinate space are required.");
+  const valid = validateSpatialTransform(transform);
+  const source = screening.coordinateSpace;
+  const target = blueprint.coordinateSpace;
+  if (valid.sourceFrame.id !== source.frameId || valid.sourceFrame.units !== source.units)
+    throw new Error("Transform source frame must exactly match the screening coordinate space.");
+  if (valid.targetFrame.id !== target.frameId || valid.targetFrame.units !== target.units)
+    throw new Error("Transform target frame must exactly match the blueprint coordinate space.");
+  if (!Number.isFinite(target.width) || target.width <= 0 || !Number.isFinite(target.height) || target.height <= 0)
+    throw new TypeError("Blueprint coordinate-space extent must be finite and positive.");
+  const sites = screening.sites.map(site => {
+    if (site.coordinateUnits !== source.units) throw new Error("Every screened site must use the declared source-frame units.");
+    const point = transformSpatialPoint(site.point, valid);
+    if (point.x < 0 || point.y < 0 || point.x > target.width || point.y > target.height)
+      throw new RangeError("Transformed site falls outside the blueprint coordinate-space extent.");
+    return Object.freeze({ id:site.id, point:Object.freeze(point), coordinateUnits:target.units,
+      disposition:site.disposition, sourceSiteId:site.id, reasonCodes:site.reasonCodes, hazardIds:site.hazardIds });
+  });
+  return Object.freeze({ schema:CITY_SITE_BLUEPRINT_MAPPING_SCHEMA, transform:Object.freeze({id:valid.id,version:valid.version}),
+    sourceFrame:valid.sourceFrame,targetFrame:valid.targetFrame,sourceCityId:screening.sourceCityId,
+    blueprintCityId:blueprint.cityId,sites:Object.freeze(sites) });
 }
