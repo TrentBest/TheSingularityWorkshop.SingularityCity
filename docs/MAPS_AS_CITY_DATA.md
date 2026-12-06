@@ -40,7 +40,7 @@ Physics owns the physical terrain state and evolution. City layers consume that 
 
 ## Coordinate reference and scale
 
-The current blueprint uses a local 900 × 590 map-unit plane. That is a convenient authored coordinate system, not latitude/longitude and not a projected CRS. The terrain fixture shares that exact plane. Production geography must explicitly declare its horizontal CRS, vertical datum, units, axis order, origin, transform and source resolution. Never silently mix WGS84 degrees, projected metres, local scene units or building-local coordinates.
+The current blueprint uses the `singularity-city-blueprint-local-v1` frame: a local 900 × 590 map-unit plane with a north-west origin, east-positive X axis and south-positive Y axis. The authored terrain fixture uses the distinct `singularity-city-terrain-local-v1` frame with the same declared conventions. Their fixture-level relationship is recorded as the explicit identity transform in `data/spatial/terrain-to-blueprint.json`; consumers validate frame identity and units rather than infer alignment from matching extents. This is not latitude/longitude, a projected CRS or a georeference. Production geography must explicitly declare its horizontal CRS, vertical datum, units, axis order, origin, transform and source resolution. Never silently mix WGS84 degrees, projected metres, local scene units or building-local coordinates.
 
 A future world transform maps local projected coordinates to simulation/world coordinates. Vertical elevation is a separate axis and datum. Tile pyramids, vector tiles and streamed terrain chunks should be selected by observer distance and fidelity; the authoritative source remains independent of the current visual resolution.
 
@@ -125,3 +125,6 @@ The authored City terrain fixture uses two related grid resolutions:
 The horizontal coordinate space is expressed in `map-units`. The fixture does not declare a conversion from those units to metres. Elevation values are illustrative relative metres with a local datum, but that does not establish horizontal cell spacing in metres. Consumers must not derive a physical slope, drainage gradient, flood level, engineering suitability, or buildability score from this fixture by assuming a map-unit conversion.
 
 The fixture's watercourses, watershed boundary, land cover and hazard polygon are authored teaching data. The hazard record is explicitly marked `notForLifeSafety`; it is a screening illustration, not a safety determination. A production settlement model must consume appropriately sourced terrain/land-cover/hydrology and validated domain outputs, preserve their coordinate frames and provenance, and state the limits of every derived result.
+
+
+The identity transform is limited to these synthetic authored fixtures. Production terrain must provide its own declared frames and calibrated transform. See [Terrain-cell site screening](TERRAIN_SITE_SCREENING.md).
