@@ -188,6 +188,7 @@ jobs:
           test -s assets/js/map-composition-viewer.mjs
           test -s data/districts/civic-quarter.json
           test -s data/terrain/city-terrain.json
+          test -s tests/city-terrain-model.test.mjs
           test -s data/terrain/physics-volcanic-terrain.json
           test -s data/map-layers.json
           test -s schemas/city-terrain.schema.json
@@ -254,6 +255,7 @@ jobs:
           node tests/surps-participation-manifest.test.mjs
           node tests/physics-terrain-adapter.test.mjs
           node tests/terrain-interpretation.test.mjs
+          node tests/city-terrain-model.test.mjs
           node --check assets/js/spatial-transform.mjs
           node tests/spatial-transform.test.mjs
           node --test tests/physics-terrain-overlay.test.mjs tests/physics-terrain-snapshot.test.mjs

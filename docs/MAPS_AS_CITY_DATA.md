@@ -113,3 +113,15 @@ See [Historical Cartography and the City's Changing Story](HISTORICAL_CARTOGRAPH
 ## Synthetic fixture disclaimer
 
 The terrain/elevation, land-cover, stream and hazard data currently in this repository are synthetic. They exist to prove the schema, map stack and rendering workflow. They must not be used for real construction, navigation safety, flood decisions, emergency planning or property claims.
+
+
+## Terrain sampling and units
+
+The authored City terrain fixture uses two related grid resolutions:
+
+- Elevation values are **grid-node samples**: a declared 10-column by 7-row set of relative elevations.
+- Land-cover values describe the **cells between adjacent elevation nodes**: 9 columns by 6 rows. Each land-cover value therefore corresponds to the area bounded by four neighboring elevation samples, not to an additional elevation sample.
+
+The horizontal coordinate space is expressed in `map-units`. The fixture does not declare a conversion from those units to metres. Elevation values are illustrative relative metres with a local datum, but that does not establish horizontal cell spacing in metres. Consumers must not derive a physical slope, drainage gradient, flood level, engineering suitability, or buildability score from this fixture by assuming a map-unit conversion.
+
+The fixture's watercourses, watershed boundary, land cover and hazard polygon are authored teaching data. The hazard record is explicitly marked `notForLifeSafety`; it is a screening illustration, not a safety determination. A production settlement model must consume appropriately sourced terrain/land-cover/hydrology and validated domain outputs, preserve their coordinate frames and provenance, and state the limits of every derived result.

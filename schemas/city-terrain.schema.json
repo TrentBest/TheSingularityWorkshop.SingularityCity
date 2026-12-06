@@ -12,7 +12,8 @@
     "landCover",
     "hydrology",
     "hazards",
-    "terrainFeatures"
+    "terrainFeatures",
+    "sampling"
   ],
   "properties": {
     "schema": {
@@ -268,6 +269,31 @@
         },
         "additionalProperties": false
       }
+    },
+    "sampling": {
+      "type": "object",
+      "required": [
+        "elevation",
+        "landCover",
+        "horizontalMetricScale",
+        "interpretation"
+      ],
+      "properties": {
+        "elevation": {
+          "const": "grid-node"
+        },
+        "landCover": {
+          "const": "cell-area-between-adjacent-elevation-grid-nodes"
+        },
+        "horizontalMetricScale": {
+          "const": "not-declared"
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
     }
   },
   "$defs": {

@@ -334,5 +334,11 @@
         440
       ]
     }
-  ]
+  ],
+  "sampling": {
+    "elevation": "grid-node",
+    "landCover": "cell-area-between-adjacent-elevation-grid-nodes",
+    "horizontalMetricScale": "not-declared",
+    "interpretation": "Elevation is sampled at grid nodes. Each land-cover entry describes the cell bounded by four adjacent elevation nodes. Coordinate spacing is expressed only in map-units; no conversion to metres is asserted."
+  }
 }
