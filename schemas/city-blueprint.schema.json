@@ -26,7 +26,11 @@
       "required": [
         "width",
         "height",
-        "units"
+        "units",
+        "frameId",
+        "origin",
+        "xAxis",
+        "yAxis"
       ],
       "properties": {
         "width": {
@@ -40,6 +44,19 @@
         "units": {
           "type": "string",
           "minLength": 1
+        },
+        "frameId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "const": "north-west"
+        },
+        "xAxis": {
+          "const": "east"
+        },
+        "yAxis": {
+          "const": "south"
         }
       }
     },
