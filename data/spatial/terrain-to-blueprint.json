@@ -1,0 +1,31 @@
+{
+  "schema": "singularity-city.spatial-transform.v1",
+  "id": "terrain-local-to-blueprint-local",
+  "version": "1",
+  "sourceFrame": {
+    "id": "singularity-city-terrain-local-v1",
+    "units": "map-units"
+  },
+  "targetFrame": {
+    "id": "singularity-city-blueprint-local-v1",
+    "units": "map-units"
+  },
+  "matrix": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "translation": [
+    0,
+    0
+  ],
+  "provenance": {
+    "kind": "authored-fixture-coordinate-contract",
+    "basis": "docs/MAPS_AS_CITY_DATA.md declares that the current terrain fixture and blueprint share the same local 900 x 590 map-unit plane.",
+    "limitations": [
+      "This identity relationship applies only to the current synthetic City fixtures.",
+      "It is not a georeference, survey, projection, or production-world transform."
+    ]
+  }
+}
