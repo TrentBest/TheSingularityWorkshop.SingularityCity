@@ -17,7 +17,8 @@
     "units": "map-units",
     "origin": "north-west",
     "xAxis": "east",
-    "yAxis": "south"
+    "yAxis": "south",
+    "frameId": "singularity-city-terrain-local-v1"
   },
   "elevation": {
     "unit": "metres",
