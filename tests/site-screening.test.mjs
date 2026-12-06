@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { screenTerrainCandidateSites } from "../assets/js/site-screening.mjs";
+import { mapScreenedSitesToBlueprint, screenTerrainCandidateSites } from "../assets/js/site-screening.mjs";
 
 const terrain = JSON.parse(await readFile(
   new URL("../data/terrain/city-terrain.json", import.meta.url), "utf8"
 ));
+const blueprint = JSON.parse(await readFile(new URL("../data/city-blueprint.json", import.meta.url), "utf8"));
+const transform = JSON.parse(await readFile(new URL("../data/spatial/terrain-to-blueprint.json", import.meta.url), "utf8"));
 const first = screenTerrainCandidateSites(terrain);
 const second = screenTerrainCandidateSites(terrain);
 
@@ -39,3 +41,17 @@ assert.throws(() => screenTerrainCandidateSites(terrain, {
 }), /complete explicit site-screening policy/);
 
 console.log("Validated deterministic terrain-cell screening, authored hazard overlays, policy completeness and evidence limits.");
+
+
+const mapped = mapScreenedSitesToBlueprint(first, blueprint, transform);
+assert.equal(mapped.schema, "singularity-city.site-blueprint-mapping.v1");
+assert.equal(mapped.sites.length, first.sites.length);
+assert.deepEqual(mapped.sites.map(site => site.point), first.sites.map(site => site.point));
+assert.ok(mapped.sites.every(site => site.coordinateUnits === blueprint.coordinateSpace.units));
+assert.throws(() => mapScreenedSitesToBlueprint(first, blueprint, {...transform,
+  sourceFrame:{id:"unrelated-frame",units:"map-units"}}), /source frame/);
+assert.throws(() => mapScreenedSitesToBlueprint(first, blueprint, {...transform,
+  matrix:[1,0,0,0]}), /invertible/);
+assert.throws(() => mapScreenedSitesToBlueprint(first, {...blueprint,
+  coordinateSpace:{...blueprint.coordinateSpace,width:10}}, {...transform,
+  matrix:[100,0,0,100]}), /outside/);
