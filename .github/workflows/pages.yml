@@ -195,6 +195,9 @@ jobs:
           test -s maps.html
           test -s assets/js/map-composition-viewer.mjs
           test -s data/districts/civic-quarter.json
+          test -s data/districts/catalog.json
+          test -s data/spatial/civic-quarter-to-blueprint.json
+          test -s schemas/district-catalog.schema.json
           test -s data/terrain/city-terrain.json
           test -s tests/city-terrain-model.test.mjs
           test -s data/terrain/physics-volcanic-terrain.json
@@ -306,6 +309,9 @@ jobs:
           test -s _site/assets/js/city.js
           test -s _site/assets/js/mall.mjs
           test -s _site/data/city-blueprint.json
+          test -s _site/data/districts/catalog.json
+          test -s _site/data/spatial/civic-quarter-to-blueprint.json
+          test -s _site/schemas/district-catalog.schema.json
           test -s _site/data/mall-leasing.json
           test -s _site/docs/LIVING_PICTURE.md
           test -s _site/assets/images/map-tile-atlas.svg
