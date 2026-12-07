@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/schemas/site-district-assignment.schema.json",
+  "title": "Singularity City Site District Assignment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "method",
+    "sourceCityId",
+    "blueprintCityId",
+    "targetFrame",
+    "counts",
+    "limitations",
+    "sites"
+  ],
+  "properties": {
+    "schema": {
+      "const": "singularity-city.site-district-assignment.v1"
+    },
+    "method": {
+      "const": "mapped-representative-point-in-blueprint-district-polygon.v1"
+    },
+    "sourceCityId": {
+      "type": "string"
+    },
+    "blueprintCityId": {
+      "type": "string"
+    },
+    "targetFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "units"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "units": {
+          "type": "string"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "singleDistrict",
+        "outsideDistricts",
+        "overlappingDistricts"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "singleDistrict": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outsideDistricts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overlappingDistricts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "point",
+          "coordinateUnits",
+          "disposition",
+          "membership",
+          "districts",
+          "reasonCodes",
+          "hazardIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "point": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          },
+          "coordinateUnits": {
+            "type": "string"
+          },
+          "disposition": {
+            "type": "string"
+          },
+          "membership": {
+            "enum": [
+              "single-district",
+              "outside-districts",
+              "overlapping-districts"
+            ]
+          },
+          "districts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "reasonCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hazardIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
