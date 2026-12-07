@@ -2,8 +2,9 @@ const canvas = document.querySelector("#genesis-world");
 const ctx = canvas.getContext("2d", { alpha: false });
 const chooser = document.querySelector("#manifestation-choice");
 const skip = document.querySelector("#skip-genesis");
+const replay = document.querySelector("#replay-genesis");
 const duration = 26000;
-const start = performance.now();
+let start = performance.now();
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let finished = false;
 let frame = 0;
@@ -349,6 +350,23 @@ skip.addEventListener("click", () => {
   cancelAnimationFrame(frame);
   showFinalCity();
 });
+
+function replayGenesis() {
+  cancelAnimationFrame(frame);
+  chooser.hidden = true;
+  skip.hidden = false;
+  finished = false;
+  start = performance.now();
+  document.body.classList.add("genesis-playing");
+  canvas.setAttribute("aria-label", "Replaying the silent City Genesis time-lapse");
+  if (reducedMotion) {
+    showFinalCity();
+    return;
+  }
+  frame = requestAnimationFrame(render);
+}
+
+replay.addEventListener("click", replayGenesis);
 
 window.addEventListener("resize", () => {
   resize();
