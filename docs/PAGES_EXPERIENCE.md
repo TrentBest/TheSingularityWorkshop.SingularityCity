@@ -23,6 +23,10 @@ The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner fo
 
 A successful artifact build does not prove that a public deployment succeeded or that every City service, persistence path, resident, or Experience integration is implemented. The City Notebook remains browser-local unless a separately verified host persistence contract is active.
 
+## Shared Workshop signature
+
+The Pages assembly stamps the StoryBuilder 👐 JAZZ HANDS signature and return-to-StoryBuilder link onto every HTML document in the artifact, including nested experiences such as the bundled Visualize lab. The stamp is idempotent, validated by a regression test, compact, responsive, and motion-aware. This is a shared navigation/identity mark, not evidence of runtime integration.
+
 ## CiAi declarations
 
 The repository manifest records the Visualize runner as a Pages build dependency and CiAi as the pinned deployment/validation dependency. Physics, Economy, StoryBuilder, and destination Experiences remain domain relationships unless a source-backed build contract establishes otherwise.
