@@ -325,6 +325,11 @@ jobs:
           test -f _site/.nojekyll
           test ! -d _site/.github
           test ! -d _site/tests
+      - name: Stamp StoryBuilder Jazz Hands on every published HTML page
+        run: |
+          python3 scripts/stamp-jazz-hands.py _site
+          node --test tests/jazz-hands-pages.test.mjs
+
       - name: Embed source provenance and CiAi declarations
         env:
           SOURCE_SHA: ${{ github.sha }}
