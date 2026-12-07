@@ -25,7 +25,7 @@ The opening sequence is not a collection of unrelated skyline illustrations. Its
 
 Each generated entity should retain stable identity, purpose, dependencies, inputs, provenance and the rule or decision that produced it. A road is not placed solely because it looks attractive; it connects places and enables movement. A building is not a decorative mesh; it provides a declared function and consumes/depends on services. Density is a consequence of the model, not an artist's slider.
 
-The current Genesis browser animation is a deterministic, authored visual proof of this progression. It is not yet a validated urban-growth simulator, a real population model, or a live connection to City domain simulation. The fixture must remain labelled synthetic until the authoritative generation and simulation systems actually drive it.
+The current Genesis browser animation is a deterministic, authored visual proof of this progression. Its cinematic pass layers a deep atmospheric skyline, more than one thousand deterministic tower forms, illuminated facades, landmark spires, a river corridor, a converging street grid, elevated transit, moving light traces and a restrained orbital accent. The sequence remains a visual composition: tower placement and growth timing are authored procedural parameters, not outputs of a validated urban-growth solver. It is not yet a validated urban-growth simulator, a real population model, or a live connection to City domain simulation. The fixture must remain labelled synthetic until the authoritative generation and simulation systems actually drive it.
 
 ## Ownership and runtime
 
@@ -43,7 +43,7 @@ One Experience identity and one City world revision may be manifested through br
 
 ## Evidence ladder
 
-- **Current:** synthetic district data, deterministic canvas time-lapse, browser WebGL first-person fixture, and isometric click-to-move fixture.
+- **Current:** synthetic district data, a 26-second deterministic canvas time-lapse with dense illuminated city massing, browser WebGL first-person fixture, and isometric click-to-move fixture. Reduced-motion visitors receive the final city immediately; the skip control also resolves directly to the final scene.
 - **Next:** replace the illustrative Genesis growth with a deterministic City-owned settlement model whose output can be inspected and replayed; make both navigation modes consume the same world coordinates and stable identities.
 - **Then:** connect authoritative time, resident/service demand, construction, utilities, mobility and ecological processes; stream observer-relative representations through Renderer and Visualize.
 - **Later:** package the same Experience identity for WebApp, AnyApp and MyVR; validate desktop and Quest capability combinations and synchronized bounded interactions.
