@@ -382,7 +382,7 @@ jobs:
                   {"claim": "City spatial/civic model and browser navigation fixtures", "classification": "implemented", "url": "docs/ARCHITECTURE.md"}
               ],
               "interactionMode": "first-person and isometric point-and-click",
-              "controls": {"firstPerson": "WASD / arrow keys and mouse look", "isometric": "click to move and inspect", "opening": "Skip / Replay; reduced-motion visitors receive the final scene immediately"},
+              "controls": {"firstPerson": "WASD / arrow keys and mouse look", "isometric": "click to move and inspect; focus the canvas and use WASD or arrow keys to move", "opening": "Skip / Replay; reduced-motion visitors receive the final scene immediately"},
               "audio": {"enabled": False, "reason": "The current City arrival is intentionally silent; no audio playback integration is claimed."},
               "accessibility": {"skip": True, "replay": True, "reducedMotion": True, "keyboard": True, "silentEquivalent": True},
               "handoffs": [
