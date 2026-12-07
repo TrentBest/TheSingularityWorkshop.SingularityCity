@@ -53,3 +53,19 @@ identity mapping, frame mismatch, singular transforms and out-of-bounds points.
 This is a synthetic-fixture contract—not a georeference, survey or production-world
 transform. Production datasets must supply their own frames, provenance and calibrated
 transform; similar extents are never sufficient grounds to reuse this identity.
+
+
+## Blueprint district membership
+
+After terrain representative points are explicitly mapped into the blueprint frame,
+`assignMappedSitesToBlueprintDistricts(mapping, blueprint)` tests each point against
+the blueprint's authored district polygons. It reports one of three outcomes:
+`single-district`, `outside-districts`, or `overlapping-districts`. Polygon
+boundaries count as contained, and overlapping polygons remain explicitly ambiguous
+rather than silently choosing one district.
+
+This operation is a spatial membership query—not parcel allocation. It does not
+intersect full terrain-cell geometry with parcels, infer zoning, establish ownership,
+or determine suitability/buildability. The Civic Quarter district model has its own
+`district-map-units` coordinate space; it is intentionally not joined to blueprint
+coordinates until a separately evidenced district-to-blueprint transform is authored.
