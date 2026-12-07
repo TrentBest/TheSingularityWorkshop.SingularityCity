@@ -9,7 +9,7 @@ At the end, the visitor chooses a way to inhabit the same place:
 - **First person:** WASD/arrow-key movement, mouse look, direct spatial inspection.
 - **Isometric:** click-to-move, click-to-inspect, readable overview and destination selection.
 
-The initial browser proof uses the synthetic Civic Quarter as a shared fixture. The two views are separate manifestations, not separate world models. They must resolve the same City entity IDs and coordinate frame. The isometric proof is a lightweight browser presentation, not a substitute for the full production observer/renderer pipeline.
+The initial browser proof uses the synthetic Civic Quarter as a shared fixture. The opening provides both Skip and Replay controls; visitors who request reduced motion are taken directly to the final city. The two views are separate manifestations, not separate world models. They must resolve the same City entity IDs and coordinate frame. The isometric proof is a lightweight browser presentation, not a substitute for the full production observer/renderer pipeline.
 
 ## Engineering-driven urban growth
 
@@ -43,7 +43,7 @@ One Experience identity and one City world revision may be manifested through br
 
 ## Evidence ladder
 
-- **Current:** synthetic district data, a 26-second deterministic canvas time-lapse with dense illuminated city massing, browser WebGL first-person fixture, and isometric click-to-move fixture. Reduced-motion visitors receive the final city immediately; the skip control also resolves directly to the final scene.
+- **Current:** synthetic district data, a 26-second deterministic canvas time-lapse with dense illuminated city massing, browser WebGL first-person fixture, and isometric click-to-move fixture. Skip and Replay are available; reduced-motion visitors receive the final city immediately. The generated StoryBuilder destination declaration records the exact source revision, narrative beats, ownership boundaries, proof classifications, controls, accessibility and handoffs in each Pages artifact.
 - **Next:** replace the illustrative Genesis growth with a deterministic City-owned settlement model whose output can be inspected and replayed; make both navigation modes consume the same world coordinates and stable identities.
 - **Then:** connect authoritative time, resident/service demand, construction, utilities, mobility and ecological processes; stream observer-relative representations through Renderer and Visualize.
 - **Later:** package the same Experience identity for WebApp, AnyApp and MyVR; validate desktop and Quest capability combinations and synchronized bounded interactions.
