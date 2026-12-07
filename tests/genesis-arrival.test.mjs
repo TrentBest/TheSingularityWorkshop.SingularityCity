@@ -8,6 +8,8 @@ const isoHtml=await readFile(new URL("../isometric.html",import.meta.url),"utf8"
 const street=await readFile(new URL("../assets/js/street-explorer.mjs",import.meta.url),"utf8");
 const streetHtml=await readFile(new URL("../street.html",import.meta.url),"utf8");
 const doc=await readFile(new URL("../docs/GENESIS_AND_MANIFESTATION.md",import.meta.url),"utf8");
+const workflow=await readFile(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
+const pagesDoc=await readFile(new URL("../docs/PAGES_EXPERIENCE.md",import.meta.url),"utf8");
 test("City opens with a silent nature-to-city genesis sequence and a real mode choice",()=>{
  assert.match(html,/id="genesis-world"/);assert.match(html,/id="replay-genesis"/);assert.match(html,/id="manifestation-choice"/);assert.match(html,/city-genesis\.mjs/);
  assert.match(html,/street\.html/);assert.match(html,/isometric\.html/);
@@ -24,4 +26,7 @@ test("first-person and isometric manifestations are separately reachable and sha
 test("growth and platform claims retain their evidence boundaries",()=>{
  assert.match(doc,/deterministic, authored visual proof/);assert.match(doc,/not yet a validated urban-growth simulator/);
  assert.match(doc,/MyVR/);assert.match(doc,/Quest/);assert.match(doc,/not a production city renderer/);
+ assert.match(doc,/Skip and Replay/);assert.match(doc,/StoryBuilder destination declaration/);
+ assert.match(workflow,/storybuilder-destination\.json/);assert.match(workflow,/sourceRevision/);
+ assert.match(workflow,/destinationId/);assert.match(pagesDoc,/exact source SHA/);
 });
