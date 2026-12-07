@@ -16,7 +16,7 @@ The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner fo
 ## Build and publication
 
 - Pushes and pull requests targeting `development` validate the static City experience and its source-backed tests.
-- The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, a generated `storybuilder-destination.json` declaration bound to the exact source SHA, and CiAi repository/progress declarations.
+- The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, a generated `storybuilder-destination.json` declaration bound to the exact source SHA, and CiAi repository/progress declarations. The first-person and isometric entrances are both copied into the artifact and checked as shipped outputs; the isometric view supports keyboard movement and reduced-motion behavior.
 - CiAi validates the repository manifest and weighted progress declaration.
 - Publication requires a manual `workflow_dispatch` on `development` with explicit `deploy=true`.
 - The deploy job calls CiAi's reusable workflow pinned to `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`.
