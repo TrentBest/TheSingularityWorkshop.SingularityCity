@@ -19,16 +19,16 @@ def stamp(root: Path) -> int:
         raise RuntimeError(f"No HTML pages found under {root}")
     for page in pages:
         source = page.read_text(encoding="utf-8")
+        if 'id="singularity-jazz-hands-style"' not in source:
+            source, count = re.subn(r"</head>", STYLE + "\\n</head>", source, count=1, flags=re.IGNORECASE)
+            if count != 1:
+                raise RuntimeError(f"Missing </head> in {page}")
         if 'id="singularity-jazz-hands"' not in source:
-            if 'id="singularity-jazz-hands-style"' not in source:
-                source, count = re.subn(r"</head>", STYLE + "\\n</head>", source, count=1, flags=re.IGNORECASE)
-                if count != 1:
-                    raise RuntimeError(f"Missing </head> in {page}")
             source, count = re.subn(r"</body>", MARK + "\\n</body>", source, count=1, flags=re.IGNORECASE)
             if count != 1:
                 raise RuntimeError(f"Missing </body> in {page}")
-            page.write_text(source, encoding="utf-8")
-    missing = [str(p) for p in pages if 'id="singularity-jazz-hands"' not in p.read_text(encoding="utf-8")]
+        page.write_text(source, encoding="utf-8")
+    missing = [str(p) for p in pages if 'id="singularity-jazz-hands"' not in p.read_text(encoding="utf-8") or 'id="singularity-jazz-hands-style"' not in p.read_text(encoding="utf-8")]
     if missing:
         raise RuntimeError("Jazz Hands signature missing from: " + ", ".join(missing))
     return len(pages)
