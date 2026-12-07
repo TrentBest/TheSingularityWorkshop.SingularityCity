@@ -50,11 +50,13 @@
         "coordinateSpace": {
           "type": "object",
           "required": [
+            "frameId",
             "width",
             "height",
             "units"
           ],
           "properties": {
+            "frameId": { "type": "string", "minLength": 1 },
             "width": {
               "type": "number"
             },
