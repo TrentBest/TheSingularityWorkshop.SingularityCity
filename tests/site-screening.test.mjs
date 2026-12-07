@@ -7,6 +7,7 @@ const terrain = JSON.parse(await readFile(
 ));
 const blueprint = JSON.parse(await readFile(new URL("../data/city-blueprint.json", import.meta.url), "utf8"));
 const transform = JSON.parse(await readFile(new URL("../data/spatial/terrain-to-blueprint.json", import.meta.url), "utf8"));
+const assignmentSchema = JSON.parse(await readFile(new URL("../schemas/site-district-assignment.schema.json", import.meta.url), "utf8"));
 const first = screenTerrainCandidateSites(terrain);
 const second = screenTerrainCandidateSites(terrain);
 
@@ -61,6 +62,14 @@ assert.equal(districtAssignments.schema, "singularity-city.site-district-assignm
 assert.equal(districtAssignments.counts.total, mapped.sites.length);
 assert.equal(districtAssignments.counts.singleDistrict + districtAssignments.counts.outsideDistricts +
   districtAssignments.counts.overlappingDistricts, mapped.sites.length);
+assert.equal(districtAssignments.counts.singleDistrict, 26);
+assert.equal(districtAssignments.counts.outsideDistricts, 28);
+assert.equal(districtAssignments.counts.overlappingDistricts, 0);
+assert.deepEqual(districtAssignments, assignMappedSitesToBlueprintDistricts(mapped, blueprint),
+  "district membership must be deterministic");
+assert.equal(assignmentSchema.properties.schema.const, districtAssignments.schema);
+assert.deepEqual(assignmentSchema.properties.sites.items.properties.membership.enum,
+  ["single-district", "outside-districts", "overlapping-districts"]);
 assert.ok(districtAssignments.counts.singleDistrict > 0);
 assert.ok(districtAssignments.counts.outsideDistricts > 0);
 assert.ok(districtAssignments.sites.every(site =>
@@ -81,3 +90,11 @@ const overlapping = assignMappedSitesToBlueprintDistricts(mapped, {
 });
 assert.equal(overlapping.counts.overlappingDistricts, mapped.sites.length);
 console.log("Validated explicit mapped-site membership against blueprint district polygons without parcel inference.");
+
+const boundaryAssignment = assignMappedSitesToBlueprintDistricts({
+  ...mapped,
+  sites:[{...mapped.sites[0], point:{x:90,y:95}, coordinateUnits:"map-units"}]
+}, blueprint);
+assert.equal(boundaryAssignment.sites[0].membership, "single-district");
+assert.equal(boundaryAssignment.sites[0].districts[0].id, "workshop",
+  "district polygon boundary points are included deterministically");
