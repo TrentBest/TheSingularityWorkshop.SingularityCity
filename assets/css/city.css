@@ -252,6 +252,9 @@ body.mode-renderer .district-experience{border-color:var(--cyan)}
 .manifestation-option span,.manifestation-option small{display:block;font:10px 'DM Mono',monospace;letter-spacing:.12em;color:#9db9c2}
 .manifestation-option strong{display:block;font-size:clamp(20px,3vw,34px);margin:12px 0 8px;letter-spacing:-.04em}
 .manifestation-option small{letter-spacing:.03em;text-transform:none;font-size:11px}
+.genesis-replay{position:absolute;top:clamp(18px,3vw,38px);right:clamp(18px,3vw,42px);border:1px solid rgba(225,242,238,.38);background:rgba(5,16,23,.62);color:#edf5fa;padding:10px 14px;font:10px 'DM Mono',monospace;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(8px)}
+.genesis-replay:hover{border-color:#65e4dc;color:#65e4dc}
+@media(prefers-reduced-motion:reduce){.genesis-replay{transition:none}}
 @keyframes manifestation-reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.genesis-arrival{height:calc(100svh - 62px);min-height:500px}.manifestation-choice{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:10px}.manifestation-option{width:100%;padding:16px 18px}.manifestation-option strong{font-size:23px}.genesis-signature{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.manifestation-choice{animation:none}.manifestation-option{transition:none}}
