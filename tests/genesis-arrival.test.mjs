@@ -11,7 +11,9 @@ const doc=await readFile(new URL("../docs/GENESIS_AND_MANIFESTATION.md",import.m
 test("City opens with a silent nature-to-city genesis sequence and a real mode choice",()=>{
  assert.match(html,/id="genesis-world"/);assert.match(html,/id="manifestation-choice"/);assert.match(html,/city-genesis\.mjs/);
  assert.match(html,/street\.html/);assert.match(html,/isometric\.html/);
- assert.match(genesis,/drawNature/);assert.match(genesis,/drawCity/);assert.match(genesis,/duration=26000/);
+ assert.match(genesis,/drawNature/);assert.match(genesis,/drawCity/);assert.match(genesis,/duration\\s*=\\s*26000/);
+ assert.match(genesis,/length: 1050/);assert.match(genesis,/drawSkylineAtmosphere/);assert.match(genesis,/drawInfrastructure/);
+ assert.match(genesis,/drawRiver/);assert.match(genesis,/prefers-reduced-motion/);assert.match(genesis,/showFinalCity/);
 });
 test("first-person and isometric manifestations are separately reachable and share district records",()=>{
  assert.match(isoHtml,/iso-world/);assert.match(isoHtml,/isometric-city\.mjs/);assert.match(iso,/canvas\.addEventListener\("click"/);assert.match(iso,/target=\{/);
