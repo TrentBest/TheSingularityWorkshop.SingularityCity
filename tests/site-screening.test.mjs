@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { mapScreenedSitesToBlueprint, screenTerrainCandidateSites } from "../assets/js/site-screening.mjs";
+import { assignMappedSitesToBlueprintDistricts, mapScreenedSitesToBlueprint, screenTerrainCandidateSites } from "../assets/js/site-screening.mjs";
 
 const terrain = JSON.parse(await readFile(
   new URL("../data/terrain/city-terrain.json", import.meta.url), "utf8"
@@ -55,3 +55,29 @@ assert.throws(() => mapScreenedSitesToBlueprint(first, blueprint, {...transform,
 assert.throws(() => mapScreenedSitesToBlueprint(first, {...blueprint,
   coordinateSpace:{...blueprint.coordinateSpace,width:10}}, {...transform,
   matrix:[100,0,0,100]}), /outside/);
+
+const districtAssignments = assignMappedSitesToBlueprintDistricts(mapped, blueprint);
+assert.equal(districtAssignments.schema, "singularity-city.site-district-assignment.v1");
+assert.equal(districtAssignments.counts.total, mapped.sites.length);
+assert.equal(districtAssignments.counts.singleDistrict + districtAssignments.counts.outsideDistricts +
+  districtAssignments.counts.overlappingDistricts, mapped.sites.length);
+assert.ok(districtAssignments.counts.singleDistrict > 0);
+assert.ok(districtAssignments.counts.outsideDistricts > 0);
+assert.ok(districtAssignments.sites.every(site =>
+  site.membership !== "single-district" || site.districts.length === 1));
+assert.ok(districtAssignments.limitations.some(value => value.includes("no parcel allocation")));
+assert.throws(() => assignMappedSitesToBlueprintDistricts(mapped, {
+  ...blueprint, coordinateSpace: {...blueprint.coordinateSpace, frameId:"other-frame"}
+}), /exact target frame/);
+assert.throws(() => assignMappedSitesToBlueprintDistricts(mapped, {
+  ...blueprint, districts:[{id:"broken",name:"Broken",polygon:[[0,0],[1,1]]}]
+}), /finite polygon/);
+const overlapping = assignMappedSitesToBlueprintDistricts(mapped, {
+  ...blueprint,
+  districts:[
+    {id:"all-a",name:"All A",polygon:[[-1,-1],[901,-1],[901,591],[-1,591]]},
+    {id:"all-b",name:"All B",polygon:[[-1,-1],[901,-1],[901,591],[-1,591]]}
+  ]
+});
+assert.equal(overlapping.counts.overlappingDistricts, mapped.sites.length);
+console.log("Validated explicit mapped-site membership against blueprint district polygons without parcel inference.");
