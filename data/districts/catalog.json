@@ -1,0 +1,38 @@
+{
+  "schema": "singularity-city.district-catalog.v1",
+  "cityId": "singularity-city",
+  "blueprintFrameId": "singularity-city-blueprint-local-v1",
+  "districts": [
+    {
+      "id": "workshop",
+      "description": "The creator district: workshops, laboratories, studios and places where new capabilities are made.",
+      "modelStatus": "blueprint-only",
+      "modelPath": null
+    },
+    {
+      "id": "civic",
+      "description": "The civic heart: public institutions, gathering places, services and the everyday machinery of city life.",
+      "modelStatus": "connected-synthetic-proof",
+      "modelPath": "data/districts/civic-quarter.json",
+      "spatialTransformPath": "data/spatial/civic-quarter-to-blueprint.json"
+    },
+    {
+      "id": "transit",
+      "description": "A junction of routes and connections. Follow the lines that make distant places reachable.",
+      "modelStatus": "blueprint-only",
+      "modelPath": null
+    },
+    {
+      "id": "underworks",
+      "description": "Below the civic surface: municipal service spaces, maintenance corridors and hidden infrastructure.",
+      "modelStatus": "blueprint-only",
+      "modelPath": null
+    },
+    {
+      "id": "waterfront",
+      "description": "A working edge between city and sea: harbor activity, logistics, construction and public access.",
+      "modelStatus": "blueprint-only",
+      "modelPath": null
+    }
+  ]
+}
