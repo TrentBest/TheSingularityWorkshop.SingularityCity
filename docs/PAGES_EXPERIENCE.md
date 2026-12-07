@@ -16,7 +16,7 @@ The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner fo
 ## Build and publication
 
 - Pushes and pull requests targeting `development` validate the static City experience and its source-backed tests.
-- The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, and CiAi repository/progress declarations.
+- The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, a generated `storybuilder-destination.json` declaration bound to the exact source SHA, and CiAi repository/progress declarations.
 - CiAi validates the repository manifest and weighted progress declaration.
 - Publication requires a manual `workflow_dispatch` on `development` with explicit `deploy=true`.
 - The deploy job calls CiAi's reusable workflow pinned to `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`.
@@ -27,7 +27,7 @@ A successful artifact build does not prove that a public deployment succeeded or
 
 The repository manifest records the Visualize runner as a Pages build dependency and CiAi as the pinned deployment/validation dependency. Physics, Economy, StoryBuilder, and destination Experiences remain domain relationships unless a source-backed build contract establishes otherwise.
 
-The progress declaration leaves workstream completion unassessed. It does not infer percentages from the number of pages, fixtures, schemas, or documentation files.
+The generated StoryBuilder declaration describes the City-specific narrative beats, ownership boundaries, implemented/illustrative/verified claims, first-person and isometric controls, accessibility behavior, and contextual Workshop handoffs. StoryBuilder owns the shared narrative contract; City owns the technical implementation and validates every local claim. The progress declaration leaves workstream completion unassessed. It does not infer percentages from the number of pages, fixtures, schemas, or documentation files.
 
 ## Local verification
 
