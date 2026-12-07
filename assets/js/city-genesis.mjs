@@ -1,39 +1,369 @@
-const canvas=document.querySelector("#genesis-world");
-const ctx=canvas.getContext("2d",{alpha:false});
-const chooser=document.querySelector("#manifestation-choice");
-const skip=document.querySelector("#skip-genesis");
-const duration=26000;
-const start=performance.now();
-let finished=false,frame=0;
+const canvas = document.querySelector("#genesis-world");
+const ctx = canvas.getContext("2d", { alpha: false });
+const chooser = document.querySelector("#manifestation-choice");
+const skip = document.querySelector("#skip-genesis");
+const duration = 26000;
+const start = performance.now();
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let finished = false;
+let frame = 0;
+let pixelRatio = 1;
+
 document.body.classList.add("genesis-playing");
-const rand=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-const buildings=Array.from({length:760},(_,i)=>{const gx=(i%38)-19,gz=Math.floor(i/38)-10;const jitter=(rand(i+4)-.5)*.58;const x=gx*.041+jitter,z=gz*.061+(rand(i+81)-.5)*.035;const dist=Math.hypot(x*.8,z+0.18);const height=2.5+rand(i+200)*11+Math.max(0,1-dist)*13;const phase=Math.min(.99,.19+dist*.21+rand(i+300)*.21);return{x,z,height,phase,w:.012+rand(i+400)*.008,color:rand(i+500)}});
-function resize(){const d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
-function path(points,fill){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
-function drawNature(w,h,t){const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#91b8c4");sky.addColorStop(.52,"#d4d2b2");sky.addColorStop(1,"#334b3c");ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-path([[0,h*.58],[w*.12,h*.36],[w*.24,h*.54],[w*.4,h*.31],[w*.53,h*.52],[w*.7,h*.29],[w*.86,h*.48],[w,h*.34],[w,h],[0,h]],"#657c69");
-path([[0,h*.68],[w*.2,h*.55],[w*.37,h*.69],[w*.58,h*.51],[w*.78,h*.67],[w,h*.54],[w,h],[0,h]],"#405e4a");
-ctx.beginPath();ctx.moveTo(w*.66,h);ctx.bezierCurveTo(w*.61,h*.83,w*.48,h*.8,w*.52,h*.65);ctx.bezierCurveTo(w*.57,h*.48,w*.39,h*.5,w*.38,h*.41);ctx.strokeStyle="#77aeb1";ctx.lineWidth=Math.max(12,w*.025);ctx.stroke();
-for(let i=0;i<210;i++){const x=rand(i+9)*w,y=h*(.55+rand(i+71)*.42),r=2+rand(i+99)*8;ctx.fillStyle=["#193d32","#28523b","#416a46"][i%3];ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+
+const rand = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+const towers = Array.from({ length: 1050 }, (_, i) => {
+  const column = i % 50;
+  const row = Math.floor(i / 50);
+  const x = (column - 24.5) / 25 + (rand(i + 4) - 0.5) * 0.035;
+  const depth = row / 20;
+  const district = Math.max(0, 1 - Math.abs(x) * 0.72) * (0.45 + rand(i + 81) * 0.55);
+  const height = 0.035 + rand(i + 200) * 0.13 + district * 0.19;
+  const landmark = rand(i + 700) > 0.982;
+  return {
+    x, depth, height: landmark ? height * 1.8 : height,
+    phase: Math.min(0.94, 0.13 + depth * 0.37 + rand(i + 300) * 0.28),
+    width: 0.006 + rand(i + 400) * 0.009,
+    hue: rand(i + 500),
+    landmark,
+    antenna: landmark && rand(i + 900) > 0.45
+  };
+}).sort((a, b) => a.depth - b.depth);
+
+function resize() {
+  pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 }
-function drawCity(w,h,t){const horizon=h*.49,ground=h*.84;
-const water=ctx.createLinearGradient(0,horizon,0,h);water.addColorStop(0,"#284f58");water.addColorStop(1,"#101d2a");ctx.fillStyle=water;ctx.fillRect(0,horizon,w,h-horizon);
-ctx.save();ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(w*.64,h);ctx.bezierCurveTo(w*.6,h*.83,w*.47,h*.78,w*.52,h*.63);ctx.bezierCurveTo(w*.57,h*.48,w*.39,h*.49,w*.38,h*.39);ctx.lineTo(w*.42,h*.39);ctx.bezierCurveTo(w*.43,h*.52,w*.62,h*.54,w*.57,h*.67);ctx.bezierCurveTo(w*.52,h*.8,w*.66,h*.85,w*.69,h);ctx.fillStyle="#173b48";ctx.fill();ctx.restore();
-const progress=Math.max(0,(t-.12)/.78);
-const roadAlpha=Math.min(1,progress*2.1);
-ctx.globalAlpha=roadAlpha;ctx.strokeStyle="#8e9a8a";ctx.lineWidth=Math.max(3,w*.004);
-for(const k of [-.32,-.16,0,.16,.32]){ctx.beginPath();ctx.moveTo(w*.5+k*w*.15,ground);ctx.lineTo(w*.5+k*w*.7,horizon);ctx.stroke()}
-ctx.beginPath();ctx.ellipse(w*.5,ground,w*.48,h*.12,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
-for(const b of buildings){const age=Math.max(0,Math.min(1,(progress-b.phase)/.12));if(age<=0)continue;const perspective=1/(1+Math.max(-.7,b.z)*1.25);const x=w*(.5+b.x*perspective);const base=h*(.52+b.z*.31);const bw=w*b.w*perspective;const bh=h*(b.height/23)*perspective*age;const depth=bw*.42;
-ctx.fillStyle=b.color<.33?"#263f4c":b.color<.66?"#365968":"#536c78";ctx.fillRect(x-bw/2,base-bh,bw,bh);
-path([[x+bw/2,base-bh],[x+bw/2+depth,base-bh-depth*.32],[x+bw/2+depth,base-depth*.32],[x+bw/2,base]],"#172f3b");
-ctx.fillStyle="#b4d5d1";const rows=Math.min(14,Math.floor(bh/7));for(let r=0;r<rows;r++){const yy=base-bh+4+r*(bh/Math.max(1,rows));for(let c=0;c<2;c++){const xx=x-bw/2+3+c*(bw/2);ctx.globalAlpha=.16+rand(r*19+c*7+b.phase*99)*.42;ctx.fillRect(xx,yy,Math.max(1,bw*.16),Math.max(1,bh*.012))}}ctx.globalAlpha=1;
+
+function polygon(points, fill, stroke = null, lineWidth = 1) {
+  ctx.beginPath();
+  points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
 }
-if(progress>.55){const a=Math.min(1,(progress-.55)*2);ctx.globalAlpha=a;ctx.strokeStyle="#d7d9d0";ctx.lineWidth=Math.max(2,w*.003);ctx.beginPath();ctx.moveTo(w*.08,h*.63);ctx.bezierCurveTo(w*.3,h*.52,w*.72,h*.57,w*.94,h*.43);ctx.stroke();ctx.globalAlpha=1}
-const haze=ctx.createLinearGradient(0,horizon,0,horizon+h*.24);haze.addColorStop(0,"rgba(202,219,210,.28)");haze.addColorStop(1,"rgba(202,219,210,0)");ctx.fillStyle=haze;ctx.fillRect(0,horizon,w,h*.24);
+
+function drawNature(w, h, t) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, "#6b9aa9");
+  sky.addColorStop(0.48, "#c4c9b0");
+  sky.addColorStop(1, "#243e39");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  const sun = ctx.createRadialGradient(w * 0.72, h * 0.28, 2, w * 0.72, h * 0.28, h * 0.28);
+  sun.addColorStop(0, "rgba(255,239,194,.72)");
+  sun.addColorStop(1, "rgba(255,239,194,0)");
+  ctx.fillStyle = sun;
+  ctx.fillRect(0, 0, w, h);
+
+  polygon([[0,h*.55],[w*.12,h*.34],[w*.24,h*.51],[w*.4,h*.29],[w*.54,h*.5],[w*.7,h*.27],[w*.86,h*.46],[w,h*.32],[w,h],[0,h]], "#607b70");
+  polygon([[0,h*.68],[w*.2,h*.53],[w*.37,h*.68],[w*.58,h*.49],[w*.78,h*.65],[w,h*.52],[w,h],[0,h]], "#385c49");
+
+  ctx.beginPath();
+  ctx.moveTo(w * 0.66, h);
+  ctx.bezierCurveTo(w * 0.61, h * 0.83, w * 0.48, h * 0.8, w * 0.52, h * 0.65);
+  ctx.bezierCurveTo(w * 0.57, h * 0.48, w * 0.39, h * 0.5, w * 0.38, h * 0.41);
+  ctx.strokeStyle = "#75aeb0";
+  ctx.lineWidth = Math.max(12, w * 0.025);
+  ctx.stroke();
+
+  for (let i = 0; i < 260; i++) {
+    const x = rand(i + 9) * w;
+    const y = h * (0.55 + rand(i + 71) * 0.42);
+    const radius = 2 + rand(i + 99) * Math.max(3, w * 0.006);
+    ctx.fillStyle = ["#193b31", "#28533c", "#456b49"][i % 3];
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
-function render(now){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h){requestAnimationFrame(render);return}if(canvas.width!==Math.round(w*Math.min(devicePixelRatio||1,2)))resize();const elapsed=finished?duration:now-start;const t=Math.min(1,elapsed/duration);ctx.clearRect(0,0,w,h);drawNature(w,h,t);if(t>.12){ctx.save();ctx.globalAlpha=Math.min(1,(t-.12)*2.6);drawCity(w,h,t);ctx.restore()}
-if(t>=1&&!finished){finished=true;chooser.hidden=false;skip.hidden=true;document.body.classList.remove("genesis-playing");canvas.setAttribute("aria-label","The city has reached its present-day state. Choose a way to enter.");}
-frame=requestAnimationFrame(render)}
-skip.addEventListener("click",()=>{if(!finished){finished=true;chooser.hidden=false;skip.hidden=true;document.body.classList.remove("genesis-playing");drawNature(canvas.clientWidth,canvas.clientHeight,1);drawCity(canvas.clientWidth,canvas.clientHeight,1)}});
-window.addEventListener("resize",resize);resize();canvas.setAttribute("aria-label","A silent time-lapse from untouched nature through settlement growth to a dense futuristic city");requestAnimationFrame(render);
+
+function drawSkylineAtmosphere(w, h, progress) {
+  const horizon = h * 0.43;
+  const glow = ctx.createRadialGradient(w * 0.5, horizon, 2, w * 0.5, horizon, w * 0.48);
+  glow.addColorStop(0, "rgba(87,206,211,.2)");
+  glow.addColorStop(1, "rgba(87,206,211,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h * 0.78);
+
+  for (let i = 0; i < 90; i++) {
+    const x = rand(i + 1600) * w;
+    const y = rand(i + 1700) * h * 0.37;
+    ctx.fillStyle = `rgba(205,235,239,${0.12 + rand(i + 1800) * 0.35})`;
+    ctx.fillRect(x, y, 1.2, 1.2);
+  }
+
+  const orbitalAlpha = Math.max(0, Math.min(0.55, (progress - 0.68) * 1.7));
+  if (orbitalAlpha > 0) {
+    ctx.save();
+    ctx.globalAlpha = orbitalAlpha;
+    ctx.strokeStyle = "#8edee0";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.2, w * 0.34, h * 0.105, -0.12, Math.PI * 1.08, Math.PI * 1.92);
+    ctx.stroke();
+    ctx.fillStyle = "#b8f5ee";
+    ctx.beginPath();
+    ctx.arc(w * 0.81, h * 0.13, Math.max(2, w * 0.003), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawInfrastructure(w, h, progress) {
+  const horizon = h * 0.45;
+  const ground = h * 0.88;
+  const reveal = Math.max(0, Math.min(1, (progress - 0.08) * 2.8));
+  if (!reveal) return;
+
+  ctx.save();
+  ctx.globalAlpha = reveal * 0.78;
+  ctx.lineCap = "round";
+
+  // A coherent street grid converges toward the urban core.
+  for (let i = -7; i <= 7; i++) {
+    const offset = i / 7;
+    ctx.beginPath();
+    ctx.moveTo(w * (0.5 + offset * 0.48), ground);
+    ctx.lineTo(w * (0.5 + offset * 0.075), horizon);
+    ctx.strokeStyle = i % 2 === 0 ? "#b5b9a6" : "#758d91";
+    ctx.lineWidth = i % 2 === 0 ? Math.max(2, w * 0.0022) : 1;
+    ctx.stroke();
+  }
+  for (let i = 0; i < 7; i++) {
+    const y = horizon + (ground - horizon) * Math.pow(i / 7, 1.55);
+    ctx.beginPath();
+    ctx.moveTo(w * (0.5 - (0.05 + i * 0.07)), y);
+    ctx.lineTo(w * (0.5 + (0.05 + i * 0.07)), y);
+    ctx.strokeStyle = "#a6b6ad";
+    ctx.lineWidth = Math.max(1, w * 0.0017);
+    ctx.stroke();
+  }
+
+  // Elevated transit spine and bridges.
+  if (progress > 0.38) {
+    ctx.globalAlpha = Math.min(0.85, (progress - 0.38) * 2);
+    ctx.beginPath();
+    ctx.moveTo(w * 0.06, h * 0.65);
+    ctx.bezierCurveTo(w * 0.3, h * 0.54, w * 0.68, h * 0.58, w * 0.94, h * 0.46);
+    ctx.strokeStyle = "#d6c49a";
+    ctx.lineWidth = Math.max(3, w * 0.004);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(w * 0.12, h * 0.69);
+    ctx.bezierCurveTo(w * 0.36, h * 0.58, w * 0.7, h * 0.62, w * 0.91, h * 0.51);
+    ctx.strokeStyle = "#4bd2d0";
+    ctx.lineWidth = Math.max(1, w * 0.0015);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawRiver(w, h, progress) {
+  const reveal = Math.max(0, Math.min(1, (progress - 0.02) * 2.2));
+  if (!reveal) return;
+  ctx.save();
+  ctx.globalAlpha = reveal;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.68, h);
+  ctx.bezierCurveTo(w * 0.61, h * 0.83, w * 0.47, h * 0.79, w * 0.52, h * 0.64);
+  ctx.bezierCurveTo(w * 0.58, h * 0.49, w * 0.39, h * 0.49, w * 0.38, h * 0.4);
+  ctx.lineTo(w * 0.415, h * 0.4);
+  ctx.bezierCurveTo(w * 0.43, h * 0.53, w * 0.63, h * 0.54, w * 0.565, h * 0.68);
+  ctx.bezierCurveTo(w * 0.52, h * 0.8, w * 0.68, h * 0.86, w * 0.72, h);
+  ctx.closePath();
+  const water = ctx.createLinearGradient(0, h * 0.4, w * 0.4, h);
+  water.addColorStop(0, "#2b8190");
+  water.addColorStop(1, "#102d40");
+  ctx.fillStyle = water;
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(129,231,226,.42)";
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 18; i++) {
+    const y = h * (0.54 + i * 0.025);
+    ctx.beginPath();
+    ctx.moveTo(w * (0.42 + i * 0.006), y);
+    ctx.lineTo(w * (0.5 + i * 0.008), y - h * 0.008);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawTower(b, w, h, progress, time) {
+  const age = Math.max(0, Math.min(1, (progress - b.phase) / 0.105));
+  if (age <= 0) return;
+
+  const perspective = 0.48 + b.depth * 1.02;
+  const x = w * (0.5 + b.x * perspective * 0.49);
+  const base = h * (0.435 + b.depth * 0.42);
+  const width = Math.max(2, w * b.width * perspective);
+  const height = h * b.height * perspective * age;
+  const depth = width * 0.34;
+  const top = base - height;
+  const palette = b.hue < 0.25 ? ["#263f51", "#172d3d"] :
+    b.hue < 0.5 ? ["#315a68", "#1a3948"] :
+    b.hue < 0.75 ? ["#536b78", "#283e4c"] : ["#365c62", "#193c49"];
+  const front = palette[0];
+  const side = palette[1];
+
+  polygon([[x-width/2,base],[x-width/2,top+depth*.18],[x,top],[x+width/2,top+depth*.18],[x+width/2,base]], front, "rgba(151,214,218,.18)", 0.65);
+  polygon([[x+width/2,top+depth*.18],[x+width/2+depth,top+depth*.5],[x+width/2+depth,base+depth*.3],[x+width/2,base]], side);
+  polygon([[x-width/2,top+depth*.18],[x,top],[x+width/2,top+depth*.18],[x+width/2+depth,top+depth*.5],[x+depth*.1,top+depth*.38]], "#527a83");
+
+  const floors = Math.min(34, Math.floor(height / Math.max(5, h * 0.012)));
+  const columns = width > 16 ? 3 : 2;
+  for (let floor = 0; floor < floors; floor++) {
+    const y = top + depth * 0.2 + (height / Math.max(1, floors)) * (floor + 0.45);
+    for (let column = 0; column < columns; column++) {
+      const lit = rand(floor * 43 + column * 13 + b.phase * 900) > 0.27;
+      if (!lit) continue;
+      const wx = x - width * 0.39 + column * (width * 0.34);
+      const flicker = 0.72 + Math.sin(time * 0.001 + floor * 0.4 + column) * 0.12;
+      ctx.fillStyle = b.hue > 0.72 ? `rgba(112,232,221,${flicker})` : `rgba(226,211,163,${flicker * 0.76})`;
+      ctx.fillRect(wx, y, Math.max(1, width * 0.105), Math.max(1.2, h * 0.0035));
+    }
+  }
+
+  if (b.landmark && height > h * 0.09) {
+    ctx.strokeStyle = "rgba(117,235,227,.82)";
+    ctx.lineWidth = Math.max(1, w * 0.0012);
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.lineTo(x, top - h * 0.045);
+    ctx.stroke();
+    ctx.fillStyle = "#a8fff1";
+    ctx.beginPath();
+    ctx.arc(x, top - h * 0.046, Math.max(1.5, w * 0.002), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (b.antenna && height > h * 0.13) {
+    ctx.strokeStyle = "rgba(115,226,235,.65)";
+    ctx.beginPath();
+    ctx.moveTo(x + width * 0.18, top + depth * 0.12);
+    ctx.lineTo(x + width * 0.18, top - h * 0.035);
+    ctx.stroke();
+  }
+}
+
+function drawCity(w, h, t, now) {
+  const progress = Math.max(0, Math.min(1, (t - 0.1) / 0.82));
+  const horizon = h * 0.43;
+  const ground = h * 0.88;
+  const urbanSky = ctx.createLinearGradient(0, 0, 0, h);
+  urbanSky.addColorStop(0, "#071522");
+  urbanSky.addColorStop(0.42, "#183747");
+  urbanSky.addColorStop(0.72, "#243f48");
+  urbanSky.addColorStop(1, "#111f2b");
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, (t - 0.1) * 2.5);
+  ctx.fillStyle = urbanSky;
+  ctx.fillRect(0, 0, w, h);
+
+  drawSkylineAtmosphere(w, h, progress);
+  drawRiver(w, h, progress);
+  drawInfrastructure(w, h, progress);
+
+  for (const tower of towers) drawTower(tower, w, h, progress, now);
+
+  // Moving light traces make the transit network feel inhabited, not static.
+  if (progress > 0.62) {
+    ctx.globalAlpha = Math.min(0.8, (progress - 0.62) * 2.1);
+    for (let i = 0; i < 9; i++) {
+      const travel = (now * (0.000025 + i * 0.000001) + i * 0.117) % 1;
+      const x = w * (0.08 + travel * 0.82);
+      const y = h * (0.63 - travel * 0.13 + Math.sin(travel * 8 + i) * 0.018);
+      ctx.fillStyle = i % 3 === 0 ? "#a9fff0" : "#f2d7a0";
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = 9;
+      ctx.fillRect(x, y, Math.max(3, w * 0.006), Math.max(1.5, h * 0.002));
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  // A restrained atmospheric veil separates the distant core from foreground massing.
+  const haze = ctx.createLinearGradient(0, horizon, 0, horizon + h * 0.24);
+  haze.addColorStop(0, "rgba(176,220,214,.2)");
+  haze.addColorStop(1, "rgba(176,220,214,0)");
+  ctx.fillStyle = haze;
+  ctx.fillRect(0, horizon, w, h * 0.24);
+  ctx.restore();
+}
+
+function revealChoice() {
+  if (finished) return;
+  finished = true;
+  chooser.hidden = false;
+  skip.hidden = true;
+  document.body.classList.remove("genesis-playing");
+  canvas.setAttribute("aria-label", "A dense futuristic city has emerged. Choose a way to enter.");
+}
+
+function render(now) {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !h) {
+    frame = requestAnimationFrame(render);
+    return;
+  }
+  const expectedWidth = Math.round(w * pixelRatio);
+  const expectedHeight = Math.round(h * pixelRatio);
+  if (canvas.width !== expectedWidth || canvas.height !== expectedHeight) resize();
+
+  const elapsed = finished || reducedMotion ? duration : now - start;
+  const t = Math.min(1, elapsed / duration);
+  ctx.clearRect(0, 0, w, h);
+  drawNature(w, h, t);
+  if (t > 0.1) drawCity(w, h, t, now);
+  if (t >= 1) revealChoice();
+  if (!finished) frame = requestAnimationFrame(render);
+}
+
+function showFinalCity() {
+  finished = false;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (w && h) {
+    resize();
+    drawNature(w, h, 1);
+    drawCity(w, h, 1, performance.now());
+  }
+  revealChoice();
+}
+
+skip.addEventListener("click", () => {
+  cancelAnimationFrame(frame);
+  showFinalCity();
+});
+
+window.addEventListener("resize", () => {
+  resize();
+  if (finished) {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    drawNature(w, h, 1);
+    drawCity(w, h, 1, performance.now());
+  }
+});
+
+resize();
+canvas.setAttribute("aria-label", "A silent time-lapse from untouched landscape to a dense, illuminated futuristic city");
+if (reducedMotion) {
+  showFinalCity();
+} else {
+  frame = requestAnimationFrame(render);
+}
