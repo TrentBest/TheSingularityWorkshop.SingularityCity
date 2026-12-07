@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/schemas/district-catalog.schema.json",
+  "title": "Singularity City District Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "cityId", "blueprintFrameId", "districts"],
+  "properties": {
+    "schema": { "const": "singularity-city.district-catalog.v1" },
+    "cityId": { "type": "string", "minLength": 1 },
+    "blueprintFrameId": { "type": "string", "minLength": 1 },
+    "districts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "modelStatus", "modelPath"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "description": { "type": "string", "minLength": 1 },
+          "modelStatus": { "enum": ["blueprint-only", "connected-synthetic-proof", "connected-validated"] },
+          "modelPath": { "type": ["string", "null"] },
+          "spatialTransformPath": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "modelPath": { "type": "string" } }, "required": ["modelPath"] },
+            "then": { "required": ["spatialTransformPath"] }
+          },
+          {
+            "if": { "properties": { "modelStatus": { "const": "blueprint-only" } }, "required": ["modelStatus"] },
+            "then": { "properties": { "modelPath": { "type": "null" } } }
+          }
+        ]
+      }
+    }
+  }
+}
