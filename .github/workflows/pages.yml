@@ -99,6 +99,7 @@ jobs:
           test -s assets/js/site-screening.mjs
           test -s data/spatial/terrain-to-blueprint.json
           test -s schemas/city-spatial-transform.schema.json
+          test -s schemas/site-district-assignment.schema.json
           test -s tests/site-screening.test.mjs
           test -s docs/TERRAIN_SITE_SCREENING.md
           test -s assets/js/physics-terrain-adapter.mjs
