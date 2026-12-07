@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { generateParcels } from "../assets/js/city-generator.mjs";
+import { transformSpatialPoint, validateSpatialTransform } from "../assets/js/spatial-transform.mjs";
 const json=p=>JSON.parse(readFileSync(p,"utf8"));
-const catalog=json("data/places.json"), blueprint=json("data/city-blueprint.json"), schema=json("schemas/city-blueprint.schema.json"), researchSchema=json("schemas/source-observation.schema.json"), systems=json("data/city-systems.json"), systemsSchema=json("schemas/city-systems.schema.json"), district=json("data/districts/civic-quarter.json"), districtSchema=json("schemas/civic-district.schema.json"), terrain=json("data/terrain/city-terrain.json"), terrainSchema=json("schemas/city-terrain.schema.json"), mapLayers=json("data/map-layers.json"), mapLayersSchema=json("schemas/map-layer-catalog.schema.json");
+const catalog=json("data/places.json"), blueprint=json("data/city-blueprint.json"), schema=json("schemas/city-blueprint.schema.json"), researchSchema=json("schemas/source-observation.schema.json"), systems=json("data/city-systems.json"), systemsSchema=json("schemas/city-systems.schema.json"), district=json("data/districts/civic-quarter.json"), districtSchema=json("schemas/civic-district.schema.json"), districtCatalog=json("data/districts/catalog.json"), districtCatalogSchema=json("schemas/district-catalog.schema.json"), civicTransform=json("data/spatial/civic-quarter-to-blueprint.json"), terrain=json("data/terrain/city-terrain.json"), terrainSchema=json("schemas/city-terrain.schema.json"), mapLayers=json("data/map-layers.json"), mapLayersSchema=json("schemas/map-layer-catalog.schema.json");
 assert.equal(catalog.schema,"singularity-city.catalog.v1");
 assert.ok(catalog.city?.id && Array.isArray(catalog.places) && catalog.places.length);
 assert.equal(blueprint.schema,"singularity-city.blueprint.v1");
@@ -61,6 +62,32 @@ assert.equal(district.schema,"singularity-city.district-model.v1");
 assert.equal(district.cityId,catalog.city.id);
 assert.equal(districtSchema.properties.schema.const,district.schema);
 assert.equal(district.district.id,"civic");
+assert.equal(districtCatalog.schema,"singularity-city.district-catalog.v1");
+assert.equal(districtCatalog.cityId,blueprint.cityId);
+assert.equal(districtCatalogSchema.properties.schema.const,districtCatalog.schema);
+assert.equal(districtCatalog.blueprintFrameId,blueprint.coordinateSpace.frameId);
+const districtRecords=new Map(districtCatalog.districts.map(item=>[item.id,item]));
+assert.equal(districtRecords.size,blueprint.districts.length,"district catalog identities must be unique");
+assert.deepEqual([...districtRecords.keys()].sort(),blueprint.districts.map(item=>item.id).sort(),"every blueprint district must have one catalog record");
+for(const item of districtCatalog.districts){
+ assert.ok(item.description&&["blueprint-only","connected-synthetic-proof","connected-validated"].includes(item.modelStatus));
+ if(item.modelPath){
+  assert.ok(existsSync(item.modelPath),"missing district model "+item.modelPath);
+  assert.ok(item.spatialTransformPath&&existsSync(item.spatialTransformPath),"missing spatial transform for "+item.id);
+  const model=json(item.modelPath),transform=validateSpatialTransform(json(item.spatialTransformPath));
+  assert.equal(model.district.id,item.id);
+  assert.equal(transform.sourceFrame.id,model.district.coordinateSpace.frameId);
+  assert.equal(transform.targetFrame.id,blueprint.coordinateSpace.frameId);
+ }else assert.equal(item.modelStatus,"blueprint-only",item.id+" without a model must remain blueprint-only");
+}
+assert.equal(districtCatalog.districts.filter(item=>item.modelStatus==="blueprint-only").length,4);
+assert.equal(district.district.coordinateSpace.frameId,civicTransform.sourceFrame.id);
+assert.equal(civicTransform.targetFrame.id,blueprint.coordinateSpace.frameId);
+const civicOrigin=transformSpatialPoint({x:0,y:0},civicTransform);
+const civicExtent=transformSpatialPoint({x:640,y:420},civicTransform);
+assert.deepEqual(civicOrigin,{x:475,y:75});
+assert.ok(Math.abs(civicExtent.x-810)<1e-9&&Math.abs(civicExtent.y-290)<1e-9,"Civic Quarter transform must map its local extent to the declared district bounds");
+
 assert.equal(district.provenance.kind,"synthetic-authored-fixture");
 const unique=(items,label)=>{const ids=new Set();for(const item of items){assert.ok(item.id&&!ids.has(item.id),`duplicate ${label} id: ${item.id}`);ids.add(item.id);}return ids;};
 const parcelIds=unique(district.parcels,"parcel"),buildingIds=unique(district.buildings,"building"),roomIds=unique(district.buildings.flatMap(b=>b.rooms),"room");
