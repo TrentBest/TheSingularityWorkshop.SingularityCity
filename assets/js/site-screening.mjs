@@ -163,3 +163,97 @@ export function mapScreenedSitesToBlueprint(screening, blueprint, transform) {
     sourceFrame:valid.sourceFrame,targetFrame:valid.targetFrame,sourceCityId:screening.sourceCityId,
     blueprintCityId:blueprint.cityId,sites:Object.freeze(sites) });
 }
+
+
+const pointOnSegment = (point, start, end) => {
+  const cross = (point.y - start[1]) * (end[0] - start[0]) -
+    (point.x - start[0]) * (end[1] - start[1]);
+  const scale = Math.max(1, Math.abs(end[0] - start[0]), Math.abs(end[1] - start[1]));
+  if (Math.abs(cross) > Number.EPSILON * 16 * scale) return false;
+  const dot = (point.x - start[0]) * (point.x - end[0]) +
+    (point.y - start[1]) * (point.y - end[1]);
+  return dot <= Number.EPSILON * 16 * scale * scale;
+};
+
+function pointInDistrict(point, polygon) {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const start = polygon[j];
+    const end = polygon[i];
+    if (pointOnSegment(point, start, end)) return true;
+    const crosses = (start[1] > point.y) !== (end[1] > point.y) &&
+      point.x < ((end[0] - start[0]) * (point.y - start[1])) /
+        (end[1] - start[1]) + start[0];
+    if (crosses) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * Assigns mapped representative points to blueprint district polygons.
+ * This is spatial membership only: it does not allocate parcels or establish
+ * zoning, ownership, environmental suitability, or development permission.
+ */
+export function assignMappedSitesToBlueprintDistricts(mapping, blueprint) {
+  if (!mapping || !Array.isArray(mapping.sites) || !mapping.targetFrame ||
+      !blueprint?.coordinateSpace || !Array.isArray(blueprint.districts) ||
+      blueprint.districts.length === 0)
+    throw new TypeError("A mapped site set and blueprint with district polygons are required.");
+  const frame = mapping.targetFrame;
+  const target = blueprint.coordinateSpace;
+  if (frame.id !== target.frameId || frame.units !== target.units)
+    throw new Error("Mapped sites and blueprint districts must share the exact target frame and units.");
+  for (const district of blueprint.districts) {
+    if (typeof district.id !== "string" || !district.id ||
+        typeof district.name !== "string" || !Array.isArray(district.polygon) ||
+        district.polygon.length < 3 ||
+        !district.polygon.every(point => Array.isArray(point) && point.length === 2 && point.every(finite)))
+      throw new TypeError("Every blueprint district requires an identity and finite polygon.");
+  }
+  const sites = mapping.sites.map(site => {
+    if (!site.point || !finite(site.point.x) || !finite(site.point.y) ||
+        site.coordinateUnits !== frame.units)
+      throw new TypeError("Every mapped site must have a finite point in the target frame units.");
+    const matches = blueprint.districts
+      .filter(district => pointInDistrict(site.point, district.polygon))
+      .map(district => Object.freeze({ id: district.id, name: district.name }));
+    const membership = matches.length === 0 ? "outside-districts" :
+      matches.length === 1 ? "single-district" : "overlapping-districts";
+    return Object.freeze({
+      id: site.id,
+      point: site.point,
+      coordinateUnits: frame.units,
+      disposition: site.disposition,
+      membership,
+      districts: Object.freeze(matches),
+      reasonCodes: Object.freeze([
+        ...site.reasonCodes,
+        membership === "outside-districts" ? "no-blueprint-district-contains-point" :
+          membership === "overlapping-districts" ? "multiple-blueprint-districts-contain-point" :
+            "contained-by-blueprint-district"
+      ]),
+      hazardIds: site.hazardIds
+    });
+  });
+  const counts = Object.freeze({
+    total: sites.length,
+    singleDistrict: sites.filter(site => site.membership === "single-district").length,
+    outsideDistricts: sites.filter(site => site.membership === "outside-districts").length,
+    overlappingDistricts: sites.filter(site => site.membership === "overlapping-districts").length
+  });
+  return Object.freeze({
+    schema: "singularity-city.site-district-assignment.v1",
+    method: "mapped-representative-point-in-blueprint-district-polygon.v1",
+    sourceCityId: mapping.sourceCityId,
+    blueprintCityId: mapping.blueprintCityId,
+    targetFrame: frame,
+    counts,
+    limitations: Object.freeze([
+      "point membership only; no parcel allocation or parcel-boundary intersection",
+      "district polygons are authored blueprint fixtures, not legal planning boundaries",
+      "membership does not establish zoning, ownership, suitability, permission or buildability",
+      "a representative cell-center point does not characterize the full terrain cell"
+    ]),
+    sites: Object.freeze(sites)
+  });
+}
