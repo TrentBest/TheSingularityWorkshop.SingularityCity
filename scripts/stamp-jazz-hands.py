@@ -20,11 +20,11 @@ def stamp(root: Path) -> int:
     for page in pages:
         source = page.read_text(encoding="utf-8")
         if 'id="singularity-jazz-hands-style"' not in source:
-            source, count = re.subn(r"</head>", STYLE + "\\n</head>", source, count=1, flags=re.IGNORECASE)
+            source, count = re.subn(r"</head>", STYLE + chr(10) + "</head>", source, count=1, flags=re.IGNORECASE)
             if count != 1:
                 raise RuntimeError(f"Missing </head> in {page}")
         if 'id="singularity-jazz-hands"' not in source:
-            source, count = re.subn(r"</body>", MARK + "\\n</body>", source, count=1, flags=re.IGNORECASE)
+            source, count = re.subn(r"</body>", MARK + chr(10) + "</body>", source, count=1, flags=re.IGNORECASE)
             if count != 1:
                 raise RuntimeError(f"Missing </body> in {page}")
         page.write_text(source, encoding="utf-8")
