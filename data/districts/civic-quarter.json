@@ -6,6 +6,7 @@
     "name": "Civic Quarter",
     "modelStatus": "connected-synthetic-proof",
     "coordinateSpace": {
+      "frameId": "singularity-city-civic-quarter-local-v1",
       "width": 640,
       "height": 420,
       "units": "district-map-units"
