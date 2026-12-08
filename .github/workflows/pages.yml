@@ -195,6 +195,9 @@ jobs:
           test -s maps.html
           test -s assets/js/map-composition-viewer.mjs
           test -s data/districts/civic-quarter.json
+          test -s data/districts/workshop-campus.json
+          test -s data/spatial/workshop-campus-to-blueprint.json
+          test -s docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md
           test -s data/districts/catalog.json
           test -s data/spatial/civic-quarter-to-blueprint.json
           test -s schemas/district-catalog.schema.json
@@ -310,6 +313,9 @@ jobs:
           test -s _site/assets/js/mall.mjs
           test -s _site/data/city-blueprint.json
           test -s _site/data/districts/catalog.json
+          test -s _site/data/districts/workshop-campus.json
+          test -s _site/data/spatial/workshop-campus-to-blueprint.json
+          test -s _site/docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md
           test -s _site/data/spatial/civic-quarter-to-blueprint.json
           test -s _site/schemas/district-catalog.schema.json
           test -s _site/data/mall-leasing.json
@@ -379,13 +385,14 @@ jobs:
                   {"order": 1, "name": "Genesis arrival", "classification": "illustrative", "asset": "index.html#genesis"},
                   {"order": 2, "name": "One city, multiple manifestations", "classification": "implemented", "asset": "street.html and isometric.html"},
                   {"order": 3, "name": "Living spatial index and civic systems", "classification": "implemented", "asset": "index.html#systems"},
-                  {"order": 4, "name": "Connected district proof", "classification": "illustrative", "asset": "index.html#connected-district"},
-                  {"order": 5, "name": "Visitor exploration and Workshop handoff", "classification": "implemented", "asset": "index.html#destinations"}
+                  {"order": 4, "name": "Connected district proofs", "classification": "implemented", "asset": "docs/CIVIC_QUARTER_VERTICAL_SLICE.md and docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md"},
+                  {"order": 5, "name": "Workshop Campus: Foundry, Laboratories and Commons", "classification": "implemented", "asset": "district.html?district=workshop"},
+                  {"order": 6, "name": "Visitor exploration and Workshop handoff", "classification": "implemented", "asset": "index.html#destinations"}
               ],
               "proof": [
                   {"claim": "Pages artifact assembled and CiAi repository/progress contracts passed", "classification": "verified", "url": record["runUrl"]},
                   {"claim": "Genesis skyline and growth sequence", "classification": "illustrative", "url": "docs/GENESIS_AND_MANIFESTATION.md"},
-                  {"claim": "City spatial/civic model and browser navigation fixtures", "classification": "implemented", "url": "docs/ARCHITECTURE.md"}
+                  {"claim": "Two connected synthetic district models with validated parcel, building, room, place, entrance, mobility, transit, utility and civic-service relationships", "classification": "implemented", "url": "docs/CITY_MODEL.md"}
               ],
               "interactionMode": "first-person and isometric point-and-click",
               "controls": {"firstPerson": "WASD / arrow keys and mouse look", "isometric": "click to move and inspect; focus the canvas and use WASD or arrow keys to move", "opening": "Skip / Replay; reduced-motion visitors receive the final scene immediately"},
@@ -418,7 +425,7 @@ jobs:
       ciai-ref: e46c2b22676fcf0f04e6b832931d4f5ae4d92509
 
   deploy:
-    if: github.ref == 'refs/heads/development' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
+    if: github.ref == 'refs/heads/development' && github.event_name == 'workflow_dispatch' && inputs.deploy == true
     needs: [build, ciai-repository-contract]
     permissions:
       pages: write
