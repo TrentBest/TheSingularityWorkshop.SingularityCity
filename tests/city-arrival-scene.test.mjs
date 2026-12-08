@@ -24,12 +24,13 @@ test("the Genesis entry remains responsive and respects reduced-motion preferenc
 
 test("Workshop Campus is a connected, provenance-labelled district model", async () => {
   const readJson = async path => JSON.parse(await readFile(new URL("../" + path, import.meta.url), "utf8"));
-  const [model, catalog, transform, places, blueprint] = await Promise.all([
+  const [model, catalog, transform, places, blueprint, cityScript] = await Promise.all([
     readJson("data/districts/workshop-campus.json"),
     readJson("data/districts/catalog.json"),
     readJson("data/spatial/workshop-campus-to-blueprint.json"),
     readJson("data/places.json"),
-    readJson("data/city-blueprint.json")
+    readJson("data/city-blueprint.json"),
+    readFile(new URL("../assets/js/city.js", import.meta.url), "utf8")
   ]);
   assert.equal(model.district.id, "workshop");
   assert.equal(model.provenance.kind, "synthetic-authored-fixture");
@@ -52,6 +53,11 @@ test("Workshop Campus is a connected, provenance-labelled district model", async
   const buildingIds = unique(model.buildings, "building");
   const roomIds = unique(model.buildings.flatMap(building => building.rooms), "room");
   const placeIds = new Set(places.places.map(place => place.id));
+  for (const id of ["workshop-foundry", "workshop-laboratories", "workshop-commons"]) {
+    const place = places.places.find(item => item.id === id);
+    assert.equal(place.entryUrl, "district.html?district=workshop");
+  }
+  assert.match(cityScript, /if\(p\.entryUrl\)\{window\.location\.href=p\.entryUrl;return;\}/);
   for (const parcel of model.parcels) for (const id of parcel.buildingIds) assert.ok(buildingIds.has(id));
   for (const building of model.buildings) {
     assert.ok(parcelIds.has(building.parcelId));
