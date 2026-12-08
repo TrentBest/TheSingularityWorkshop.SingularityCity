@@ -11,14 +11,14 @@
 - StoryBuilder owns authored narrative canon, chronology, claims, and provenance; City does not convert a fixture or visitor notebook into canon.
 - CiAi owns CI evidence and the reusable Pages deployment boundary.
 
-The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner for a bounded visitor lab. That source checkout is an explicit build relationship, not a claim that City owns or duplicates the renderer.
+The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner for a bounded visitor lab. That source checkout is an explicit build relationship, not a claim that City owns or duplicates the renderer. The connected district catalog now includes both Civic Quarter and Workshop Campus; Workshop Campus adds the Capability Foundry, Research Laboratories and Creator Commons with shared parcel/building/room/place/entrance identities and connected mobility, transit, utilities and services.
 
 ## Build and publication
 
 - Pushes and pull requests targeting `development` validate the static City experience and its source-backed tests.
 - The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, a generated `storybuilder-destination.json` declaration bound to the exact source SHA, and CiAi repository/progress declarations. The first-person and isometric entrances are both copied into the artifact and checked as shipped outputs; the isometric view supports keyboard movement and reduced-motion behavior.
 - CiAi validates the repository manifest and weighted progress declaration.
-- Publication requires a manual `workflow_dispatch` on `development` with explicit `deploy=true`.
+- Publication requires a manual `workflow_dispatch` on `development` with explicit `deploy=true`. Push and pull-request runs build and validate artifacts only; they never publish.
 - The deploy job calls CiAi's reusable workflow pinned to `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`.
 
 A successful artifact build does not prove that a public deployment succeeded or that every City service, persistence path, resident, or Experience integration is implemented. The City Notebook remains browser-local unless a separately verified host persistence contract is active.
@@ -31,7 +31,7 @@ The Pages assembly stamps the StoryBuilder 👐 JAZZ HANDS signature and return-
 
 The repository manifest records the Visualize runner as a Pages build dependency and CiAi as the pinned deployment/validation dependency. Physics, Economy, StoryBuilder, and destination Experiences remain domain relationships unless a source-backed build contract establishes otherwise.
 
-The generated StoryBuilder declaration describes the City-specific narrative beats, ownership boundaries, implemented/illustrative/verified claims, first-person and isometric controls, accessibility behavior, and contextual Workshop handoffs. StoryBuilder owns the shared narrative contract; City owns the technical implementation and validates every local claim. The progress declaration leaves workstream completion unassessed. It does not infer percentages from the number of pages, fixtures, schemas, or documentation files.
+The generated StoryBuilder declaration describes the City-specific narrative beats, ownership boundaries, implemented/illustrative/verified claims, including the two connected synthetic district proofs and the Workshop Campus arrival, first-person and isometric controls, accessibility behavior, and contextual Workshop handoffs. StoryBuilder owns the shared narrative contract; City owns the technical implementation and validates every local claim. The progress declaration leaves workstream completion unassessed. It does not infer percentages from the number of pages, fixtures, schemas, or documentation files.
 
 ## Local verification
 
