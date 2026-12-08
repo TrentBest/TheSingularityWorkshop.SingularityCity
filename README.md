@@ -90,6 +90,7 @@ City does not absorb the simulation of every destination. The Underworks entranc
 - [Living picture: visual architecture and proof ladder](docs/LIVING_PICTURE.md · [Greenhollow living-scene manifest](docs/GREENHOLLOW_LIVING_SCENE.md) · [Pages Build and Deployment](docs/PAGES_BUILD_AND_DEPLOYMENT.md)) — now includes the first [ambient Greenhollow SVG map study](assets/images/greenhollow-living-map-study.svg) with river flow, road travelers, a peddler, shopkeeper and customers.
 - [City experience channels](docs/CITY_EXPERIENCE_CHANNELS.md) — independently experience the same city through Visualization, Renderer, or both, with the first opt-in audio proof and its limits.
 - [Civic Quarter connected district proof](docs/CIVIC_QUARTER_VERTICAL_SLICE.md)
+- [Workshop Campus connected district proof](docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md) — the Capability Foundry, Research Laboratories and Creator Commons share stable parcel/building/room/place/entrance identities, connected mobility, transit, utilities and civic services.
 - [Civil systems and city theory atlas](docs/CIVIL_SYSTEMS_AND_CITY_THEORY.md)
 - [Wheel of Time city showcase plan](docs/WHEEL_OF_TIME_SHOWCASE.md)
 - [City sourcebooks](docs/books/README.md)
@@ -107,7 +108,7 @@ City does not absorb the simulation of every destination. The Underworks entranc
 - GitHub Pages workflow: `.github/workflows/pages.yml`
 - No NuGet package is published by this repository workflow.
 
-The current implementation includes a terrain-first layered map stack with sampled elevation, marching-squares contours, land cover, watersheds, district and parcel maps, mobility, transit, utilities and hazard screening. It also includes a 13-domain systems catalog and a connected synthetic Civic Quarter proof spanning parcels, buildings, rooms, public space and civic services. The map stack and district workbench are generated from shared models with stable IDs and explicit provenance. The city-builder / first-person mayor experience is architected and documented, but is not yet a playable FPS. Terrain and district data remain synthetic fixtures, not surveyed geography or calibrated engineering simulations; the synthetic terrain fixture is not the future terrain authority.
+The current implementation includes a terrain-first layered map stack with sampled elevation, marching-squares contours, land cover, watersheds, district and parcel maps, mobility, transit, utilities and hazard screening. It also includes a 13-domain systems catalog and two connected synthetic district proofs: Civic Quarter and Workshop Campus, spanning parcels, buildings, rooms, place/entrance identities, mobility, transit, utilities, public space and civic services. The map stack and district workbench are generated from shared models with stable IDs and explicit provenance. The city-builder / first-person mayor experience is architected and documented, but is not yet a playable FPS. Terrain and district data remain synthetic fixtures, not surveyed geography or calibrated engineering simulations; the synthetic terrain fixture is not the future terrain authority.
 
 ## The Singularity Workshop
 
