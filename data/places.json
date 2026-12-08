@@ -178,6 +178,90 @@
         "logistics"
       ],
       "status": "concept"
+    },
+    {
+      "id": "workshop-foundry",
+      "code": "WF",
+      "icon": "⌘",
+      "type": "CREATE / CAPABILITY FOUNDRY",
+      "title": "Capability Foundry",
+      "description": "The campus forge for composing, validating and releasing reusable Workshop capabilities.",
+      "access": "Public campus building preview",
+      "domain": "Workshop capability composition",
+      "entry": "Enter the Capability Foundry",
+      "detail": "Explore Forge Hall, Composition Studio and Release Observatory.",
+      "action": "Explore building",
+      "district": "Workshop Campus",
+      "coordinates": {
+        "x": 151.5,
+        "y": 136.15
+      },
+      "owner": {
+        "repository": "TrentBest/TheSingularityWorkshop.SingularityCity",
+        "path": "district.html"
+      },
+      "capabilities": [
+        "capability-composition",
+        "build-observability",
+        "release-discovery"
+      ],
+      "status": "interactive-prototype"
+    },
+    {
+      "id": "workshop-laboratories",
+      "code": "WL",
+      "icon": "⚗",
+      "type": "RESEARCH / LABORATORIES",
+      "title": "Research Laboratories",
+      "description": "A connected campus building for physics, rendering, simulation and systems research.",
+      "access": "Public campus building preview",
+      "domain": "Workshop research and laboratory experiences",
+      "entry": "Enter the Research Laboratories",
+      "detail": "Explore Physics Laboratory, Rendering Laboratory, Simulation Theatre and Systems Observatory.",
+      "action": "Explore building",
+      "district": "Workshop Campus",
+      "coordinates": {
+        "x": 289,
+        "y": 134.5
+      },
+      "owner": {
+        "repository": "TrentBest/TheSingularityWorkshop.SingularityCity",
+        "path": "district.html"
+      },
+      "capabilities": [
+        "physics-research",
+        "rendering-research",
+        "simulation-observation"
+      ],
+      "status": "interactive-prototype"
+    },
+    {
+      "id": "workshop-commons",
+      "code": "WC",
+      "icon": "✧",
+      "type": "GATHER / CREATOR COMMONS",
+      "title": "Creator Commons",
+      "description": "A shared public space for discovering experiences, meeting creators and exploring Workshop work.",
+      "access": "Public campus building preview",
+      "domain": "Workshop creator community",
+      "entry": "Enter Creator Commons",
+      "detail": "Visit the Experience Gallery and Creator Forum.",
+      "action": "Explore building",
+      "district": "Workshop Campus",
+      "coordinates": {
+        "x": 222.5,
+        "y": 231.25
+      },
+      "owner": {
+        "repository": "TrentBest/TheSingularityWorkshop.SingularityCity",
+        "path": "district.html"
+      },
+      "capabilities": [
+        "experience-discovery",
+        "creator-community",
+        "public-forum"
+      ],
+      "status": "interactive-prototype"
     }
   ]
 }
