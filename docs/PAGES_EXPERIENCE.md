@@ -11,12 +11,12 @@
 - StoryBuilder owns authored narrative canon, chronology, claims, and provenance; City does not convert a fixture or visitor notebook into canon.
 - CiAi owns CI evidence and the reusable Pages deployment boundary.
 
-The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner for a bounded visitor lab. That source checkout is an explicit build relationship, not a claim that City owns or duplicates the renderer. The connected district catalog now includes both Civic Quarter and Workshop Campus; Workshop Campus adds the Capability Foundry, Research Laboratories and Creator Commons with shared parcel/building/room/place/entrance identities and connected mobility, transit, utilities and services.
+The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner for a bounded visitor lab. That source checkout is an explicit build relationship, not a claim that City owns or duplicates the renderer. The connected district catalog now includes both Civic Quarter and Workshop Campus; Workshop Campus adds the Capability Foundry, Research Laboratories and Creator Commons with shared parcel/building/room/place/entrance identities and connected mobility, transit, utilities and services. The district explorer, first-person street view, isometric view and nested building reader resolve both connected models through the same catalog and preserve the selected district identity across view transitions.
 
 ## Build and publication
 
 - Pushes and pull requests targeting `development` validate the static City experience and its source-backed tests.
-- The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, a generated `storybuilder-destination.json` declaration bound to the exact source SHA, and CiAi repository/progress declarations. The first-person and isometric entrances are both copied into the artifact and checked as shipped outputs; the isometric view supports keyboard movement and reduced-motion behavior.
+- The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, a generated `storybuilder-destination.json` declaration bound to the exact source SHA, and CiAi repository/progress declarations. The first-person and isometric entrances are both copied into the artifact and checked as shipped outputs; both resolve connected districts from the catalog, preserve district identity on transitions, and the isometric view supports keyboard movement and reduced-motion behavior.
 - CiAi validates the repository manifest and weighted progress declaration.
 - Publication requires a manual `workflow_dispatch` on `development` with explicit `deploy=true`. Push and pull-request runs build and validate artifacts only; they never publish.
 - The deploy job calls CiAi's reusable workflow pinned to `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`.
