@@ -205,7 +205,8 @@
         "build-observability",
         "release-discovery"
       ],
-      "status": "interactive-prototype"
+      "status": "interactive-prototype",
+      "entryUrl": "district.html?district=workshop"
     },
     {
       "id": "workshop-laboratories",
@@ -233,7 +234,8 @@
         "rendering-research",
         "simulation-observation"
       ],
-      "status": "interactive-prototype"
+      "status": "interactive-prototype",
+      "entryUrl": "district.html?district=workshop"
     },
     {
       "id": "workshop-commons",
@@ -261,7 +263,8 @@
         "creator-community",
         "public-forum"
       ],
-      "status": "interactive-prototype"
+      "status": "interactive-prototype",
+      "entryUrl": "district.html?district=workshop"
     }
   ]
 }
