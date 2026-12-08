@@ -236,6 +236,7 @@ jobs:
           test -s .github/workflows/ciai-evidence.yml
           node --check assets/js/city.js
           node --check assets/js/street-explorer.mjs
+          node --check assets/js/isometric-city.mjs
           node tests/street-explorer.test.mjs
           node tests/isometric-city.test.mjs
           node --check assets/js/district-explorer.mjs
@@ -383,7 +384,7 @@ jobs:
               },
               "beats": [
                   {"order": 1, "name": "Genesis arrival", "classification": "illustrative", "asset": "index.html#genesis"},
-                  {"order": 2, "name": "One city, multiple manifestations", "classification": "implemented", "asset": "street.html and isometric.html"},
+                  {"order": 2, "name": "One district, shared identity across manifestations", "classification": "implemented", "asset": "district.html?district=workshop, street.html?district=workshop and isometric.html?district=workshop"},
                   {"order": 3, "name": "Living spatial index and civic systems", "classification": "implemented", "asset": "index.html#systems"},
                   {"order": 4, "name": "Connected district proofs", "classification": "implemented", "asset": "docs/CIVIC_QUARTER_VERTICAL_SLICE.md and docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md"},
                   {"order": 5, "name": "Workshop Campus: Foundry, Laboratories and Commons", "classification": "implemented", "asset": "district.html?district=workshop"},
@@ -392,7 +393,7 @@ jobs:
               "proof": [
                   {"claim": "Pages artifact assembled and CiAi repository/progress contracts passed", "classification": "verified", "url": record["runUrl"]},
                   {"claim": "Genesis skyline and growth sequence", "classification": "illustrative", "url": "docs/GENESIS_AND_MANIFESTATION.md"},
-                  {"claim": "Two connected synthetic district models with validated parcel, building, room, place, entrance, mobility, transit, utility and civic-service relationships", "classification": "implemented", "url": "docs/CITY_MODEL.md"}
+                  {"claim": "Two connected synthetic district models with validated parcel, building, room, place, entrance, mobility, transit, utility and civic-service relationships, consumed by the district, first-person, isometric and nested building views through one catalog", "classification": "implemented", "url": "docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md"}
               ],
               "interactionMode": "first-person and isometric point-and-click",
               "controls": {"firstPerson": "WASD / arrow keys and mouse look", "isometric": "click to move and inspect; focus the canvas and use WASD or arrow keys to move", "opening": "Skip / Replay; reduced-motion visitors receive the final scene immediately"},
