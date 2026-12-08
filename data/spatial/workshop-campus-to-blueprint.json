@@ -1,0 +1,31 @@
+{
+  "schema": "singularity-city.spatial-transform.v1",
+  "id": "workshop-campus-local-to-city-blueprint",
+  "version": "1",
+  "sourceFrame": {
+    "id": "singularity-city-workshop-campus-local-v1",
+    "units": "district-map-units"
+  },
+  "targetFrame": {
+    "id": "singularity-city-blueprint-local-v1",
+    "units": "map-units"
+  },
+  "matrix": [
+    0.921875,
+    0,
+    0,
+    0.8269230769230769
+  ],
+  "translation": [
+    75,
+    70
+  ],
+  "provenance": {
+    "kind": "authored-fixture-coordinate-contract",
+    "basis": "Maps the 320 by 260 Workshop Campus local model into the declared Workshop Campus blueprint bounding rectangle.",
+    "limitations": [
+      "This is an authored synthetic presentation alignment, not a survey or georeference.",
+      "The transform maps the local rectangular model extent to the district polygon bounding rectangle; it does not clip geometry to the polygon."
+    ]
+  }
+}
