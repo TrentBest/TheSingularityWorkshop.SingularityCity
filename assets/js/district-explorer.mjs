@@ -35,6 +35,9 @@ function render(blueprint, districtCatalog, districtModel, districtTransform) {
   if (!record || !district) throw new Error("District identity is missing from the blueprint or district catalog.");
 
   document.title = district.name + " | District Explorer";
+  const streetLink = $("street-link"), isoLink = $("iso-link");
+  if (streetLink) streetLink.href = "street.html?district=" + encodeURIComponent(district.id);
+  if (isoLink) isoLink.href = "isometric.html?district=" + encodeURIComponent(district.id);
   $("district-title").textContent = district.name;
   $("hud-district").textContent = district.name;
   $("district-id").textContent = district.id;
