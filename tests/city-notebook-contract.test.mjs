@@ -17,7 +17,7 @@ test("City Notebook is an explicitly local, versioned visitor continuity surface
  assert.equal(schema.properties.notes.additionalProperties.properties.text.maxLength,2000);
  assert.ok(module.includes("city:place-selected"));
  assert.ok(city.includes('new CustomEvent("city:place-selected"'));
- assert.equal(catalog.places.length,6);
+ assert.equal(catalog.places.length,9);
  for(const place of catalog.places)assert.ok(module.includes("catalog.places"));
  assert.ok(doc.includes("does not identify the visitor"));
  assert.ok(doc.includes("GitHub Pages is a static presentation host"));
