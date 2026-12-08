@@ -19,8 +19,8 @@ test("City opens with a silent nature-to-city genesis sequence and a real mode c
 });
 test("first-person and isometric manifestations are separately reachable and share district records",()=>{
  assert.match(isoHtml,/iso-world/);assert.match(isoHtml,/isometric-city\.mjs/);assert.match(iso,/canvas\.addEventListener\("click"/);assert.match(iso,/target=\{/);
- assert.match(iso,/model\.buildings/);assert.match(iso,/model\.parcels/);assert.match(iso,/fetch\("data\/districts\/civic-quarter\.json"\)/);
- assert.match(street,/ArrowUp/);assert.match(street,/ArrowDown/);assert.match(street,/ArrowLeft/);assert.match(street,/ArrowRight/);
+ assert.match(iso,/model\.buildings/);assert.match(iso,/model\.parcels/);assert.match(iso,/data\/districts\/catalog\.json/);assert.match(iso,/record\.modelPath/);assert.match(iso,/get\("district"\)/);
+ assert.match(street,/ArrowUp/);assert.match(street,/ArrowDown/);assert.match(street,/ArrowLeft/);assert.match(street,/ArrowRight/);assert.match(street,/data\/districts\/catalog\.json/);assert.match(street,/record\.modelPath/);
  assert.match(streetHtml,/WASD \/ ARROW KEYS/);
 });
 test("growth and platform claims retain their evidence boundaries",()=>{
