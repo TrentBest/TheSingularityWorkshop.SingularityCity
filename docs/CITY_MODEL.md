@@ -95,10 +95,13 @@ The domain inventory is data, not a hard-coded page list: [data/city-systems.jso
 
 ## District coverage and spatial identity
 
-[The district catalog](../data/districts/catalog.json) provides one record for every district in the city blueprint. A district without a connected domain model is explicitly marked `blueprint-only`; generated markers in its explorer are presentation scaffolding, not authored buildings or simulation entities. Civic Quarter is currently the sole `connected-synthetic-proof` district.
+[The district catalog](../data/districts/catalog.json) provides one record for every district in the city blueprint. A district without a connected domain model is explicitly marked `blueprint-only`; generated markers in its explorer are presentation scaffolding, not authored buildings or simulation entities. Workshop Campus and Civic Quarter are the two `connected-synthetic-proof` districts.
 
 Connected district models declare their own coordinate-frame identity and reference a versioned transform into the City blueprint frame. Consumers must validate both frame identities and apply the declared transform; matching dimensions or convenient bounding boxes are not a substitute for a coordinate contract.
 
 ## Connected district proof
+
+[Workshop Campus](WORKSHOP_CAMPUS_VERTICAL_SLICE.md) adds a second connected synthetic model: Capability Foundry, Research Laboratories and Creator Commons share parcel, building, room, place and entrance identities, with connected mobility, transit, water, energy and civic-service relationships. Its repository references are explicitly reference-only; no destination runtime handoff is claimed.
+
 
 The [Civic Quarter vertical slice](CIVIC_QUARTER_VERTICAL_SLICE.md) is the first multi-domain model with shared stable identities and validated relationships. It connects parcels, structures, rooms, a connected mobility graph, transit stops/routes, water and energy networks, public space, institutions, services, and synthetic population/scenario inputs. The page's district workbench projects the model directly and exposes entity IDs and relationship references. All values are explicitly marked synthetic; no surveyed geography, operational infrastructure or real resident data is implied.
