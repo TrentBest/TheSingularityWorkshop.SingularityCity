@@ -65,7 +65,9 @@ Use bounded, explainable models with declared assumptions. Never present synthet
 
 A first playable proof is not a full city simulation. It should demonstrate:
 - one shared coordinate reference for map and world;
-- one stable parcel/building/street identity visible in both views;
+- one stable parcel/building/street identity visible in the district explorer, first-person view and isometric view;
+- the selected district ID is preserved when switching between those manifestations;
+- a building interior reader loads its model through the district catalog rather than a Civic-only path;
 - terrain surface and a walkable route;
 - one building exterior with a real entrance anchor and one inspectable interior room;
 - player position reflected on the map;
@@ -82,3 +84,7 @@ A first playable proof is not a full city simulation. It should demonstrate:
 5. **Living city**: time, residents, transit, economy, ecology, incidents and multiplayer authority.
 
 This is a reusable city-builder architecture. The first city is only the first authored world.
+
+## Connected district manifestation status
+
+The district explorer, browser first-person street view, isometric view and nested building reader now resolve connected district models through `data/districts/catalog.json`. The selected district ID is carried across the view transitions, and each manifestation reads the district model's own coordinate-frame dimensions rather than assuming the Civic Quarter frame. Civic Quarter and Workshop Campus are the current connected synthetic fixtures. Blueprint-only districts remain explicitly unavailable to these model-backed views; generated atlas markers are not promoted into authored building identities. The first-person geometry remains a browser-side synthetic representation, not Physics-owned collision, a surveyed street network or a persistent hosted world.
