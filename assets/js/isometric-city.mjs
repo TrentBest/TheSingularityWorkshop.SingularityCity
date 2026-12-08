@@ -1,7 +1,7 @@
 const canvas=document.querySelector("#iso-world"),ctx=canvas.getContext("2d"),$=s=>document.querySelector(s);
 let model,player={x:0,z:8},target={x:0,z:8},selected=null,frame=0;const requestedDistrict=new URLSearchParams(location.search).get("district")||"civic";
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function invalidate(){if(!frame)frame=if(!reduceMotion&&(Math.abs(target.x-player.x)>.01||Math.abs(target.z-player.z)>.01))invalidate()}
+function invalidate(){if(!frame)frame=requestAnimationFrame(draw)}
 const project=(x,z,y=0)=>{const w=canvas.clientWidth,h=canvas.clientHeight,s=Math.min(w/42,h/34);return{x:w*.5+(x-z)*s*.72,y:h*.53+(x+z)*s*.36-y*s*.78}};
 function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);ctx.setTransform(d,0,0,d,0,0)}
 function diamond(x,z,w,d,fill){const p=project(x,z);ctx.beginPath();ctx.moveTo(p.x,p.y-d);ctx.lineTo(p.x+w,p.y);ctx.lineTo(p.x,p.y+d);ctx.lineTo(p.x-w,p.y);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle="rgba(190,220,220,.12)";ctx.stroke()}
