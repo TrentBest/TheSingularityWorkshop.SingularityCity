@@ -80,7 +80,7 @@ for(const item of districtCatalog.districts){
   assert.equal(transform.targetFrame.id,blueprint.coordinateSpace.frameId);
  }else assert.equal(item.modelStatus,"blueprint-only",item.id+" without a model must remain blueprint-only");
 }
-assert.equal(districtCatalog.districts.filter(item=>item.modelStatus==="blueprint-only").length,4);
+assert.equal(districtCatalog.districts.filter(item=>item.modelStatus==="blueprint-only").length,3);
 assert.equal(district.district.coordinateSpace.frameId,civicTransform.sourceFrame.id);
 assert.equal(civicTransform.targetFrame.id,blueprint.coordinateSpace.frameId);
 const civicOrigin=transformSpatialPoint({x:0,y:0},civicTransform);
