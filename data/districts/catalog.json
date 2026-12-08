@@ -6,8 +6,9 @@
     {
       "id": "workshop",
       "description": "The creator district: workshops, laboratories, studios and places where new capabilities are made.",
-      "modelStatus": "blueprint-only",
-      "modelPath": null
+      "modelStatus": "connected-synthetic-proof",
+      "modelPath": "data/districts/workshop-campus.json",
+      "spatialTransformPath": "data/spatial/workshop-campus-to-blueprint.json"
     },
     {
       "id": "civic",
