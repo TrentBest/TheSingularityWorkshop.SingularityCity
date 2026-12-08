@@ -15,7 +15,7 @@ Workshop Campus is the second connected district model in Singularity City. It t
 
 ## Identity and projection
 
-The district uses the same versioned coordinate-frame contract as Civic Quarter. The atlas, district explorer and building/interior explorer resolve the same district, parcel, building and room records; the isometric and first-person experiences remain separate manifestations, not alternate sources of city truth.
+The district uses the same versioned coordinate-frame contract as Civic Quarter. The City atlas exposes the Workshop district and its stable place entries. The district explorer loads the authored parcel/building model through the district catalog, and the building reader resolves the selected building's floor and room records. The current first-person and isometric experiences are separate manifestations; they are not yet wired to consume this campus model directly.
 
 The City place catalog includes stable place IDs for the campus buildings. The district model's placeId and entrance placeId references must resolve to those records. Parcel/building, room/floor, mobility edge/node, transit stop/node, service/institution/place and public-space/parcel relationships are validated by the campus contract test.
 
