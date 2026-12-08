@@ -20,7 +20,7 @@ test("civic district explorer is bound to authored parcel and building identitie
 });
 test("nested building reader renders authored floors and room identities",async()=>{
  const html=await read("building.html"),reader=await read("assets/js/building-explorer.mjs"),model=await json("data/districts/civic-quarter.json");
- assert.ok(html.includes("building-explorer.mjs"));assert.ok(reader.includes("data/districts/civic-quarter.json"));
+ assert.ok(html.includes("building-explorer.mjs"));assert.ok(reader.includes("data/districts/catalog.json"));assert.ok(reader.includes("record.modelPath"));
  for(const building of model.buildings)for(const room of building.rooms){assert.ok(reader.includes("room.name"));assert.ok(room.id.startsWith("civic-room-"));}
  assert.ok(reader.includes("Floor "));assert.ok(reader.includes("Room geometry is an illustrative layout"));
 });
@@ -29,4 +29,23 @@ test("system cards resolve to concept pages and sourcebook readers load authored
  assert.ok(city.includes("concept.html?system="));assert.ok(concept.includes("concept.mjs"));assert.ok(reader.includes("sourcebook.mjs"));assert.ok(readerJs.includes("book.source"));
  assert.equal(books.books.length,10);
  for(const book of books.books){assert.ok((await read(book.source)).length>500,book.source+" should contain authored content");assert.ok((await read(book.descriptor)).length>20,book.descriptor+" should contain a descriptor");assert.ok((await read(book.cover)).startsWith("<svg"),book.cover+" should be an SVG cover");}
+});
+
+
+test("connected district identities flow through first-person, isometric and interior manifestations",async()=>{
+ const catalog=await json("data/districts/catalog.json"),street=await read("assets/js/street-explorer.mjs"),streetHtml=await read("street.html"),iso=await read("assets/js/isometric-city.mjs"),isoHtml=await read("isometric.html"),interior=await read("assets/js/building-explorer.mjs"),district=await read("assets/js/district-explorer.mjs"),districtHtml=await read("district.html");
+ const connected=catalog.districts.filter(item=>item.modelStatus==="connected-synthetic-proof");
+ assert.ok(connected.length>=2);
+ for(const item of connected){
+  const model=await json(item.modelPath);
+  assert.equal(model.district.id,item.id);
+  assert.ok(model.district.coordinateSpace.width>0&&model.district.coordinateSpace.height>0);
+  assert.ok(model.buildings.length>0);
+ }
+ assert.ok(street.includes('get("district")')&&street.includes('data/districts/catalog.json')&&street.includes("record.modelPath"));
+ assert.ok(iso.includes('get("district")')&&iso.includes('data/districts/catalog.json')&&iso.includes("record.modelPath"));
+ assert.ok(interior.includes('catalog.districts.find(item=>item.id===district)')&&interior.includes("record.modelPath"));
+ assert.ok(district.includes('street.html?district=')&&district.includes('isometric.html?district='));
+ assert.ok(streetHtml.includes('id="isometric-link"')&&isoHtml.includes('id="first-person-link"')&&districtHtml.includes('id="street-link"')&&districtHtml.includes('id="iso-link"'));
+ assert.ok(!street.includes("civic-quarter.json")&&!iso.includes("civic-quarter.json")&&!interior.includes("civic-quarter.json"));
 });
