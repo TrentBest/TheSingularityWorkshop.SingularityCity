@@ -15,9 +15,9 @@ Workshop Campus is the second connected district model in Singularity City. It t
 
 ## Identity and projection
 
-The district uses the same versioned coordinate-frame contract as Civic Quarter. The City atlas exposes the Workshop district and its stable place entries. The district explorer loads the authored parcel/building model through the district catalog, and the building reader resolves the selected building's floor and room records. The current first-person and isometric experiences are separate manifestations; they are not yet wired to consume this campus model directly.
+The district uses the same versioned coordinate-frame contract as Civic Quarter. The City atlas exposes the Workshop district and its stable place entries. The district explorer loads the authored parcel/building model through the district catalog, and the building reader resolves the selected building's floor and room records. The district explorer, first-person street view, isometric view and nested building reader now resolve the selected district through the shared district catalog. Switching manifestations preserves the district identity; the first-person and isometric views consume this campus model directly. The geometry remains a synthetic browser-side representation, not a Physics-owned collision world or a surveyed environment.
 
-The City place catalog includes stable place IDs for the campus buildings. The district model's placeId and entrance placeId references must resolve to those records. Parcel/building, room/floor, mobility edge/node, transit stop/node, service/institution/place and public-space/parcel relationships are validated by the campus contract test.
+The City place catalog includes stable place IDs for the campus buildings. The district model's placeId and entrance placeId references must resolve to those records. The same building and parcel IDs are used by the district explorer, first-person inspector, isometric inspector and nested interior reader. Parcel/building, room/floor, mobility edge/node, transit stop/node, service/institution/place and public-space/parcel relationships are validated by the campus contract test.
 
 ## Evidence boundary
 
