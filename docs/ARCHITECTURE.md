@@ -36,6 +36,12 @@ City geography is a layered data system, not one map image. Terrain and hydrolog
 
 The same spatial identities are intended to power regional maps, the city-builder planning tools and a first-person inhabited world. A selected map feature resolves to a world anchor; the player position resolves back to the map. Renderer and Visualize own representation and manifestation; the host owns camera, input, collision, streaming and persistence.
 
+## Connected district evidence
+
+The current authored district workbench has two connected synthetic proofs: Civic Quarter and Workshop Campus. Both use stable parcel/building/room identities and versioned transforms into the City blueprint frame. Workshop Campus additionally connects building place IDs and entrance anchors to the City place catalog, plus mobility, transit, water, energy, public realm and institutional services. These fixtures demonstrate domain relationships and data-driven district exploration; they are not live persistent simulations or surveyed engineering models. The atlas resolves City places and district identities, while first-person and isometric clients remain distinct manifestations until their world anchors are bound to the same authoritative records.
+
+See [Civic Quarter](CIVIC_QUARTER_VERTICAL_SLICE.md) and [Workshop Campus](WORKSHOP_CAMPUS_VERTICAL_SLICE.md) for the concrete evidence and limitations.
+
 ## Responsibility boundaries
 
 | Concern | Owner |
