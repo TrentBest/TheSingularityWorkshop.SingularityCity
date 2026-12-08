@@ -1,0 +1,627 @@
+{
+  "schema": "singularity-city.district-model.v1",
+  "cityId": "singularity-city",
+  "district": {
+    "id": "workshop",
+    "name": "Workshop Campus",
+    "modelStatus": "connected-synthetic-proof",
+    "coordinateSpace": {
+      "frameId": "singularity-city-workshop-campus-local-v1",
+      "width": 320,
+      "height": 260,
+      "units": "district-map-units"
+    }
+  },
+  "provenance": {
+    "kind": "synthetic-authored-fixture",
+    "source": "data/districts/workshop-campus.json",
+    "revision": "v1",
+    "limitations": [
+      "Not a surveyed or georeferenced site",
+      "Building areas, utility capacities, service demand and travel lengths are illustrative assumptions",
+      "No live Workshop occupancy, laboratory telemetry, utilities, transit or visitor data",
+      "Experience entrances are spatial references only; they do not execute or authorize destination runtimes"
+    ]
+  },
+  "parcels": [
+    {
+      "id": "workshop-parcel-foundry",
+      "use": "creation-and-composition",
+      "area": 7200,
+      "geometry": {
+        "x": 42,
+        "y": 48,
+        "width": 82,
+        "height": 64
+      },
+      "buildingIds": [
+        "workshop-building-foundry"
+      ]
+    },
+    {
+      "id": "workshop-parcel-laboratories",
+      "use": "research-and-learning",
+      "area": 8400,
+      "geometry": {
+        "x": 188,
+        "y": 42,
+        "width": 88,
+        "height": 72
+      },
+      "buildingIds": [
+        "workshop-building-laboratories"
+      ]
+    },
+    {
+      "id": "workshop-parcel-commons",
+      "use": "public-open-space",
+      "area": 6900,
+      "geometry": {
+        "x": 112,
+        "y": 164,
+        "width": 96,
+        "height": 62
+      },
+      "buildingIds": [
+        "workshop-building-commons"
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "workshop-building-foundry",
+      "parcelId": "workshop-parcel-foundry",
+      "placeId": "workshop-foundry",
+      "name": "Capability Foundry",
+      "floors": 3,
+      "footprintArea": 1860,
+      "rooms": [
+        {
+          "id": "workshop-room-forge",
+          "name": "Forge Hall",
+          "floor": 1,
+          "capacity": 24
+        },
+        {
+          "id": "workshop-room-composition",
+          "name": "Composition Studio",
+          "floor": 2,
+          "capacity": 18
+        },
+        {
+          "id": "workshop-room-release",
+          "name": "Release Observatory",
+          "floor": 3,
+          "capacity": 12
+        }
+      ],
+      "entrances": [
+        {
+          "id": "workshop-entrance-foundry",
+          "placeId": "workshop-foundry",
+          "kind": "public",
+          "anchor": {
+            "x": 83,
+            "y": 112
+          },
+          "destination": {
+            "repository": "TrentBest/TheSingularityWorkshop.FSM_COS",
+            "identity": "workshop.capability-foundry",
+            "status": "reference-only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "workshop-building-laboratories",
+      "parcelId": "workshop-parcel-laboratories",
+      "placeId": "workshop-laboratories",
+      "name": "Research Laboratories",
+      "floors": 4,
+      "footprintArea": 2240,
+      "rooms": [
+        {
+          "id": "workshop-room-physics",
+          "name": "Physics Laboratory",
+          "floor": 1,
+          "capacity": 20
+        },
+        {
+          "id": "workshop-room-rendering",
+          "name": "Rendering Laboratory",
+          "floor": 2,
+          "capacity": 16
+        },
+        {
+          "id": "workshop-room-simulation",
+          "name": "Simulation Theatre",
+          "floor": 3,
+          "capacity": 28
+        },
+        {
+          "id": "workshop-room-observatory",
+          "name": "Systems Observatory",
+          "floor": 4,
+          "capacity": 10
+        }
+      ],
+      "entrances": [
+        {
+          "id": "workshop-entrance-labs",
+          "placeId": "workshop-laboratories",
+          "kind": "public",
+          "anchor": {
+            "x": 232,
+            "y": 114
+          },
+          "destination": {
+            "repository": "TrentBest/TheSingularityWorkshop.SingularityLaboratories",
+            "identity": "workshop.research-laboratories",
+            "status": "reference-only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "workshop-building-commons",
+      "parcelId": "workshop-parcel-commons",
+      "placeId": "workshop-commons",
+      "name": "Creator Commons",
+      "floors": 2,
+      "footprintArea": 1450,
+      "rooms": [
+        {
+          "id": "workshop-room-gallery",
+          "name": "Experience Gallery",
+          "floor": 1,
+          "capacity": 36
+        },
+        {
+          "id": "workshop-room-forum",
+          "name": "Creator Forum",
+          "floor": 2,
+          "capacity": 48
+        }
+      ],
+      "entrances": [
+        {
+          "id": "workshop-entrance-commons",
+          "placeId": "workshop-commons",
+          "kind": "public",
+          "anchor": {
+            "x": 160,
+            "y": 164
+          },
+          "destination": {
+            "repository": "TrentBest/TheSingularityWorkshop.CreatorNetwork",
+            "identity": "workshop.creator-commons",
+            "status": "reference-only"
+          }
+        }
+      ]
+    }
+  ],
+  "streets": [
+    {
+      "id": "workshop-street-foundry-walk",
+      "name": "Foundry Walk",
+      "mode": "pedestrian",
+      "points": [
+        [
+          18,
+          138
+        ],
+        [
+          83,
+          138
+        ],
+        [
+          160,
+          138
+        ],
+        [
+          232,
+          138
+        ],
+        [
+          302,
+          138
+        ]
+      ]
+    },
+    {
+      "id": "workshop-street-campus-spine",
+      "name": "Campus Spine",
+      "mode": "local",
+      "points": [
+        [
+          160,
+          18
+        ],
+        [
+          160,
+          78
+        ],
+        [
+          160,
+          138
+        ],
+        [
+          160,
+          224
+        ],
+        [
+          160,
+          248
+        ]
+      ]
+    },
+    {
+      "id": "workshop-street-laboratory-drive",
+      "name": "Laboratory Drive",
+      "mode": "service",
+      "points": [
+        [
+          150,
+          78
+        ],
+        [
+          232,
+          78
+        ],
+        [
+          294,
+          78
+        ]
+      ]
+    }
+  ],
+  "mobility": {
+    "nodes": [
+      {
+        "id": "workshop-mobility-west",
+        "kind": "intersection",
+        "x": 18,
+        "y": 138
+      },
+      {
+        "id": "workshop-mobility-foundry",
+        "kind": "building-access",
+        "x": 83,
+        "y": 138
+      },
+      {
+        "id": "workshop-mobility-central",
+        "kind": "intersection",
+        "x": 160,
+        "y": 138
+      },
+      {
+        "id": "workshop-mobility-labs",
+        "kind": "building-access",
+        "x": 232,
+        "y": 138
+      },
+      {
+        "id": "workshop-mobility-east",
+        "kind": "intersection",
+        "x": 302,
+        "y": 138
+      },
+      {
+        "id": "workshop-mobility-commons",
+        "kind": "pedestrian-node",
+        "x": 160,
+        "y": 194
+      },
+      {
+        "id": "workshop-mobility-north",
+        "kind": "intersection",
+        "x": 160,
+        "y": 18
+      }
+    ],
+    "edges": [
+      {
+        "id": "workshop-mobility-edge-1",
+        "from": "workshop-mobility-west",
+        "to": "workshop-mobility-foundry",
+        "modes": [
+          "walk",
+          "cycle",
+          "service-vehicle"
+        ],
+        "length": 65
+      },
+      {
+        "id": "workshop-mobility-edge-2",
+        "from": "workshop-mobility-foundry",
+        "to": "workshop-mobility-central",
+        "modes": [
+          "walk",
+          "cycle",
+          "service-vehicle"
+        ],
+        "length": 77
+      },
+      {
+        "id": "workshop-mobility-edge-3",
+        "from": "workshop-mobility-central",
+        "to": "workshop-mobility-labs",
+        "modes": [
+          "walk",
+          "cycle",
+          "service-vehicle"
+        ],
+        "length": 72
+      },
+      {
+        "id": "workshop-mobility-edge-4",
+        "from": "workshop-mobility-labs",
+        "to": "workshop-mobility-east",
+        "modes": [
+          "walk",
+          "cycle",
+          "service-vehicle"
+        ],
+        "length": 70
+      },
+      {
+        "id": "workshop-mobility-edge-5",
+        "from": "workshop-mobility-central",
+        "to": "workshop-mobility-commons",
+        "modes": [
+          "walk"
+        ],
+        "length": 56
+      },
+      {
+        "id": "workshop-mobility-edge-6",
+        "from": "workshop-mobility-north",
+        "to": "workshop-mobility-central",
+        "modes": [
+          "walk",
+          "cycle",
+          "service-vehicle"
+        ],
+        "length": 120
+      }
+    ]
+  },
+  "transit": {
+    "routes": [
+      {
+        "id": "workshop-transit-loop",
+        "name": "Campus Connector",
+        "mode": "electric-shuttle",
+        "stopIds": [
+          "workshop-stop-foundry",
+          "workshop-stop-labs",
+          "workshop-stop-commons"
+        ],
+        "headwayMinutes": 8,
+        "vehicleCapacity": 14
+      }
+    ],
+    "stops": [
+      {
+        "id": "workshop-stop-foundry",
+        "name": "Foundry Stop",
+        "nodeId": "workshop-mobility-foundry",
+        "x": 83,
+        "y": 120
+      },
+      {
+        "id": "workshop-stop-labs",
+        "name": "Laboratory Stop",
+        "nodeId": "workshop-mobility-labs",
+        "x": 232,
+        "y": 120
+      },
+      {
+        "id": "workshop-stop-commons",
+        "name": "Commons Stop",
+        "nodeId": "workshop-mobility-commons",
+        "x": 160,
+        "y": 194
+      }
+    ]
+  },
+  "water": {
+    "nodes": [
+      {
+        "id": "workshop-water-main",
+        "kind": "distribution-main",
+        "x": 18,
+        "y": 226,
+        "capacityLitresPerHour": 12000
+      },
+      {
+        "id": "workshop-water-foundry",
+        "kind": "service-connection",
+        "x": 83,
+        "y": 112,
+        "capacityLitresPerHour": 1800
+      },
+      {
+        "id": "workshop-water-labs",
+        "kind": "service-connection",
+        "x": 232,
+        "y": 114,
+        "capacityLitresPerHour": 3200
+      },
+      {
+        "id": "workshop-water-commons",
+        "kind": "service-connection",
+        "x": 160,
+        "y": 194,
+        "capacityLitresPerHour": 900
+      },
+      {
+        "id": "workshop-water-outfall",
+        "kind": "stormwater-outfall",
+        "x": 302,
+        "y": 226,
+        "capacityLitresPerHour": 9000
+      }
+    ],
+    "edges": [
+      {
+        "id": "workshop-water-edge-1",
+        "from": "workshop-water-main",
+        "to": "workshop-water-foundry",
+        "flowLitresPerHour": 900
+      },
+      {
+        "id": "workshop-water-edge-2",
+        "from": "workshop-water-main",
+        "to": "workshop-water-labs",
+        "flowLitresPerHour": 2200
+      },
+      {
+        "id": "workshop-water-edge-3",
+        "from": "workshop-water-main",
+        "to": "workshop-water-commons",
+        "flowLitresPerHour": 450
+      },
+      {
+        "id": "workshop-water-edge-4",
+        "from": "workshop-water-labs",
+        "to": "workshop-water-outfall",
+        "flowLitresPerHour": 700
+      }
+    ]
+  },
+  "energy": {
+    "nodes": [
+      {
+        "id": "workshop-energy-substation",
+        "kind": "substation",
+        "x": 18,
+        "y": 28,
+        "capacityKilowatts": 1200
+      },
+      {
+        "id": "workshop-energy-foundry",
+        "kind": "building-load",
+        "x": 83,
+        "y": 112,
+        "capacityKilowatts": 220
+      },
+      {
+        "id": "workshop-energy-labs",
+        "kind": "critical-load",
+        "x": 232,
+        "y": 114,
+        "capacityKilowatts": 480
+      },
+      {
+        "id": "workshop-energy-commons",
+        "kind": "public-lighting",
+        "x": 160,
+        "y": 194,
+        "capacityKilowatts": 65
+      }
+    ],
+    "edges": [
+      {
+        "id": "workshop-energy-edge-1",
+        "from": "workshop-energy-substation",
+        "to": "workshop-energy-foundry",
+        "loadKilowatts": 112
+      },
+      {
+        "id": "workshop-energy-edge-2",
+        "from": "workshop-energy-substation",
+        "to": "workshop-energy-labs",
+        "loadKilowatts": 265
+      },
+      {
+        "id": "workshop-energy-edge-3",
+        "from": "workshop-energy-substation",
+        "to": "workshop-energy-commons",
+        "loadKilowatts": 28
+      }
+    ]
+  },
+  "publicRealm": {
+    "spaces": [
+      {
+        "id": "workshop-campus-green",
+        "parcelId": "workshop-parcel-commons",
+        "name": "Discovery Green",
+        "area": 6900,
+        "treeCanopyPercent": 34,
+        "permeableSurfacePercent": 71
+      }
+    ]
+  },
+  "institutions": [
+    {
+      "id": "workshop-institution-foundry",
+      "name": "Workshop Capability Stewardship",
+      "serviceIds": [
+        "workshop-service-composition",
+        "workshop-service-release"
+      ]
+    },
+    {
+      "id": "workshop-institution-research",
+      "name": "Research and Laboratory Stewardship",
+      "serviceIds": [
+        "workshop-service-laboratory-access"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "workshop-service-composition",
+      "name": "Capability composition",
+      "placeId": "workshop-building-foundry",
+      "institutionId": "workshop-institution-foundry"
+    },
+    {
+      "id": "workshop-service-release",
+      "name": "Build and release observatory",
+      "placeId": "workshop-building-foundry",
+      "institutionId": "workshop-institution-foundry"
+    },
+    {
+      "id": "workshop-service-laboratory-access",
+      "name": "Research laboratory access",
+      "placeId": "workshop-building-laboratories",
+      "institutionId": "workshop-institution-research"
+    }
+  ],
+  "population": {
+    "kind": "synthetic-aggregate",
+    "households": 0,
+    "residents": 42,
+    "workers": 31,
+    "students": 18,
+    "sourceNote": "Illustrative campus scenario inputs; not actual Workshop personnel, visitors or occupancy."
+  },
+  "scenario": {
+    "id": "workshop-scenario-energy-canopy",
+    "name": "Expand shaded, lower-energy campus operations",
+    "baseline": {
+      "treeCanopyPercent": 34,
+      "summerSurfaceTemperatureC": 30.2,
+      "stormwaterRunoffIndex": 100
+    },
+    "proposal": {
+      "treeCanopyPercent": 48,
+      "summerSurfaceTemperatureC": 28.9,
+      "stormwaterRunoffIndex": 88
+    },
+    "assumptions": [
+      "Canopy establishment and building efficiency improvements occur over time",
+      "Temperature and runoff changes are illustrative scenario deltas, not validated predictions"
+    ],
+    "outputs": {
+      "canopyChangePercentagePoints": 14,
+      "surfaceTemperatureChangeC": -1.3,
+      "runoffIndexChangePercent": -12
+    }
+  }
+}
