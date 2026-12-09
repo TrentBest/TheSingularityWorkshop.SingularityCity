@@ -1,5 +1,8 @@
 const canvas = document.querySelector("#genesis-world");
 const ctx = canvas.getContext("2d", { alpha: false });
+const arrivalPlate = new Image();
+arrivalPlate.decoding = "async";
+arrivalPlate.src = "assets/images/singularity-city-arrival.svg";
 const chooser = document.querySelector("#manifestation-choice");
 const skip = document.querySelector("#skip-genesis");
 const replay = document.querySelector("#replay-genesis");
@@ -351,6 +354,21 @@ function drawTower(b, w, h, progress, time) {
   }
 }
 
+function drawArrivalPlate(w, h, progress, now) {
+  if (!arrivalPlate.complete || !arrivalPlate.naturalWidth) return;
+  const reveal = Math.max(0, Math.min(1, (progress - 0.68) / 0.32));
+  const alpha = reveal * reveal * (3 - 2 * reveal) * 0.94;
+  if (alpha <= 0) return;
+  const scale = Math.max(w / arrivalPlate.naturalWidth, h / arrivalPlate.naturalHeight) * 1.035;
+  const width = arrivalPlate.naturalWidth * scale;
+  const height = arrivalPlate.naturalHeight * scale;
+  const drift = Math.sin(now * 0.00011) * w * 0.004;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(arrivalPlate, (w - width) / 2 + drift, (h - height) / 2, width, height);
+  ctx.restore();
+}
+
 function drawCity(w, h, t, now) {
   const progress = Math.max(0, Math.min(1, (t - 0.1) / 0.82));
   const horizon = h * 0.43;
@@ -398,6 +416,8 @@ function drawCity(w, h, t, now) {
   haze.addColorStop(1, "rgba(176,220,214,0)");
   ctx.fillStyle = haze;
   ctx.fillRect(0, horizon, w, h * 0.24);
+  // The authored panorama becomes the final hero plate, while the procedural skyline remains the fallback.
+  drawArrivalPlate(w, h, progress, now);
   ctx.restore();
 }
 
@@ -478,6 +498,7 @@ window.addEventListener("resize", () => {
 });
 
 resize();
+arrivalPlate.addEventListener("load", () => { if (finished) showFinalCity(); });
 canvas.setAttribute("aria-label", "A silent time-lapse from untouched landscape to a dense, illuminated futuristic city");
 if (reducedMotion) {
   showFinalCity();

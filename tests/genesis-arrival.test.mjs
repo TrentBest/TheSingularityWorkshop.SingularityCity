@@ -15,6 +15,7 @@ test("City opens with a silent nature-to-city genesis sequence and a real mode c
  assert.match(html,/street\.html/);assert.match(html,/isometric\.html/);
  assert.match(html,/id="genesis-caption"/);assert.match(genesis,/storyBeats/);assert.match(genesis,/updateStoryBeat/);
  assert.match(genesis,/drawCloudLayers/);assert.match(genesis,/drawForestCanopy/);assert.match(genesis,/cameraPush/);
+ assert.match(genesis,/singularity-city-arrival\.svg/);assert.match(genesis,/drawArrivalPlate/);assert.match(genesis,/ctx\.drawImage\(arrivalPlate/);
  assert.match(genesis,/drawNature/);assert.match(genesis,/drawCity/);assert.match(genesis,/duration\s*=\s*26000/);
  assert.match(genesis,/length: 1050/);assert.match(genesis,/drawSkylineAtmosphere/);assert.match(genesis,/drawInfrastructure/);
  assert.match(genesis,/drawRiver/);assert.match(genesis,/prefers-reduced-motion/);assert.match(genesis,/showFinalCity/);assert.match(genesis,/replayGenesis/);assert.match(genesis,/replay\.addEventListener\("click", replayGenesis\)/);
