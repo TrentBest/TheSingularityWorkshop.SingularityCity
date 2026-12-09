@@ -7,6 +7,8 @@
   "required": [
     "schema",
     "cityId",
+    "sourceId",
+    "sourceRevision",
     "district",
     "provenance",
     "parcels",
@@ -56,7 +58,10 @@
             "units"
           ],
           "properties": {
-            "frameId": { "type": "string", "minLength": 1 },
+            "frameId": {
+              "type": "string",
+              "minLength": 1
+            },
             "width": {
               "type": "number"
             },
@@ -328,6 +333,14 @@
     },
     "scenario": {
       "type": "object"
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRevision": {
+      "type": "integer",
+      "minimum": 1
     }
   }
 }

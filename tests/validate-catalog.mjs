@@ -32,7 +32,7 @@ for(const p of catalog.places){
  assert.ok(Array.isArray(p.capabilities));
  if(p.owner.repository==="TrentBest/TheSingularityWorkshop.SingularityCity")assert.ok(existsSync(p.owner.path),p.owner.path);
 }
-const districtIds=new Set();let parcelCount=0;
+const districtIds=new Set();let parcelCount=0;const districtSourceIds=new Set();
 for(const d of blueprint.districts){
  assert.ok(d.id&&!districtIds.has(d.id),`duplicate district: ${d.id}`);districtIds.add(d.id);
  assert.ok(d.polygon.length>=3&&d.parcelGrid.columns>0&&d.parcelGrid.rows>0);
@@ -75,6 +75,10 @@ for(const item of districtCatalog.districts){
   assert.ok(existsSync(item.modelPath),"missing district model "+item.modelPath);
   assert.ok(item.spatialTransformPath&&existsSync(item.spatialTransformPath),"missing spatial transform for "+item.id);
   const model=json(item.modelPath),transform=validateSpatialTransform(json(item.spatialTransformPath));
+  assert.ok(typeof model.sourceId==="string"&&model.sourceId.length>0,"district source identity is required");
+  assert.ok(Number.isSafeInteger(model.sourceRevision)&&model.sourceRevision>0,"district source revision must be a positive monotonic integer");
+  assert.ok(!districtSourceIds.has(model.sourceId),`duplicate district source identity: ${model.sourceId}`);districtSourceIds.add(model.sourceId);
+  assert.equal(model.provenance.kind,"synthetic-authored-fixture","connected fixture provenance must remain explicit");
   assert.equal(model.district.id,item.id);
   assert.equal(transform.sourceFrame.id,model.district.coordinateSpace.frameId);
   assert.equal(transform.targetFrame.id,blueprint.coordinateSpace.frameId);

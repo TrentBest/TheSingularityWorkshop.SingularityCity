@@ -42,6 +42,8 @@ The current authored district workbench has two connected synthetic proofs: Civi
 
 See [Civic Quarter](CIVIC_QUARTER_VERTICAL_SLICE.md) and [Workshop Campus](WORKSHOP_CAMPUS_VERTICAL_SLICE.md) for the concrete evidence and limitations.
 
+Each connected district model now declares a stable `sourceId` and positive integer `sourceRevision` alongside its human-readable provenance revision. These fields prepare a source-owned snapshot handoff to Renderer without claiming a live monotonic simulation feed. The adapter must preserve City entity identities, use the authored spatial transform explicitly, and attach resources at the same source revision; see [City-to-Renderer Scene Source Contract](CITY_RENDERER_SCENE_CONTRACT.md).
+
 ## Responsibility boundaries
 
 | Concern | Owner |

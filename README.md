@@ -64,6 +64,7 @@ City does not absorb the simulation of every destination. The Underworks entranc
 - [Historical cartography and city history](docs/HISTORICAL_CARTOGRAPHY_AND_CITY_HISTORY.md) — period maps, source evidence, temporal features, uncertainty and the city's changing story.
 - [City builder and first-person mayor experience](docs/CITY_BUILDER_AND_FIRST_PERSON_EXPERIENCE.md) — shared map/world contract and playable progression.
 - [City spatial and civic model](docs/CITY_MODEL.md)
+- [City-to-Renderer scene source contract](docs/CITY_RENDERER_SCENE_CONTRACT.md) — stable district source identities, numeric source revisions, explicit coordinate transforms and the evidence boundary for future high-fidelity scene feeds.
 - [Commerce route fixture: itinerant peddler](docs/COMMERCE_ROUTE_FIXTURE.md) — first authored people, inventory, conveyance, route and visit relationship proof.
 - [Greenhollow NPC generation](docs/GREENHOLLOW_NPC_GENERATION.md) — deterministic shopkeeper, customer and visitor candidate suggestions, pending SURPS identity binding.
 - [Economy in Singularity City](docs/ECONOMY_IN_SINGULARITY_CITY.md) — Economy package boundary, a deterministic City Marks ledger fixture, and the path toward a living Digiten economy.

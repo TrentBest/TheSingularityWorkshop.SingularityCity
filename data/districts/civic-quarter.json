@@ -553,5 +553,7 @@
       "surfaceTemperatureChangeC": -1.7,
       "runoffIndexChangePercent": -14
     }
-  }
+  },
+  "sourceId": "singularity-city/district/civic-quarter",
+  "sourceRevision": 1
 }
