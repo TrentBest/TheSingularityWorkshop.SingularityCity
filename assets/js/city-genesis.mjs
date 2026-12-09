@@ -17,6 +17,80 @@ const rand = (n) => {
   return x - Math.floor(x);
 };
 
+
+const caption = document.querySelector("#genesis-caption");
+const storyBeats = [
+  { at: 0, title: "BEFORE THE FIRST STREET", detail: "A river. A living landscape. A horizon without limits." },
+  { at: 0.2, title: "A NEW HORIZON", detail: "The first geometry takes its place against the land." },
+  { at: 0.43, title: "THE CITY CONNECTS", detail: "Streets, bridges and transit begin to bind the skyline." },
+  { at: 0.7, title: "A THOUSAND LIGHTS", detail: "Windows awaken. The city becomes a place." },
+  { at: 0.94, title: "SINGULARITY CITY", detail: "A civilization, still becoming." }
+];
+let activeBeat = -1;
+function updateStoryBeat(progress) {
+  const index = storyBeats.reduce((found, beat, i) => progress >= beat.at ? i : found, 0);
+  if (index === activeBeat || !caption) return;
+  activeBeat = index;
+  const beat = storyBeats[index];
+  caption.querySelector("strong").textContent = beat.title;
+  caption.querySelector("span").textContent = beat.detail;
+  caption.classList.remove("is-changing");
+  void caption.offsetWidth;
+  caption.classList.add("is-changing");
+}
+
+function drawCloudLayers(w, h, progress, now, visibility = 1) {
+  if (visibility <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = visibility * 0.46;
+  for (let layer = 0; layer < 3; layer++) {
+    const y = h * (0.17 + layer * 0.095);
+    const drift = (now * (0.003 + layer * 0.0012)) % (w * 1.4);
+    for (let i = -1; i < 4; i++) {
+      const x = i * w * 0.42 + drift - w * 0.35;
+      const cloud = ctx.createLinearGradient(x, y, x + w * 0.34, y + h * 0.025);
+      cloud.addColorStop(0, "rgba(230,239,231,0)");
+      cloud.addColorStop(0.48, layer === 0 ? "rgba(235,224,207,.2)" : "rgba(169,205,211,.14)");
+      cloud.addColorStop(1, "rgba(230,239,231,0)");
+      ctx.fillStyle = cloud;
+      ctx.beginPath();
+      ctx.ellipse(x + w * 0.16, y, w * 0.18, h * (0.012 + layer * 0.003), 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  const shaft = ctx.createLinearGradient(w * 0.72, h * 0.22, w * 0.38, h * 0.72);
+  shaft.addColorStop(0, "rgba(255,225,177,.12)");
+  shaft.addColorStop(1, "rgba(255,225,177,0)");
+  ctx.fillStyle = shaft;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.69, h * 0.2);
+  ctx.lineTo(w * 0.77, h * 0.2);
+  ctx.lineTo(w * 0.53, h * 0.78);
+  ctx.lineTo(w * 0.42, h * 0.78);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawForestCanopy(w, h, now) {
+  ctx.save();
+  for (let i = 0; i < 52; i++) {
+    const x = (i / 51) * w;
+    const base = h * (0.89 + rand(i + 2410) * 0.075);
+    const crown = h * (0.025 + rand(i + 2510) * 0.055);
+    const sway = Math.sin(now * 0.00035 + i * 1.7) * w * 0.0015;
+    ctx.fillStyle = ["#102f29", "#173c30", "#234b38"][i % 3];
+    ctx.beginPath();
+    ctx.moveTo(x + sway, base);
+    ctx.lineTo(x - crown * 0.55 + sway, base - crown * 0.72);
+    ctx.lineTo(x + sway, base - crown * 1.5);
+    ctx.lineTo(x + crown * 0.58 + sway, base - crown * 0.68);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 const towers = Array.from({ length: 1050 }, (_, i) => {
   const column = i % 50;
   const row = Math.floor(i / 50);
@@ -70,6 +144,7 @@ function drawNature(w, h, t) {
   sun.addColorStop(1, "rgba(255,239,194,0)");
   ctx.fillStyle = sun;
   ctx.fillRect(0, 0, w, h);
+  drawCloudLayers(w, h, t, performance.now(), 1 - Math.min(0.72, t * 0.8));
 
   polygon([[0,h*.55],[w*.12,h*.34],[w*.24,h*.51],[w*.4,h*.29],[w*.54,h*.5],[w*.7,h*.27],[w*.86,h*.46],[w,h*.32],[w,h],[0,h]], "#607b70");
   polygon([[0,h*.68],[w*.2,h*.53],[w*.37,h*.68],[w*.58,h*.49],[w*.78,h*.65],[w,h*.52],[w,h],[0,h]], "#385c49");
@@ -82,6 +157,20 @@ function drawNature(w, h, t) {
   ctx.lineWidth = Math.max(12, w * 0.025);
   ctx.stroke();
 
+  // Layered foothills give the opening landscape a readable sense of distance.
+  for (let layer = 0; layer < 3; layer++) {
+    ctx.beginPath();
+    ctx.moveTo(0, h * (0.7 + layer * 0.065));
+    for (let x = 0; x <= 24; x++) {
+      const px = (x / 24) * w;
+      const py = h * (0.67 + layer * 0.065 + Math.sin(x * 0.71 + layer * 1.9) * 0.018 + Math.sin(x * 1.63 + layer) * 0.009);
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fillStyle = ["rgba(73,105,83,.28)", "rgba(43,78,59,.45)", "rgba(25,58,43,.72)"][layer];
+    ctx.fill();
+  }
+
   for (let i = 0; i < 260; i++) {
     const x = rand(i + 9) * w;
     const y = h * (0.55 + rand(i + 71) * 0.42);
@@ -91,6 +180,7 @@ function drawNature(w, h, t) {
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
   }
+  drawForestCanopy(w, h, performance.now());
 }
 
 function drawSkylineAtmosphere(w, h, progress) {
@@ -271,10 +361,16 @@ function drawCity(w, h, t, now) {
   urbanSky.addColorStop(0.72, "#243f48");
   urbanSky.addColorStop(1, "#111f2b");
   ctx.save();
+  // A restrained, eased camera push makes the skyline arrive with scale.
+  const cameraPush = 1 + 0.065 * (progress * progress * (3 - 2 * progress));
+  ctx.translate(w * 0.5, h * 0.48);
+  ctx.scale(cameraPush, cameraPush);
+  ctx.translate(-w * 0.5, -h * 0.48);
   ctx.globalAlpha = Math.min(1, (t - 0.1) * 2.5);
   ctx.fillStyle = urbanSky;
   ctx.fillRect(0, 0, w, h);
 
+  drawCloudLayers(w, h, t, now, Math.max(0, 0.7 - progress) / 0.7);
   drawSkylineAtmosphere(w, h, progress);
   drawRiver(w, h, progress);
   drawInfrastructure(w, h, progress);
@@ -312,6 +408,7 @@ function revealChoice() {
   skip.hidden = true;
   document.body.classList.remove("genesis-playing");
   canvas.setAttribute("aria-label", "A dense futuristic city has emerged. Choose a way to enter.");
+  updateStoryBeat(1);
 }
 
 function render(now) {
@@ -327,6 +424,7 @@ function render(now) {
 
   const elapsed = finished || reducedMotion ? duration : now - start;
   const t = Math.min(1, elapsed / duration);
+  updateStoryBeat(t);
   ctx.clearRect(0, 0, w, h);
   drawNature(w, h, t);
   if (t > 0.1) drawCity(w, h, t, now);
@@ -358,6 +456,7 @@ function replayGenesis() {
   finished = false;
   start = performance.now();
   document.body.classList.add("genesis-playing");
+  activeBeat = -1;
   canvas.setAttribute("aria-label", "Replaying the silent City Genesis time-lapse");
   if (reducedMotion) {
     showFinalCity();

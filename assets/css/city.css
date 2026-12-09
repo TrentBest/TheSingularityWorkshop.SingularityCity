@@ -262,3 +262,16 @@ body.mode-renderer .district-experience{border-color:var(--cyan)}
 .genesis-playing .topbar{display:none}
 .genesis-playing .genesis-arrival{height:100svh;min-height:100svh}
 .genesis-playing{overflow:hidden}
+
+
+/* Genesis cinematic polish: restrained chapter cards, atmospheric depth and camera movement. */
+.genesis-arrival{isolation:isolate;background:radial-gradient(ellipse at 50% 68%,#244b55 0%,#09141d 72%)}
+.genesis-world{position:relative;z-index:0;filter:saturate(1.08) contrast(1.035)}
+.genesis-caption{position:absolute;z-index:2;left:clamp(22px,5vw,76px);top:clamp(30px,8vh,92px);display:grid;gap:10px;max-width:min(580px,72vw);padding:0 0 0 18px;border-left:1px solid rgba(153,231,224,.72);color:#edf5f1;text-shadow:0 2px 20px rgba(0,0,0,.7);pointer-events:none;opacity:.94}
+.genesis-caption strong{font:clamp(10px,1vw,13px)/1.4 'DM Mono',monospace;letter-spacing:.28em;color:#f0cf9c}
+.genesis-caption span{font:clamp(12px,1.35vw,17px)/1.6 'DM Sans',sans-serif;color:rgba(235,245,243,.82);letter-spacing:.025em}
+.genesis-caption.is-changing{animation:genesis-caption-arrive .85s cubic-bezier(.2,.75,.25,1) both}
+.genesis-arrival:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,10,18,.16),transparent 28%,transparent 70%,rgba(3,10,18,.28)),radial-gradient(ellipse at center,transparent 45%,rgba(2,8,15,.28) 100%)}
+@keyframes genesis-caption-arrive{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:.94;transform:translateY(0);filter:blur(0)}}
+@media(max-width:700px){.genesis-caption{top:28px;left:22px;max-width:calc(100% - 44px);padding-left:12px}.genesis-caption strong{letter-spacing:.18em}.genesis-caption span{max-width:32ch}}
+@media(prefers-reduced-motion:reduce){.genesis-caption.is-changing{animation:none}}

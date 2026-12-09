@@ -49,3 +49,8 @@ One Experience identity and one City world revision may be manifested through br
 - **Later:** package the same Experience identity for WebApp, AnyApp and MyVR; validate desktop and Quest capability combinations and synchronized bounded interactions.
 
 Never describe a browser canvas or a synthetic fixture as a live simulation, surveyed city, hardware-verified GPU renderer or Quest-ready application without corresponding evidence.
+
+
+## Cinematic quality pass
+
+The Genesis sequence remains a deterministic, silent, authored visual time-lapse rather than a live urban-growth simulation. The current presentation adds five timed narrative beats, layered drifting cloud and light treatment, additional landscape depth and foreground canopy silhouettes, and a restrained eased camera push as the skyline emerges. The chapter caption is decorative and does not compete with the skip/replay or manifestation controls. The scene continues to respect reduced-motion preferences by presenting the final frame immediately; visitors can still replay or skip the sequence. These are presentation refinements, not new claims about surveyed geography, procedural city simulation, or Renderer-owned production rendering.
