@@ -2,7 +2,7 @@
 // frontier settlement, industrial expansion, then the hand-off to the existing skyline.
 const section = document.querySelector(".genesis-arrival");
 const base = document.querySelector("#genesis-world");
-if (section && base) {
+if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const layer = document.createElement("canvas");
   layer.className = "genesis-eras-layer";
   layer.setAttribute("aria-hidden", "true");
