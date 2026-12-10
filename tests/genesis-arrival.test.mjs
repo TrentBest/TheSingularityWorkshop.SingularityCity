@@ -20,7 +20,7 @@ test("City opens with a silent nature-to-city genesis sequence and a real mode c
  assert.match(genesis,/drawNature/);assert.match(genesis,/drawCity/);assert.match(genesis,/duration\s*=\s*26000/);
  assert.match(genesis,/length: 1050/);assert.match(genesis,/drawSkylineAtmosphere/);assert.match(genesis,/drawInfrastructure/);
  assert.match(genesis,/drawRiver/);assert.match(genesis,/prefers-reduced-motion/);
- assert.match(html,/city-genesis-eras\\.mjs/);assert.match(eras,/drawHouse/);assert.match(eras,/drawFactory/);assert.match(eras,/drawCranes/);assert.match(eras,/length: 64/);assert.match(eras,/length: 34/);assert.match(genesis,/showFinalCity/);assert.match(genesis,/replayGenesis/);assert.match(genesis,/replay\.addEventListener\("click", replayGenesis\)/);
+ assert.match(html,/city-genesis-eras\.mjs/);assert.match(eras,/drawHouse/);assert.match(eras,/drawFactory/);assert.match(eras,/drawCranes/);assert.match(eras,/length: 64/);assert.match(eras,/length: 34/);assert.match(genesis,/showFinalCity/);assert.match(genesis,/replayGenesis/);assert.match(genesis,/replay\.addEventListener\("click", replayGenesis\)/);
 });
 test("first-person and isometric manifestations are separately reachable and share district records",()=>{
  assert.match(isoHtml,/iso-world/);assert.match(isoHtml,/isometric-city\.mjs/);assert.match(iso,/canvas\.addEventListener\("click"/);assert.match(iso,/target=\{/);
