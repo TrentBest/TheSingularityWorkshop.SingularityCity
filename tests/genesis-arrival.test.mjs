@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
 const genesis=await readFile(new URL("../assets/js/city-genesis.mjs",import.meta.url),"utf8");
+const eras=await readFile(new URL("../assets/js/city-genesis-eras.mjs",import.meta.url),"utf8");
 const iso=await readFile(new URL("../assets/js/isometric-city.mjs",import.meta.url),"utf8");
 const isoHtml=await readFile(new URL("../isometric.html",import.meta.url),"utf8");
 const street=await readFile(new URL("../assets/js/street-explorer.mjs",import.meta.url),"utf8");
@@ -18,7 +19,8 @@ test("City opens with a silent nature-to-city genesis sequence and a real mode c
  assert.match(genesis,/singularity-city-arrival\.svg/);assert.match(genesis,/drawArrivalPlate/);assert.match(genesis,/ctx\.drawImage\(arrivalPlate/);
  assert.match(genesis,/drawNature/);assert.match(genesis,/drawCity/);assert.match(genesis,/duration\s*=\s*26000/);
  assert.match(genesis,/length: 1050/);assert.match(genesis,/drawSkylineAtmosphere/);assert.match(genesis,/drawInfrastructure/);
- assert.match(genesis,/drawRiver/);assert.match(genesis,/prefers-reduced-motion/);assert.match(genesis,/showFinalCity/);assert.match(genesis,/replayGenesis/);assert.match(genesis,/replay\.addEventListener\("click", replayGenesis\)/);
+ assert.match(genesis,/drawRiver/);assert.match(genesis,/prefers-reduced-motion/);
+ assert.match(html,/city-genesis-eras\\.mjs/);assert.match(eras,/drawHouse/);assert.match(eras,/drawFactory/);assert.match(eras,/drawCranes/);assert.match(eras,/length: 64/);assert.match(eras,/length: 34/);assert.match(genesis,/showFinalCity/);assert.match(genesis,/replayGenesis/);assert.match(genesis,/replay\.addEventListener\("click", replayGenesis\)/);
 });
 test("first-person and isometric manifestations are separately reachable and share district records",()=>{
  assert.match(isoHtml,/iso-world/);assert.match(isoHtml,/isometric-city\.mjs/);assert.match(iso,/canvas\.addEventListener\("click"/);assert.match(iso,/target=\{/);
