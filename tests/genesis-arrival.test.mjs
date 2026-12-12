@@ -36,5 +36,5 @@ test("growth and platform claims retain their evidence boundaries",()=>{
  assert.match(workflow,/storybuilder-destination\.json/);assert.match(workflow,/sourceRevision/);
  assert.match(workflow,/destinationId/);assert.match(pagesDoc,/exact source SHA/);
  assert.match(doc,/INHABITED_GENESIS_AND_PHYSICS_HANDOFF\.md/);assert.match(pagesDoc,/INHABITED_GENESIS_AND_PHYSICS_HANDOFF\.md/);
- assert.match(inhabited,/Authoritative world time/);assert.match(inhabited,/Cinematic presentation time/);assert.match(inhabited,/Physics owns/);assert.match(inhabited,/temporary browser fixture only/);assert.match(inhabited,/does not claim/);
+ assert.match(inhabited,/Authoritative world time/);assert.match(inhabited,/Cinematic presentation time/);assert.match(inhabited,/\*\*Physics:\*\*/);assert.match(inhabited,/temporary browser fixture only/);assert.match(inhabited,/does not claim/);
 });
