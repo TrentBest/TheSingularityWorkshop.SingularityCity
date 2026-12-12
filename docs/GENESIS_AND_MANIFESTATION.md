@@ -9,7 +9,7 @@ At the end, the visitor chooses a way to inhabit the same place:
 - **First person:** WASD/arrow-key movement, mouse look, direct spatial inspection.
 - **Isometric:** click-to-move, click-to-inspect, readable overview and destination selection.
 
-The initial browser proof uses the synthetic Civic Quarter as a shared fixture. The opening provides both Skip and Replay controls; visitors who request reduced motion are taken directly to the final city. The two views are separate manifestations, not separate world models. They must resolve the same City entity IDs and coordinate frame. The isometric proof is a lightweight browser presentation, not a substitute for the full production observer/renderer pipeline.
+The first-person browser proof derives axis-aligned walk-blocking footprints from each connected building parcel and keeps the visitor outside those footprints while allowing sliding along their edges. This is a lightweight navigation constraint, not a full collision/physics system: terrain elevation, ramps, doors, dynamic obstacles and authoritative Physics collision remain outside this fixture. The initial browser proof uses the synthetic Civic Quarter as a shared fixture. The opening provides both Skip and Replay controls; visitors who request reduced motion are taken directly to the final city. The two views are separate manifestations, not separate world models. They must resolve the same City entity IDs and coordinate frame. The isometric proof is a lightweight browser presentation, not a substitute for the full production observer/renderer pipeline.
 
 ## Engineering-driven urban growth
 
