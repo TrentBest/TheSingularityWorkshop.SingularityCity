@@ -11,6 +11,7 @@ const streetHtml=await readFile(new URL("../street.html",import.meta.url),"utf8"
 const doc=await readFile(new URL("../docs/GENESIS_AND_MANIFESTATION.md",import.meta.url),"utf8");
 const workflow=await readFile(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
 const pagesDoc=await readFile(new URL("../docs/PAGES_EXPERIENCE.md",import.meta.url),"utf8");
+const inhabited=await readFile(new URL("../docs/INHABITED_GENESIS_AND_PHYSICS_HANDOFF.md",import.meta.url),"utf8");
 test("City opens with a silent nature-to-city genesis sequence and a real mode choice",()=>{
  assert.match(html,/id="genesis-world"/);assert.match(html,/id="replay-genesis"/);assert.match(html,/id="manifestation-choice"/);assert.match(html,/city-genesis\.mjs/);
  assert.match(html,/street\.html/);assert.match(html,/isometric\.html/);
@@ -34,4 +35,6 @@ test("growth and platform claims retain their evidence boundaries",()=>{
  assert.match(doc,/Skip and Replay/);assert.match(doc,/StoryBuilder destination declaration/);
  assert.match(workflow,/storybuilder-destination\.json/);assert.match(workflow,/sourceRevision/);
  assert.match(workflow,/destinationId/);assert.match(pagesDoc,/exact source SHA/);
+ assert.match(doc,/INHABITED_GENESIS_AND_PHYSICS_HANDOFF\.md/);assert.match(pagesDoc,/INHABITED_GENESIS_AND_PHYSICS_HANDOFF\.md/);
+ assert.match(inhabited,/Authoritative world time/);assert.match(inhabited,/Cinematic presentation time/);assert.match(inhabited,/Physics owns/);assert.match(inhabited,/temporary browser fixture only/);assert.match(inhabited,/does not claim/);
 });

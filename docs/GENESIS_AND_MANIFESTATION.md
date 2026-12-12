@@ -2,6 +2,8 @@
 
 ## Visitor experience
 
+The next target is an inhabited Genesis: the player remains inside one continuous 3D City manifestation while the world changes around them. The current canvas cinematic remains an authored presentation proof; the architecture, Physics ownership boundary, separate clocks, and acceptance evidence are specified in [Inhabited Genesis and Physics Handoff](INHABITED_GENESIS_AND_PHYSICS_HANDOFF.md).
+
 The City front door begins with a silent, full-screen progression: untouched landscape, founding settlement, infrastructure, dense urban growth, and the present/future city. The sequence is a visual explanation of a place becoming a civilization. It should not introduce narration, marketing copy, controls or a menu before the world has had time to emerge. A discreet skip control is available for returning visitors and accessibility.
 
 At the end, the visitor chooses a way to inhabit the same place:

@@ -1,0 +1,76 @@
+# Inhabited Genesis and Physics Handoff
+
+## Experience target
+
+Genesis should become one continuous, navigable 3D world—not a fixed-camera time-lapse followed by a separate first-person demo. The visitor begins inside the landscape and remains embodied as the settlement, infrastructure, industry, and future city emerge around them. They can walk, turn, approach a worksite, inspect a building, follow a street, and observe the same transformation from different positions.
+
+The target is not a detached cartoon of a city. It is a first-person manifestation of the City-owned spatial model: the same stable district, parcel, street, building, room, entrance, terrain-reference, and place identities that power the map and other City views. Renderer and Visualize decide how those entities are represented at each observer distance and presentation budget; they do not invent City identity or physical outcomes.
+
+## Three clocks; one world
+
+Keep these concepts distinct:
+
+1. **Authoritative world time** — advances only through the owning simulation/host's declared logical-step policy. Construction, physical movement, service changes, and entity lifecycle transitions become visible at committed world revisions.
+2. **Cinematic presentation time** — controls chapter pacing, transitions, captions, music/ambience, and optional time-lapse presentation. It may pause, accelerate, skip, or replay without silently advancing authoritative physical time.
+3. **Render/input time** — samples device input and produces frames. Frame cadence must never become Physics timestep or world time.
+
+A visitor may pause the cinematic clock while continuing to explore, or let the chapter progress while moving. Reduced-motion and skip behavior must preserve access to the world rather than requiring the visitor to watch a camera move.
+
+## World-state progression
+
+A chapter is a sequence of inspectable City world revisions, not merely a sequence of decorative drawings:
+
+- **Landscape:** terrain, water, land cover, and a valid founding-site reference.
+- **Founding:** a small set of stable settlement entities, access paths, and declared resource/service relationships.
+- **Infrastructure:** streets, crossings, bridges, utilities, and public spaces appear with stable identities and dependencies.
+- **Industry:** authored industrial parcels, buildings, access, and service demands become part of the same world.
+- **Present/future:** the connected City model supplies the current manifestation; any not-yet-authored areas remain clearly marked as conceptual or unavailable.
+
+The current 26-second canvas sequence and its house/factory overlays are authored presentation. The 1,050-form skyline is also a procedural visual composition. None of these layers is a validated historical record or an urban-growth solver. Do not silently promote them into authoritative City history or Physics state. Replace them incrementally with inspectable, versioned world snapshots as the actual City model and domain simulations become available.
+
+## Ownership and exchange
+
+- **City:** stable spatial identities, coordinate frames, world revisions, districts, parcels, streets, buildings, entrances, public realm, civic relationships, and which entities exist in a City snapshot.
+- **Physics:** physical geometry interpretation, collision/contact, terrain physical outputs, achieved physical state, and deterministic physical observations within its validated capability.
+- **Host / controller:** device input, camera, requested movement, scheduling, audio, lifecycle, and adapters. It submits requests and consumes achieved state; it does not invent collision outcomes.
+- **Renderer:** observer-relative representation, visibility/LOD policy, and fidelity allocation.
+- **Visualize:** selected presentation backend and visual execution.
+- **FSM_API / FSM_COS:** state orchestration and composition where a runtime needs them; they do not replace City identity or Physics authority.
+- **StoryBuilder:** narrative chronology, canon, authored claims, and provenance. It references pinned City revisions but does not become the authority for City geography.
+- **AnyApp / WebApp / MyVR:** host the same Experience identity on supported desktop, browser, and immersive devices. Each host supplies its own device adapter; none should fork the City world model.
+
+The current City Pages artifact is static browser content. It cannot directly invoke the .NET Physics assembly as presently wired. A real Physics connection therefore requires an explicit supported host/portable adapter or source-generated Physics observation path. A copied algorithm in City JavaScript is not an acceptable substitute, and a terrain JSON import is not evidence of live collision integration.
+
+Physics already has useful bounded primitives on its `development` branch: `AxisAlignedBounds`, `SweepAndPruneBroadphase`, sphere-sphere contact observations, rigid-body state/integration, and bounded contact response. Their limits matter: broadphase candidates are not contacts; the inspected narrowphase is sphere-sphere, not general character-vs-building geometry; the free-body integrator does not detect or resolve collisions. Reuse each primitive only where its contract fits. See [Physics capability catalog](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/docs/PHYSICS_CAPABILITY_CATALOG.md), [Physics world-stepper issue #31](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/31), and [character/world collision integration issue #73](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/73).
+
+## Player movement contract
+
+A host samples input and submits a requested movement for a declared logical step. Physics returns achieved pose/displacement and supported contact observations with stable body/shape identities, units, coordinate frame, step/time, and explicit unsupported/blocked outcomes. The camera follows the achieved player state, not an unvalidated requested target.
+
+Static City collision geometry must be derived from City-owned spatial records and pinned to the City world revision. A moving or newly constructed obstacle is applied at an explicit world-step boundary. If the active Physics capability cannot represent a shape or response, the adapter must reject or clearly downgrade that interaction; it must not fabricate a contact.
+
+The current browser first-person view has a parcel-footprint movement guard to stop visitors walking through its synthetic building blocks. It is a temporary browser fixture only. It is not the Physics integration, and it must not grow into a parallel collision system. The City browser prototype remains a presentation/navigation proof until a supported host-to-Physics path is actually exercised.
+
+## Implementation sequence
+
+1. **Keep one spatial source:** map, isometric, first-person, and building readers resolve the same catalog-selected district model and stable entity IDs.
+2. **Make the world walkable:** establish coordinate/frame conversions, terrain surfaces, street/sidewalk anchors, building shells and entrances from City data.
+3. **Connect Physics:** agree the smallest supported player/static-world collision and movement contract with Physics; provide focused tests and a reproducible observation record. Do not assume arbitrary mesh, capsule, ramp, or character-controller support before it exists.
+4. **Make Genesis inhabitable:** move the camera/player through the same 3D world while versioned City entities appear. Preserve stable IDs across revisions and distinguish world time from cinematic time.
+5. **Observe and optimize:** use Renderer/Visualize for observer-relative detail; use Physics observations for physical outcomes; profile the actual host. A beautiful frame is not evidence of a correct simulation.
+6. **Expand the city:** add real authored district/building/terrain data and domain-owned systems. Keep blueprint-only areas distinct from connected synthetic fixtures and verified world data.
+
+## Acceptance evidence
+
+- The player can move and look around during the Genesis progression; no fixed spectator camera is required.
+- The same City entity IDs and coordinate frame are inspectable in map, first-person, and isometric manifestations.
+- A construction/lifecycle transition is visible in the world at a declared revision and does not reset the player's location or silently teleport physical bodies.
+- Player movement consumes Physics-owned achieved state/contact observations through a documented adapter; no City-owned collision solver is substituted.
+- Logical world time is independent of render cadence and cinematic pacing.
+- Tests cover supported collision boundaries, wall sliding/corners, invalid geometry, deterministic step ordering, and the explicit unsupported cases.
+- StoryBuilder's generated destination declaration pins the exact City revision and separates authored canon from engineering evidence.
+- Pages build/CiAi evidence passes for the exact candidate. Publication remains a separate, explicitly authorized action.
+
+## Current status
+
+This document defines the next architecture target; it does not claim that the continuous inhabited Genesis, live Physics movement, a validated urban-growth solver, surveyed geography, hosted persistence, or Quest deployment already exists. Current evidence remains the deterministic authored canvas time-lapse, the synthetic district fixtures, the browser WebGL street-view prototype, the isometric prototype, and the existing read-only Physics terrain export.

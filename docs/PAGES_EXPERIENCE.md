@@ -13,7 +13,9 @@
 
 The Pages workflow checks out the Visualize-owned Soldier Field WebGPU runner for a bounded visitor lab. That source checkout is an explicit build relationship, not a claim that City owns or duplicates the renderer. The connected district catalog now includes both Civic Quarter and Workshop Campus; Workshop Campus adds the Capability Foundry, Research Laboratories and Creator Commons with shared parcel/building/room/place/entrance identities and connected mobility, transit, utilities and services. The district explorer, first-person street view, isometric view and nested building reader resolve both connected models through the same catalog and preserve the selected district identity across view transitions.
 
-## Build and publication
+## Inhabited Genesis direction
+
+The intended next step is a continuous first-person world in which the visitor can move while City world revisions unfold. This is an architecture target, not current Pages functionality. City supplies stable spatial identities and world revisions; Physics owns collision/physical outcomes; the host supplies movement input and camera; Renderer/Visualize present the same world. The current browser footprint guard is a temporary synthetic-fixture constraint, not Physics integration. See [Inhabited Genesis and Physics Handoff](INHABITED_GENESIS_AND_PHYSICS_HANDOFF.md) and [Physics integration issue #73](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/73).
 
 - Pushes and pull requests targeting `development` validate the static City experience and its source-backed tests.
 - The artifact includes the City files, the checked-out Visualize lab, exact `build.json` provenance, a generated `storybuilder-destination.json` declaration bound to the exact source SHA, and CiAi repository/progress declarations. The first-person and isometric entrances are both copied into the artifact and checked as shipped outputs; both resolve connected districts from the catalog, preserve district identity on transitions, and the isometric view supports keyboard movement and reduced-motion behavior.
