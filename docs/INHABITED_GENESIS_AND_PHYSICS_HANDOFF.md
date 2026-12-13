@@ -73,7 +73,7 @@ The current browser first-person view has a parcel-footprint movement guard to s
 
 ## Current status
 
-This document defines the next architecture target; it does not claim that the continuous inhabited Genesis, live Physics movement, a validated urban-growth solver, surveyed geography, hosted persistence, or Quest deployment already exists. Current evidence remains the deterministic authored canvas time-lapse, the synthetic district fixtures, the browser WebGL street-view prototype, the isometric prototype, and the existing read-only Physics terrain export.
+This document defines the complete architecture target; the current opt-in browser implementation is an inhabited presentation prototype, not the completed authoritative Genesis runtime. It does not claim live Physics movement, a validated urban-growth solver, surveyed geography, hosted persistence, or Quest deployment. Current evidence includes the deterministic authored canvas time-lapse, the 60-second first-person staged reveal over the same synthetic district snapshot, the browser WebGL street-view prototype, the isometric prototype, and the existing read-only Physics terrain export.
 
 
 ## Browser inhabited-Genesis increment
