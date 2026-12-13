@@ -45,7 +45,7 @@ One Experience identity and one City world revision may be manifested through br
 
 ## Evidence ladder
 
-- **Current:** synthetic district data, a 26-second deterministic canvas time-lapse with dense illuminated city massing, browser WebGL first-person fixture, and isometric click-to-move fixture. Skip and Replay are available; reduced-motion visitors receive the final city immediately. The generated StoryBuilder destination declaration records the exact source revision, narrative beats, ownership boundaries, proof classifications, controls, accessibility and handoffs in each Pages artifact.
+- **Current:** synthetic district data, a 26-second deterministic canvas time-lapse with dense illuminated city massing, browser WebGL first-person fixture with an opt-in 60-second inhabited staged-reveal mode, and isometric click-to-move fixture. Skip and Replay are available; reduced-motion visitors receive the final city immediately. The generated StoryBuilder destination declaration records the exact source revision, narrative beats, ownership boundaries, proof classifications, controls, accessibility and handoffs in each Pages artifact.
 - **Next:** replace the illustrative Genesis growth with a deterministic City-owned settlement model whose output can be inspected and replayed; make both navigation modes consume the same world coordinates and stable identities.
 - **Then:** connect authoritative time, resident/service demand, construction, utilities, mobility and ecological processes; stream observer-relative representations through Renderer and Visualize.
 - **Later:** package the same Experience identity for WebApp, AnyApp and MyVR; validate desktop and Quest capability combinations and synchronized bounded interactions.
