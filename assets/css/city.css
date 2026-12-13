@@ -275,3 +275,5 @@ body.mode-renderer .district-experience{border-color:var(--cyan)}
 @keyframes genesis-caption-arrive{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:.94;transform:translateY(0);filter:blur(0)}}
 @media(max-width:700px){.genesis-caption{top:28px;left:22px;max-width:calc(100% - 44px);padding-left:12px}.genesis-caption strong{letter-spacing:.18em}.genesis-caption span{max-width:32ch}}
 @media(prefers-reduced-motion:reduce){.genesis-caption.is-changing{animation:none}}
+
+.genesis-inhabit{position:absolute;left:clamp(18px,3vw,42px);bottom:clamp(18px,3vw,38px);display:flex;align-items:center;gap:14px;padding:11px 15px;border:1px solid rgba(114,224,220,.52);background:rgba(5,22,29,.58);color:#e8f2f2;font:10px "DM Mono",monospace;letter-spacing:.15em;backdrop-filter:blur(8px);text-decoration:none;text-shadow:0 1px 10px #07111f}.genesis-inhabit span{color:#72e0dc;font-size:8px}.genesis-inhabit:hover{background:rgba(5,22,29,.9);border-color:#72e0dc}@media(max-width:620px){.genesis-inhabit{bottom:66px;left:16px;font-size:9px}}
