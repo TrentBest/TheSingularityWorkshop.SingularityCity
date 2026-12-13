@@ -74,3 +74,8 @@ The current browser first-person view has a parcel-footprint movement guard to s
 ## Current status
 
 This document defines the next architecture target; it does not claim that the continuous inhabited Genesis, live Physics movement, a validated urban-growth solver, surveyed geography, hosted persistence, or Quest deployment already exists. Current evidence remains the deterministic authored canvas time-lapse, the synthetic district fixtures, the browser WebGL street-view prototype, the isometric prototype, and the existing read-only Physics terrain export.
+
+
+## Browser inhabited-Genesis increment
+
+The first-person district page now supports an opt-in `?genesis=1` presentation mode. It starts in the same selected district world with the authored building and street meshes progressively revealed around the visitor; the player can continue to walk and look while the reveal advances. The stage sequence and scrubber are driven by a 60-second presentation clock, with pause, resume, replay, and manual scrubbing. The normal `street.html` entry still opens the fully manifested district. The reveal is a staged view of the same synthetic district snapshot—not a sequence of authoritative City revisions, historical epochs, construction simulation, or Physics world steps. The current browser collision guard remains a temporary synthetic-fixture constraint.
