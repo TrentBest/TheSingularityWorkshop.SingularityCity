@@ -20,6 +20,8 @@ The existing public preview was produced by an earlier successful Pages deployme
 The Pages artifact now carries exact build provenance and the CiAi declarations. City keeps its site-specific validation and assembly local, then calls CiAi's reusable `deploy-pages.yml` at an immutable revision. See the [Pages experience contract](docs/PAGES_EXPERIENCE.md). No deployment was initiated as part of the governance update.
 
 - **Explore the existing preview:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
+- [Regional master-plan concept](regional-plan.html) — the first civilization-scale map study, explicitly schematic and not georeferenced.
+- [Regional master plan and history](docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md) — scale ladder, polycentric geography, transit, wildlife harmony, orbital gateway, founding chronology and implementation sequence.
 - [Current field notes](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/thinking.html)
 - Proposed handoff to an experience such as [FSM_Dungeon](https://github.com/TrentBest/FSM_Dungeon).
 
