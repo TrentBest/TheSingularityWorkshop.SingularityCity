@@ -91,6 +91,9 @@ jobs:
           test -s tests/proof-review-contract.test.mjs
           test -s tests/mall-pavilion.test.mjs
           test -s thinking.html
+          test -s regional-plan.html
+          test -s assets/images/singularity-city-regional-masterplan.svg
+          test -s docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md
           test -s assets/css/city.css
           test -s assets/js/city.js
           test -s assets/js/street-explorer.mjs
