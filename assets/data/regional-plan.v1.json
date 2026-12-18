@@ -25,7 +25,7 @@
       "scale": "city",
       "classification": "proposed",
       "description": "The first arrival field and durable civic memory of the colony ship's landing.",
-      "position": { "x": 505, "y": 405 },
+      "position": { "x": 311, "y": 260 },
       "connectsTo": ["city.civic-quarter", "city.transit-nexus"],
       "dependencies": ["site-selection", "terrain-and-hazard-baseline", "landing-safety"],
       "evidence": "regional-plan.html and authored Genesis cinematic"
@@ -37,7 +37,7 @@
       "scale": "city",
       "classification": "proposed",
       "description": "A walkable founding center for public institutions, shared services and civic life.",
-      "position": { "x": 430, "y": 330 },
+      "position": { "x": 494, "y": 221 },
       "connectsTo": ["city.founding-landing", "city.transit-nexus", "city.research-commons"],
       "dependencies": ["water-and-waste-capacity", "public-realm-plan", "civic-governance"],
       "evidence": "regional-plan.html; connected local district fixture remains synthetic"
@@ -49,7 +49,7 @@
       "scale": "city",
       "classification": "proposed",
       "description": "A productive district linking foundries, laboratories, learning and shared maker spaces.",
-      "position": { "x": 625, "y": 355 },
+      "position": { "x": 239, "y": 136 },
       "connectsTo": ["city.transit-nexus", "city.research-commons"],
       "dependencies": ["freight-separation", "energy-capacity", "industrial-safety"],
       "evidence": "regional-plan.html; existing Workshop Campus district fixture is synthetic"
@@ -61,7 +61,7 @@
       "scale": "city",
       "classification": "proposed",
       "description": "A knowledge and research center with public access, collaboration and low-impact campus form.",
-      "position": { "x": 320, "y": 245 },
+      "position": { "x": 590, "y": 161 },
       "connectsTo": ["city.civic-quarter", "city.workshop-campus", "city.habitat-reserve"],
       "dependencies": ["education-and-research-charter", "mobility-access", "habitat-buffer"],
       "evidence": "regional-plan.html"
@@ -73,7 +73,7 @@
       "scale": "regional",
       "classification": "proposed",
       "description": "A protected ecological framework with connected habitat, water systems and species-specific crossings.",
-      "position": { "x": 170, "y": 390 },
+      "position": { "x": 128, "y": 482 },
       "connectsTo": ["city.research-commons", "city.orbital-gateway"],
       "dependencies": ["ecological-baseline", "watershed-model", "species-specific-surveys"],
       "evidence": "regional-plan.html; ecological geometry is illustrative only"
@@ -85,7 +85,7 @@
       "scale": "regional",
       "classification": "proposed",
       "description": "A multimodal interchange connecting local streets, rapid transit and separated freight movement.",
-      "position": { "x": 750, "y": 465 },
+      "position": { "x": 472, "y": 282 },
       "connectsTo": ["city.founding-landing", "city.civic-quarter", "city.workshop-campus", "city.orbital-gateway"],
       "dependencies": ["demand-model", "right-of-way-reservation", "energy-and-accessibility"],
       "evidence": "regional-plan.html"
@@ -97,7 +97,7 @@
       "scale": "civilization",
       "classification": "long-horizon-proposal",
       "description": "A reserved logistics and research interface for future orbital infrastructure; not a selected space-elevator site.",
-      "position": { "x": 865, "y": 165 },
+      "position": { "x": 878, "y": 155 },
       "connectsTo": ["city.habitat-reserve", "city.transit-nexus"],
       "dependencies": ["planetary-site-study", "materials-feasibility", "orbital-safety-case", "independent-engineering-review"],
       "evidence": "regional-plan.html; feasibility not established"
