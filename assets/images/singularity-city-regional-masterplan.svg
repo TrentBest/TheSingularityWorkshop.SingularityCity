@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+<title id="title">Singularity City regional master-plan concept</title>
+<desc id="desc">A schematic, not-to-scale regional plan showing a founding basin, polycentric urban centers, ecological reserve network, transit corridors, industrial districts, a spaceport and a future space elevator gateway.</desc>
+<defs>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#203d42"/><stop offset="1" stop-color="#102b31"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#2c7882"/><stop offset="1" stop-color="#174752"/></linearGradient>
+ <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#91b9a8" stroke-opacity=".08"/></pattern>
+ <pattern id="forest" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="5" fill="#3d7657"/><circle cx="20" cy="20" r="6" fill="#285b4a"/></pattern>
+ <pattern id="blocks" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="12" rx="2" fill="#9db9a0" fill-opacity=".22"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1800" height="1120" fill="url(#land)"/><rect width="1800" height="1120" fill="url(#grid)"/>
+<!-- Outer wildland and watershed framework -->
+<path d="M0 0H1800V1120H0Z M260 220Q500 70 780 170T1330 150Q1620 210 1580 480T1500 850Q1300 1050 1020 950T470 1000Q170 900 180 620T260 220Z" fill="url(#forest)" fill-rule="evenodd" opacity=".82"/>
+<path d="M-40 390C240 290 370 460 560 520S910 430 1090 560 1440 690 1850 510" fill="none" stroke="url(#water)" stroke-width="74" opacity=".85"/>
+<path d="M-40 390C240 290 370 460 560 520S910 430 1090 560 1440 690 1850 510" fill="none" stroke="#82d1c0" stroke-width="3" stroke-dasharray="12 10" opacity=".8"/>
+<path d="M260 220Q500 70 780 170T1330 150Q1620 210 1580 480T1500 850Q1300 1050 1020 950T470 1000Q170 900 180 620T260 220Z" fill="none" stroke="#82bd83" stroke-width="5" stroke-dasharray="18 12" opacity=".85"/>
+<!-- Ecological corridors -->
+<g fill="none" stroke="#75bb82" stroke-width="30" stroke-linecap="round" opacity=".55">
+ <path d="M300 160Q500 330 640 450T930 760T1370 960"/>
+ <path d="M240 780Q500 680 730 690T1110 520T1530 250"/>
+ <path d="M650 80Q800 260 900 430T1180 850"/>
+</g>
+<g fill="none" stroke="#b0d9a1" stroke-width="3" stroke-dasharray="9 12" opacity=".9">
+ <path d="M300 160Q500 330 640 450T930 760T1370 960"/>
+ <path d="M240 780Q500 680 730 690T1110 520T1530 250"/>
+ <path d="M650 80Q800 260 900 430T1180 850"/>
+</g>
+<!-- Transit hierarchy -->
+<g fill="none" stroke="#e5bd79" stroke-width="12" opacity=".8">
+ <path d="M160 570C420 430 600 420 850 510S1300 700 1650 510"/>
+ <path d="M470 100C610 320 780 420 920 570S1200 840 1390 1010"/>
+ <path d="M320 920Q620 730 870 560T1510 190"/>
+</g>
+<g fill="none" stroke="#fff0c2" stroke-width="3" stroke-dasharray="5 12">
+ <path d="M160 570C420 430 600 420 850 510S1300 700 1650 510"/>
+ <path d="M470 100C610 320 780 420 920 570S1200 840 1390 1010"/>
+ <path d="M320 920Q620 730 870 560T1510 190"/>
+</g>
+<!-- Founding site -->
+<g transform="translate(560 470)">
+ <circle r="118" fill="#c78f5e" fill-opacity=".12" stroke="#e7bb83" stroke-width="3" stroke-dasharray="8 7"/>
+ <circle r="82" fill="url(#blocks)" stroke="#d9b184" stroke-width="2"/>
+ <path d="M-60 5H60M0-60V60" stroke="#eacb9d" stroke-width="5"/>
+ <path d="M-35-30L0-58 35-30V30H-35Z" fill="#bc8657" stroke="#f1d4a9" stroke-width="2"/>
+ <circle cx="0" cy="-82" r="8" fill="#fff0c2" filter="url(#glow)"/>
+ <text x="0" y="145" text-anchor="middle" fill="#f0d0a0" font-size="23" font-weight="700">FOUNDERS' QUARTER</text>
+ <text x="0" y="171" text-anchor="middle" fill="#c9d7ca" font-size="14">landing site · first commons · heritage</text>
+</g>
+<!-- Civic and knowledge core -->
+<g transform="translate(890 400)">
+ <ellipse rx="210" ry="150" fill="#5d8192" fill-opacity=".14" stroke="#9ac4d0" stroke-width="3"/>
+ <ellipse rx="175" ry="120" fill="url(#blocks)" stroke="#9ac4d0" stroke-width="2"/>
+ <g fill="#8db6c5" fill-opacity=".7"><rect x="-130" y="-55" width="48" height="70"/><rect x="-65" y="-90" width="58" height="105"/><rect x="12" y="-48" width="60" height="65"/><rect x="92" y="-76" width="43" height="93"/></g>
+ <path d="M-42 55H42M0 20V92" stroke="#f0d7a2" stroke-width="5"/>
+ <text y="182" text-anchor="middle" fill="#d8edf0" font-size="24" font-weight="700">CIVIC + KNOWLEDGE CORE</text>
+ <text y="207" text-anchor="middle" fill="#c4d8d8" font-size="14">government · education · culture · research</text>
+</g>
+<!-- Workshop campus -->
+<g transform="translate(430 245)">
+ <ellipse rx="150" ry="100" fill="#4f9a8b" fill-opacity=".13" stroke="#74d5bd" stroke-width="3"/>
+ <rect x="-100" y="-50" width="200" height="100" fill="url(#blocks)" stroke="#74d5bd" stroke-width="2"/>
+ <path d="M-55-25H55M-55 0H55M-55 25H55" stroke="#74d5bd" stroke-width="4" opacity=".6"/>
+ <text y="130" text-anchor="middle" fill="#a7e8d5" font-size="22" font-weight="700">WORKSHOP + INNOVATION</text>
+ <text y="154" text-anchor="middle" fill="#c4d8d8" font-size="14">laboratories · fabrication · shipyard</text>
+</g>
+<!-- Market district -->
+<g transform="translate(1170 570)">
+ <ellipse rx="170" ry="110" fill="#bd9662" fill-opacity=".12" stroke="#e0bd83" stroke-width="3"/>
+ <rect x="-120" y="-58" width="240" height="116" fill="url(#blocks)" stroke="#e0bd83" stroke-width="2"/>
+ <path d="M-90-25H90M-90 10H90M-45-45V45M30-45V45" stroke="#e0bd83" stroke-width="3" opacity=".6"/>
+ <text y="143" text-anchor="middle" fill="#f0d0a0" font-size="22" font-weight="700">MARKETS + EXCHANGE</text>
+ <text y="167" text-anchor="middle" fill="#c4d8d8" font-size="14">food · culture · commerce · logistics</text>
+</g>
+<!-- Production district -->
+<g transform="translate(1470 760)">
+ <ellipse rx="180" ry="125" fill="#9a8664" fill-opacity=".1" stroke="#c5a77b" stroke-width="3" stroke-dasharray="9 7"/>
+ <rect x="-125" y="-58" width="250" height="116" fill="url(#blocks)" stroke="#c5a77b" stroke-width="2"/>
+ <path d="M-90-30V35M-30-30V35M30-30V35M90-30V35" stroke="#c5a77b" stroke-width="4"/>
+ <text y="158" text-anchor="middle" fill="#e0c49b" font-size="22" font-weight="700">CIRCULAR INDUSTRY</text>
+ <text y="182" text-anchor="middle" fill="#c4d8d8" font-size="14">repair · materials · energy · water</text>
+</g>
+<!-- Arcology nodes -->
+<g transform="translate(1220 230)" fill="#8ab5bd" stroke="#c2e0d9" stroke-width="2">
+ <ellipse rx="170" ry="115" fill="#4d8594" fill-opacity=".12" stroke-dasharray="8 7"/>
+ <path d="M-90 70V-30L-55-68-20-30V70ZM-12 70V-72L20-112 52-72V70ZM60 70V-12L95-48 130-12V70Z" fill="#4e7f8b" fill-opacity=".7"/>
+ <path d="M-90 0H-20M-12-20H52M60 15H130" fill="none" stroke="#b9eee0" stroke-width="4"/>
+ <text x="0" y="155" text-anchor="middle" fill="#c2e8e5" stroke="none" font-size="22" font-weight="700">VERTICAL ARCLOGY NODES</text>
+ <text x="0" y="179" text-anchor="middle" fill="#c4d8d8" stroke="none" font-size="14">stacked public realm · vertical transit</text>
+</g>
+<!-- Orbital gateway -->
+<g transform="translate(1580 280)">
+ <circle r="112" fill="#7a6e9e" fill-opacity=".13" stroke="#c1a8ef" stroke-width="3" stroke-dasharray="8 7"/>
+ <path d="M-70 45L-25-20 25-20 70 45Z" fill="#766d94" stroke="#d4c3f2" stroke-width="2"/>
+ <path d="M0-20V-240M-12-215H12M-35-185H35" stroke="#d4c3f2" stroke-width="6"/>
+ <ellipse cx="0" cy="-235" rx="75" ry="12" fill="none" stroke="#d4c3f2" stroke-width="3"/>
+ <circle cx="0" cy="-235" r="9" fill="#fff0c2" filter="url(#glow)"/>
+ <text x="0" y="142" text-anchor="middle" fill="#d8c8f3" font-size="22" font-weight="700">ORBITAL GATEWAY</text>
+ <text x="0" y="166" text-anchor="middle" fill="#c4d8d8" font-size="14">spaceport · future elevator reservation</text>
+</g>
+<!-- Regional settlements and nature -->
+<g fill="#a5d49d" stroke="#d4edbd" stroke-width="2">
+ <circle cx="230" cy="870" r="23"/><circle cx="350" cy="980" r="17"/><circle cx="730" cy="940" r="20"/><circle cx="1010" cy="900" r="24"/><circle cx="1650" cy="940" r="19"/>
+</g>
+<g fill="#c9e2c8" font-size="15">
+ <text x="190" y="914">restoration reserve</text><text x="305" y="1020">habitat village</text><text x="685" y="982">watershed park</text><text x="970" y="945">regional settlement</text><text x="1605" y="980">coastal reserve</text>
+</g>
+<!-- wildlife crossing markers -->
+<g stroke="#d4efb2" stroke-width="4" fill="none"><path d="M720 700l30-18 30 18M720 710l30-18 30 18M980 730l30-18 30 18M980 740l30-18 30 18"/></g>
+<g fill="#d4efb2" font-size="14"><text x="770" y="690">dedicated habitat crossing</text></g>
+<!-- labels and disclaimer -->
+<g fill="#d4e2df" font-family="system-ui,sans-serif">
+ <text x="80" y="80" font-size="17" letter-spacing="4" fill="#94cbb7">SINGULARITY CITY / REGIONAL SYSTEMS STUDY</text>
+ <text x="80" y="112" font-size="34" font-weight="700">A civilization planned around its living systems</text>
+ <text x="80" y="1080" font-size="16" fill="#b5c9c7">SCHEMATIC CONCEPT · NOT TO SCALE · NOT GEORREFERENCED · DISTRICTS AND CORRIDORS ARE PROPOSALS</text>
+</g>
+<g transform="translate(90 160)" font-size="14" fill="#dce9df">
+ <rect width="22" height="8" y="0" fill="#75bb82"/><text x="34" y="9">ecological network</text>
+ <rect width="22" height="8" y="27" fill="#e5bd79"/><text x="34" y="36">high-capacity transit</text>
+ <rect width="22" height="8" y="54" fill="#82d1c0"/><text x="34" y="63">blue / watershed system</text>
+ <rect width="22" height="8" y="81" fill="#9ac4d0"/><text x="34" y="90">civic / knowledge core</text>
+</g>
+</svg>
