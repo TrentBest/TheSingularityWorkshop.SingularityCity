@@ -21,7 +21,7 @@ The Pages artifact now carries exact build provenance and the CiAi declarations.
 
 - **Explore the existing preview:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
 - [Regional master-plan concept](regional-plan.html) — the first civilization-scale map study, explicitly schematic and not georeferenced.
-- [Regional master plan and history](docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md) — scale ladder, polycentric geography, transit, wildlife harmony, orbital gateway, founding chronology and implementation sequence. The regional page now reads a versioned City-owned concept snapshot (`assets/data/regional-plan.v1.json`) validated by `schemas/regional-plan.schema.json`; its place register and growth sequence are generated from that data, while remaining explicitly schematic and non-canonical.
+- [Regional master plan and history](docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md) — scale ladder, polycentric geography, transit, wildlife harmony, orbital gateway, founding chronology and implementation sequence. The regional page now reads a versioned City-owned concept snapshot (`assets/data/regional-plan.v1.json`) validated by `schemas/regional-plan.schema.json`; its place register, growth sequence and SVG marker/relationship overlay are generated from that data, while remaining explicitly schematic and non-canonical.
 - [Current field notes](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/thinking.html)
 - Proposed handoff to an experience such as [FSM_Dungeon](https://github.com/TrentBest/FSM_Dungeon).
 
