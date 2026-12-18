@@ -10,6 +10,7 @@ function element(tag, className, value) {
 
 function renderPlace(place) {
   const card = element("article", "place-record");
+  card.id = `place-${place.id}`;
   const top = element("div", "place-record-top");
   top.append(element("span", "place-kind", place.kind.replaceAll("-", " ")));
   top.append(element("span", "place-status", place.classification));
@@ -29,6 +30,81 @@ function renderPlace(place) {
   card.append(dependencies);
   card.append(element("p", "place-evidence", `Evidence: ${place.evidence}`));
   return card;
+}
+
+const svgNS = "http://www.w3.org/2000/svg";
+const labelOffsets = {
+  "city.founding-landing": { dx: 0, dy: -15, anchor: "middle" },
+  "city.civic-quarter": { dx: 14, dy: -10, anchor: "start" },
+  "city.workshop-campus": { dx: 13, dy: -10, anchor: "start" },
+  "city.research-commons": { dx: 13, dy: -10, anchor: "start" },
+  "city.habitat-reserve": { dx: 13, dy: -7, anchor: "start" },
+  "city.transit-nexus": { dx: 13, dy: -9, anchor: "start" },
+  "city.orbital-gateway": { dx: -13, dy: -10, anchor: "end" }
+};
+
+function svgElement(tag, attributes = {}, label = "") {
+  const node = document.createElementNS(svgNS, tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
+  if (label) node.textContent = label;
+  return node;
+}
+
+function renderMap(plan) {
+  const svg = document.querySelector("#regional-map-overlay");
+  if (!svg) return;
+  const fragment = document.createDocumentFragment();
+  const places = new Map(plan.places.map(place => [place.id, place]));
+  const edges = new Set();
+  for (const place of plan.places) {
+    for (const targetId of place.connectsTo) {
+      const edge = [place.id, targetId].sort().join("|");
+      if (edges.has(edge)) continue;
+      edges.add(edge);
+      const target = places.get(targetId);
+      fragment.append(svgElement("line", {
+        x1: place.position.x, y1: place.position.y,
+        x2: target.position.x, y2: target.position.y,
+        class: "relation"
+      }));
+    }
+  }
+  for (const place of plan.places) {
+    const group = svgElement("g", {
+      tabindex: "0",
+      role: "button",
+      "aria-label": `Focus place record: ${place.name}`,
+      "data-place-id": place.id
+    });
+    group.append(svgElement("circle", {
+      cx: place.position.x, cy: place.position.y, r: 8,
+      class: `place-marker ${place.kind}`
+    }));
+    const offset = labelOffsets[place.id] ?? { dx: 12, dy: -10, anchor: "start" };
+    group.append(svgElement("text", {
+      x: place.position.x + offset.dx,
+      y: place.position.y + offset.dy,
+      "text-anchor": offset.anchor,
+      class: "place-label"
+    }, place.name));
+    const focusRecord = () => {
+      const record = document.getElementById(`place-${place.id}`);
+      if (record) {
+        record.scrollIntoView({ behavior: "smooth", block: "center" });
+        record.setAttribute("tabindex", "-1");
+        record.focus({ preventScroll: true });
+      }
+    };
+    group.addEventListener("click", focusRecord);
+    group.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        focusRecord();
+      }
+    });
+    fragment.append(group);
+  }
+  svg.replaceChildren(fragment);
 }
 
 function validatePlan(plan) {
@@ -57,6 +133,7 @@ async function loadRegionalPlan() {
     const response = await fetch("assets/data/regional-plan.v1.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Regional plan request failed: ${response.status}`);
     const plan = validatePlan(await response.json());
+    renderMap(plan);
     const fragment = document.createDocumentFragment();
     for (const place of plan.places) fragment.append(renderPlace(place));
     root.replaceChildren(fragment);
