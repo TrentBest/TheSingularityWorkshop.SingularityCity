@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/schemas/regional-plan.schema.json",
+  "title": "Singularity City Regional Plan",
+  "description": "A versioned, explicitly schematic City-owned regional planning snapshot. This contract does not assert geographic authority or StoryBuilder canon.",
+  "type": "object",
+  "required": ["schemaVersion", "planId", "revision", "status", "coordinateSpace", "provenance", "places", "growthStages"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "planId": { "const": "singularity-city.regional-plan" },
+    "revision": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["proposed", "accepted", "superseded"] },
+    "coordinateSpace": {
+      "type": "object",
+      "required": ["id", "kind", "units", "extent", "georeferenced"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "const": "schematic-normalized" },
+        "units": { "const": "per-thousand" },
+        "extent": {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "const": 1000 },
+            "height": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "georeferenced": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["authority", "classification", "storyBuilderCanon", "physicalValidation", "note"],
+      "properties": {
+        "authority": { "const": "SingularityCity" },
+        "classification": { "const": "authored-concept" },
+        "storyBuilderCanon": { "enum": ["not-reviewed-or-accepted", "reviewed-not-accepted", "accepted"] },
+        "physicalValidation": { "enum": ["not-performed", "partial", "validated"] },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "places": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "scale", "classification", "description", "position", "connectsTo", "dependencies", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "scale": { "enum": ["city", "regional", "civilization"] },
+          "classification": { "enum": ["proposed", "long-horizon-proposal", "synthetic-fixture", "verified"] },
+          "description": { "type": "string", "minLength": 1 },
+          "position": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number", "minimum": 0, "maximum": 1000 },
+              "y": { "type": "number", "minimum": 0, "maximum": 620 }
+            },
+            "additionalProperties": false
+          },
+          "connectsTo": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "dependencies": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "growthStages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "classification", "spatialChange"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "classification": { "const": "illustrative" },
+          "spatialChange": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
