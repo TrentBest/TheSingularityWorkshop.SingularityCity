@@ -132,6 +132,21 @@ The digital twin should be able to show habitat connectivity, corridor permeabil
 
 Singapore's nature ways and park connector network offer useful examples of connecting parks and reserves through planted corridors. The biodiversity-infrastructure handbook stresses that wildlife-only passages can outperform multi-use crossings for disturbance-sensitive species. We should borrow the principles, not pretend those specific designs transfer to every climate or species.
 
+
+### 5.4 Citizens, pets, wildlife and crowd providers
+
+The world should feel populated at every scale without turning people and animals into anonymous decorative particles.
+
+- **Residents:** persistent City identities, households, homes, occupations, skills, needs, schedules, relationships, civic roles and place associations. Use SURPS-owned shared character/behavior contracts and City-owned settlement context; do not create a competing ontology.
+- **Visitors and workers:** temporary presence, arrival/departure, routes, access rights, tasks and relationships to services and places.
+- **Pets and companion animals:** individual identities, human/household relationships, care routines, veterinary access, exercise needs, safe public-space rules and sensitive-habitat restrictions.
+- **Wildlife:** species-appropriate populations, habitat ranges, seasonal movement, feeding/breeding/resting behavior, disturbance response and ecological connectivity. Wildlife must not be modeled as generic citizens with a different sprite.
+- **Crowd providers:** consume the user's crowd/population providers through explicit versioned contracts. City supplies spatial identity, place context, access and civic relationships; the provider supplies the supported population/behavior capability. Preserve provider identity, model/version, seed or run ID, assumptions and observed/simulated status. Do not duplicate a provider's simulation inside City.
+- **Gestures and embodied interaction:** device-specific hand/gesture input is interpreted by the host as a bounded semantic intent (select, greet, point, offer, request, guide, interact, etc.). The host checks capability and accessibility, then submits a domain request to the appropriate owner. Raw pose data must not directly mutate City authority. Keyboard, pointer, controller and accessible alternatives remain available.
+- **Scale-aware fidelity:** at regional scale show aggregate population, flows and habitat activity; at district scale show groups, schedules and destinations; at street scale show individual residents, pets and wildlife; at close range show supported gestures and interactions. Renderer chooses observer-relative detail; Visualize executes the presentation. The underlying identities and provenance do not change with level of detail.
+
+Population presence is not evidence of a live simulation. Every actor layer must say whether it is authored, generated, simulated, observed or proposed. Synthetic crowd fixtures must be labelled and reproducible; privacy-sensitive observations must be aggregated or access-controlled.
+
 ## 6. Space elevator and orbital city interface
 
 A space elevator is part of the long-horizon setting, but it must be treated as a major infrastructure system with a dedicated site reservation and dependencies—not as a decorative needle rising from City Hall.

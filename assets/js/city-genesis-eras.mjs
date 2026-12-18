@@ -52,7 +52,7 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     if (progress > 0.4 || visible <= 0.01) return;
     const ease = approach * approach * (3 - 2 * approach);
     const x = w * (0.54 + Math.sin(now * 0.0007) * 0.001 * (1 - parked));
-    const y = h * (0.18 + ease * 0.39);
+    const y = h * (0.18 + ease * 0.46);
     const scale = 0.72 + ease * 0.38;
     const width = w * 0.105 * scale;
     const height = h * 0.075 * scale;

@@ -382,22 +382,24 @@ jobs:
               "destinationId": "workshop.singularity-city",
               "repository": os.environ["REPOSITORY"],
               "sourceRevision": os.environ["SOURCE_SHA"],
-              "purpose": "Explore a persistent spatial institution: places, districts, parcels, structures, routes, civic systems and entrances into independently owned Experiences.",
+              "purpose": "Explore a persistent spatial institution and its proposed founding history: places, districts, parcels, structures, routes, civic systems and entrances into independently owned Experiences.",
               "ownership": {
                   "owns": ["city-level place identity", "geography and spatial references", "districts and parcels", "structures and civic relationships", "visitor navigation and City-owned records"],
                   "doesNotOwn": ["physical terrain generation and evolution", "rendering and visualization backends", "StoryBuilder narrative canon", "destination Experience runtime state"]
               },
               "beats": [
-                  {"order": 1, "name": "Genesis arrival", "classification": "illustrative", "asset": "index.html#genesis"},
-                  {"order": 2, "name": "One district, shared identity across manifestations", "classification": "implemented", "asset": "district.html?district=workshop, street.html?district=workshop and isometric.html?district=workshop"},
-                  {"order": 3, "name": "Living spatial index and civic systems", "classification": "implemented", "asset": "index.html#systems"},
-                  {"order": 4, "name": "Connected district proofs", "classification": "implemented", "asset": "docs/CIVIC_QUARTER_VERTICAL_SLICE.md and docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md"},
-                  {"order": 5, "name": "Workshop Campus: Foundry, Laboratories and Commons", "classification": "implemented", "asset": "district.html?district=workshop"},
-                  {"order": 6, "name": "Visitor exploration and Workshop handoff", "classification": "implemented", "asset": "index.html#destinations"}
+                  {"order": 1, "name": "Colony ship arrival and eight-era founding chronology", "classification": "illustrative", "asset": "index.html#genesis and docs/GENESIS_AND_MANIFESTATION.md"},
+                  {"order": 2, "name": "Regional master plan: City, Megacity, Gigacity and Singularity City", "classification": "illustrative", "asset": "regional-plan.html"},
+                  {"order": 3, "name": "One district, shared identity across manifestations", "classification": "implemented", "asset": "district.html?district=workshop, street.html?district=workshop and isometric.html?district=workshop"},
+                  {"order": 4, "name": "Living spatial index and civic systems", "classification": "implemented", "asset": "index.html#systems"},
+                  {"order": 5, "name": "Connected district proofs", "classification": "implemented", "asset": "docs/CIVIC_QUARTER_VERTICAL_SLICE.md and docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md"},
+                  {"order": 6, "name": "Workshop Campus: Foundry, Laboratories and Commons", "classification": "implemented", "asset": "district.html?district=workshop"},
+                  {"order": 7, "name": "Visitor exploration and Workshop handoff", "classification": "implemented", "asset": "index.html#destinations"}
               ],
               "proof": [
                   {"claim": "Pages artifact assembled and CiAi repository/progress contracts passed", "classification": "verified", "url": record["runUrl"]},
-                  {"claim": "Genesis skyline and growth sequence", "classification": "illustrative", "url": "docs/GENESIS_AND_MANIFESTATION.md"},
+                  {"claim": "Colony-ship landing, founding settlement overlays and eight-era captions", "classification": "illustrative", "url": "docs/GENESIS_AND_MANIFESTATION.md"},
+                  {"claim": "Civilization-scale regional concept map with polycentric centers, habitat corridors, transit hierarchy and future orbital gateway", "classification": "illustrative", "url": "docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md"},
                   {"claim": "Two connected synthetic district models with validated parcel, building, room, place, entrance, mobility, transit, utility and civic-service relationships, consumed by the district, first-person, isometric and nested building views through one catalog", "classification": "implemented", "url": "docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md"}
               ],
               "interactionMode": "first-person and isometric point-and-click",
