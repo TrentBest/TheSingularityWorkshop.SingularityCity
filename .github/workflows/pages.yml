@@ -92,6 +92,10 @@ jobs:
           test -s tests/mall-pavilion.test.mjs
           test -s thinking.html
           test -s regional-plan.html
+          test -s assets/data/regional-plan.v1.json
+          test -s assets/js/regional-plan.mjs
+          test -s schemas/regional-plan.schema.json
+          test -s tests/regional-plan-contract.test.mjs
           test -s assets/images/singularity-city-regional-masterplan.svg
           test -s docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md
           test -s assets/css/city.css
@@ -285,11 +289,12 @@ jobs:
           node tests/world-experience-architecture.test.mjs
           node tests/city-arrival-scene.test.mjs
           node tests/genesis-arrival.test.mjs
+          node --test tests/regional-plan-contract.test.mjs
       - name: Assemble the public City experience
         run: |
           set -euxo pipefail
           mkdir -p _site
-          cp index.html street.html isometric.html mall.html thinking.html maps.html atlas.html district.html building.html concept.html sourcebooks.html sourcebook.html _site/
+          cp index.html street.html isometric.html mall.html thinking.html maps.html atlas.html district.html building.html concept.html sourcebooks.html sourcebook.html regional-plan.html _site/
           cp -R assets data docs schemas _site/
           mkdir -p _site/visualization-lab
           cp -R _visualize/samples/SoldierField/WebGpuRunner/. _site/visualization-lab/
