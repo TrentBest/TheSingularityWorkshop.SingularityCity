@@ -23,11 +23,14 @@ const rand = (n) => {
 
 const caption = document.querySelector("#genesis-caption");
 const storyBeats = [
-  { at: 0, title: "BEFORE THE FIRST STREET", detail: "A river. A living landscape. A horizon without limits." },
-  { at: 0.2, title: "A NEW HORIZON", detail: "The first geometry takes its place against the land." },
-  { at: 0.43, title: "THE CITY CONNECTS", detail: "Streets, bridges and transit begin to bind the skyline." },
-  { at: 0.7, title: "A THOUSAND LIGHTS", detail: "Windows awaken. The city becomes a place." },
-  { at: 0.94, title: "SINGULARITY CITY", detail: "A civilization, still becoming." }
+  { at: 0, title: "THE ARRIVAL", detail: "A colony ship descends toward the place that will become home." },
+  { at: 0.12, title: "THE FIRST FOOTPRINT", detail: "A landing field, temporary habitats and the first shared systems." },
+  { at: 0.25, title: "THE COLONY", detail: "New arrivals build homes, workshops, food systems and a commons." },
+  { at: 0.4, title: "THE TOWN", detail: "A market, civic square, bridges and streets bind a growing community." },
+  { at: 0.55, title: "THE CITY", detail: "Districts, institutions, transit and public landscapes take shape." },
+  { at: 0.7, title: "THE MEGACITY", detail: "Several centers rise along high-capacity movement corridors." },
+  { at: 0.84, title: "THE GIGACITY", detail: "A constellation of cities, arcologies and living landscapes connects." },
+  { at: 0.95, title: "SINGULARITY CITY", detail: "A civilization-scale world, still becoming." }
 ];
 let activeBeat = -1;
 function updateStoryBeat(progress) {
