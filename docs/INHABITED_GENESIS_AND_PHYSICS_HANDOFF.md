@@ -26,7 +26,7 @@ A chapter is a sequence of inspectable City world revisions, not merely a sequen
 - **Industry:** authored industrial parcels, buildings, access, and service demands become part of the same world.
 - **Present/future:** the connected City model supplies the current manifestation; any not-yet-authored areas remain clearly marked as conceptual or unavailable.
 
-The current 26-second canvas sequence and its house/factory overlays are authored presentation. The 1,050-form skyline is also a procedural visual composition. None of these layers is a validated historical record or an urban-growth solver. Do not silently promote them into authoritative City history or Physics state. Replace them incrementally with inspectable, versioned world snapshots as the actual City model and domain simulations become available.
+The current 42-second canvas sequence includes eight timed founding-era captions and a deterministic colony-ship descent/landing overlay, followed by authored house/factory/crane layers. The 1,050-form skyline is also a procedural visual composition. The caption sequence names Arrival, First Footprint, Colony, Town, City, Megacity, Gigacity and Singularity City. These are presentation chapters, not validated historical epochs or accepted StoryBuilder canon. None of these layers is a validated historical record or an urban-growth solver. Do not silently promote them into authoritative City history or Physics state. Replace them incrementally with inspectable, versioned world snapshots as the actual City model and domain simulations become available.
 
 ## Ownership and exchange
 
