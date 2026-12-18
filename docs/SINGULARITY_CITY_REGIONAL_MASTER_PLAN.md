@@ -260,8 +260,8 @@ The regional page is part of the Pages artifact and its contract test checks ide
 ## 11. Implementation sequence
 
 1. **Accept the conceptual geography:** decide the world/site and establish authoritative physical/ecological baselines before assigning real coordinates.
-2. **Create the regional master-plan data contract:** scale hierarchy, centers, corridors, reserves, infrastructure reservations, eras, stable IDs and provenance.
-3. **Build the regional map view:** full-screen, semantic zoom, large geographic canvas, layers and clear schematic/verified status.
+2. **Create the regional master-plan data contract:** scale hierarchy, centers, corridors, reserves, infrastructure reservations, eras, stable IDs and provenance. (Initial v1 contract and place register are now implemented.)
+3. **Build the regional map view:** full-screen, semantic zoom, large geographic canvas, layers and clear schematic/verified status. (The first model-driven marker/relationship overlay is implemented; semantic zoom and evidence-backed layers remain.)
 4. **Replace the current opening's generic skyline progression:** add the ship landing and the eight-stage historical reveal, with every beat tied to the same spatial entities and explicit authored-history status.
 5. **Coordinate StoryBuilder:** agree chronology, canon status, event/place references, revision pins and dual engineering/fictional timelines.
 6. **Grow a detailed founding district:** blocks, parcels, buildings, rooms, utilities, residents, pets, wildlife, public realm and daily activity.
