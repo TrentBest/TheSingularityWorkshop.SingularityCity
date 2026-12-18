@@ -40,6 +40,8 @@ test("growth sequence and browser register consume the same model contract", () 
   for (const name of ["Founding colony", "Town", "City", "Megacity", "Gigacity", "Singularity City"]) assert.ok(names.includes(name));
   assert.match(page, /id="regional-place-register"/);
   assert.match(page, /id="regional-map-overlay"/);
+  assert.match(page, /pointer-events:all/);
+  assert.match(page, /focus-visible/);
   assert.match(page, /assets\/js\/regional-plan\.mjs/);
   assert.match(renderer, /assets\/data\/regional-plan\.v1\.json/);
   assert.match(renderer, /validatePlan/);
