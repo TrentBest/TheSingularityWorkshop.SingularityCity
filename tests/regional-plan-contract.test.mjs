@@ -41,7 +41,7 @@ test("growth sequence and browser register consume the same model contract", () 
   assert.match(page, /id="regional-place-register"/);
   assert.match(page, /id="regional-map-overlay"/);
   assert.match(page, /assets\/js\/regional-plan\.mjs/);
-  assert.match(page, /assets\/data\/regional-plan\.v1\.json/);
+  assert.match(renderer, /assets\/data\/regional-plan\.v1\.json/);
   assert.match(renderer, /validatePlan/);
   assert.match(renderer, /function renderMap/);
   assert.match(renderer, /createElementNS/);
