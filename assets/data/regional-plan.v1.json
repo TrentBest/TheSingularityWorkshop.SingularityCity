@@ -7,7 +7,10 @@
     "id": "singularity-city.regional-concept",
     "kind": "schematic-normalized",
     "units": "per-thousand",
-    "extent": { "width": 1000, "height": 620 },
+    "extent": {
+      "width": 1000,
+      "height": 620
+    },
     "georeferenced": false
   },
   "provenance": {
@@ -25,9 +28,19 @@
       "scale": "city",
       "classification": "proposed",
       "description": "The first arrival field and durable civic memory of the colony ship's landing.",
-      "position": { "x": 311, "y": 260 },
-      "connectsTo": ["city.civic-quarter", "city.transit-nexus"],
-      "dependencies": ["site-selection", "terrain-and-hazard-baseline", "landing-safety"],
+      "position": {
+        "x": 311,
+        "y": 260
+      },
+      "connectsTo": [
+        "city.civic-quarter",
+        "city.transit-nexus"
+      ],
+      "dependencies": [
+        "site-selection",
+        "terrain-and-hazard-baseline",
+        "landing-safety"
+      ],
       "evidence": "regional-plan.html and authored Genesis cinematic"
     },
     {
@@ -37,9 +50,20 @@
       "scale": "city",
       "classification": "proposed",
       "description": "A walkable founding center for public institutions, shared services and civic life.",
-      "position": { "x": 494, "y": 221 },
-      "connectsTo": ["city.founding-landing", "city.transit-nexus", "city.research-commons"],
-      "dependencies": ["water-and-waste-capacity", "public-realm-plan", "civic-governance"],
+      "position": {
+        "x": 494,
+        "y": 221
+      },
+      "connectsTo": [
+        "city.founding-landing",
+        "city.transit-nexus",
+        "city.research-commons"
+      ],
+      "dependencies": [
+        "water-and-waste-capacity",
+        "public-realm-plan",
+        "civic-governance"
+      ],
       "evidence": "regional-plan.html; connected local district fixture remains synthetic"
     },
     {
@@ -49,9 +73,19 @@
       "scale": "city",
       "classification": "proposed",
       "description": "A productive district linking foundries, laboratories, learning and shared maker spaces.",
-      "position": { "x": 239, "y": 136 },
-      "connectsTo": ["city.transit-nexus", "city.research-commons"],
-      "dependencies": ["freight-separation", "energy-capacity", "industrial-safety"],
+      "position": {
+        "x": 239,
+        "y": 136
+      },
+      "connectsTo": [
+        "city.transit-nexus",
+        "city.research-commons"
+      ],
+      "dependencies": [
+        "freight-separation",
+        "energy-capacity",
+        "industrial-safety"
+      ],
       "evidence": "regional-plan.html; existing Workshop Campus district fixture is synthetic"
     },
     {
@@ -61,9 +95,20 @@
       "scale": "city",
       "classification": "proposed",
       "description": "A knowledge and research center with public access, collaboration and low-impact campus form.",
-      "position": { "x": 590, "y": 161 },
-      "connectsTo": ["city.civic-quarter", "city.workshop-campus", "city.habitat-reserve"],
-      "dependencies": ["education-and-research-charter", "mobility-access", "habitat-buffer"],
+      "position": {
+        "x": 590,
+        "y": 161
+      },
+      "connectsTo": [
+        "city.civic-quarter",
+        "city.workshop-campus",
+        "city.habitat-reserve"
+      ],
+      "dependencies": [
+        "education-and-research-charter",
+        "mobility-access",
+        "habitat-buffer"
+      ],
       "evidence": "regional-plan.html"
     },
     {
@@ -73,9 +118,19 @@
       "scale": "regional",
       "classification": "proposed",
       "description": "A protected ecological framework with connected habitat, water systems and species-specific crossings.",
-      "position": { "x": 128, "y": 482 },
-      "connectsTo": ["city.research-commons", "city.orbital-gateway"],
-      "dependencies": ["ecological-baseline", "watershed-model", "species-specific-surveys"],
+      "position": {
+        "x": 128,
+        "y": 482
+      },
+      "connectsTo": [
+        "city.research-commons",
+        "city.orbital-gateway"
+      ],
+      "dependencies": [
+        "ecological-baseline",
+        "watershed-model",
+        "species-specific-surveys"
+      ],
       "evidence": "regional-plan.html; ecological geometry is illustrative only"
     },
     {
@@ -85,9 +140,21 @@
       "scale": "regional",
       "classification": "proposed",
       "description": "A multimodal interchange connecting local streets, rapid transit and separated freight movement.",
-      "position": { "x": 472, "y": 282 },
-      "connectsTo": ["city.founding-landing", "city.civic-quarter", "city.workshop-campus", "city.orbital-gateway"],
-      "dependencies": ["demand-model", "right-of-way-reservation", "energy-and-accessibility"],
+      "position": {
+        "x": 472,
+        "y": 282
+      },
+      "connectsTo": [
+        "city.founding-landing",
+        "city.civic-quarter",
+        "city.workshop-campus",
+        "city.orbital-gateway"
+      ],
+      "dependencies": [
+        "demand-model",
+        "right-of-way-reservation",
+        "energy-and-accessibility"
+      ],
       "evidence": "regional-plan.html"
     },
     {
@@ -97,18 +164,87 @@
       "scale": "civilization",
       "classification": "long-horizon-proposal",
       "description": "A reserved logistics and research interface for future orbital infrastructure; not a selected space-elevator site.",
-      "position": { "x": 878, "y": 155 },
-      "connectsTo": ["city.habitat-reserve", "city.transit-nexus"],
-      "dependencies": ["planetary-site-study", "materials-feasibility", "orbital-safety-case", "independent-engineering-review"],
+      "position": {
+        "x": 878,
+        "y": 155
+      },
+      "connectsTo": [
+        "city.habitat-reserve",
+        "city.transit-nexus"
+      ],
+      "dependencies": [
+        "planetary-site-study",
+        "materials-feasibility",
+        "orbital-safety-case",
+        "independent-engineering-review"
+      ],
       "evidence": "regional-plan.html; feasibility not established"
     }
   ],
   "growthStages": [
-    { "id": "founding", "name": "Founding colony", "classification": "illustrative", "spatialChange": "Landing field, temporary habitat, first water and energy systems." },
-    { "id": "town", "name": "Town", "classification": "illustrative", "spatialChange": "Civic square, market streets, schools, workshops and local utility loops." },
-    { "id": "city", "name": "City", "classification": "illustrative", "spatialChange": "Multiple districts, complete services, public landscapes and regional transit." },
-    { "id": "megacity", "name": "Megacity", "classification": "illustrative", "spatialChange": "Several strong centers connected by high-capacity transit and freight." },
-    { "id": "gigacity", "name": "Gigacity", "classification": "illustrative", "spatialChange": "A constellation of cities and arcologies within a federated regional network." },
-    { "id": "singularity", "name": "Singularity City", "classification": "illustrative", "spatialChange": "A civilization-scale inhabited network with protected wild landscapes and orbital interfaces." }
+    {
+      "id": "arrival",
+      "name": "Arrival",
+      "captionTitle": "THE ARRIVAL",
+      "progress": 0,
+      "classification": "illustrative",
+      "spatialChange": "A colony ship descends toward the place that will become home."
+    },
+    {
+      "id": "first-footprint",
+      "name": "First Footprint",
+      "captionTitle": "THE FIRST FOOTPRINT",
+      "progress": 0.12,
+      "classification": "illustrative",
+      "spatialChange": "A landing field, temporary habitats and the first shared systems."
+    },
+    {
+      "id": "colony",
+      "name": "Colony",
+      "captionTitle": "THE COLONY",
+      "progress": 0.25,
+      "classification": "illustrative",
+      "spatialChange": "New arrivals build homes, workshops, food systems and a commons."
+    },
+    {
+      "id": "town",
+      "name": "Town",
+      "captionTitle": "THE TOWN",
+      "progress": 0.4,
+      "classification": "illustrative",
+      "spatialChange": "A market, civic square, bridges and streets bind a growing community."
+    },
+    {
+      "id": "city",
+      "name": "City",
+      "captionTitle": "THE CITY",
+      "progress": 0.55,
+      "classification": "illustrative",
+      "spatialChange": "Districts, institutions, transit and public landscapes take shape."
+    },
+    {
+      "id": "megacity",
+      "name": "Megacity",
+      "captionTitle": "THE MEGACITY",
+      "progress": 0.7,
+      "classification": "illustrative",
+      "spatialChange": "Several centers rise along high-capacity movement corridors."
+    },
+    {
+      "id": "gigacity",
+      "name": "Gigacity",
+      "captionTitle": "THE GIGACITY",
+      "progress": 0.84,
+      "classification": "illustrative",
+      "spatialChange": "A constellation of cities, arcologies and living landscapes connects."
+    },
+    {
+      "id": "singularity",
+      "name": "Singularity City",
+      "captionTitle": "SINGULARITY CITY",
+      "progress": 0.95,
+      "classification": "illustrative",
+      "spatialChange": "A civilization-scale world, still becoming."
+    }
   ]
 }

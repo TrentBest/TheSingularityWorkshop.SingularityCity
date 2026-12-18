@@ -22,7 +22,7 @@ const rand = (n) => {
 
 
 const caption = document.querySelector("#genesis-caption");
-const storyBeats = [
+const fallbackStoryBeats = [
   { at: 0, title: "THE ARRIVAL", detail: "A colony ship descends toward the place that will become home." },
   { at: 0.12, title: "THE FIRST FOOTPRINT", detail: "A landing field, temporary habitats and the first shared systems." },
   { at: 0.25, title: "THE COLONY", detail: "New arrivals build homes, workshops, food systems and a commons." },
@@ -32,6 +32,32 @@ const storyBeats = [
   { at: 0.84, title: "THE GIGACITY", detail: "A constellation of cities, arcologies and living landscapes connects." },
   { at: 0.95, title: "SINGULARITY CITY", detail: "A civilization-scale world, still becoming." }
 ];
+let storyBeats = fallbackStoryBeats;
+
+async function loadAuthoredChronology() {
+  const response = await fetch("assets/data/regional-plan.v1.json", { cache: "no-cache" });
+  if (!response.ok) throw new Error("Regional City snapshot could not be loaded: " + response.status);
+  const plan = await response.json();
+  if (plan.schemaVersion !== "1.0.0" || plan.planId !== "singularity-city.regional-plan" ||
+      !Array.isArray(plan.growthStages) || plan.growthStages.length !== 8) {
+    throw new TypeError("Regional City snapshot does not satisfy the eight-era Genesis contract.");
+  }
+  let previous = -1;
+  storyBeats = plan.growthStages.map(stage => {
+    if (typeof stage.captionTitle !== "string" || !stage.captionTitle.trim() ||
+        typeof stage.spatialChange !== "string" || !stage.spatialChange.trim() ||
+        !Number.isFinite(stage.progress) || stage.progress < 0 || stage.progress > 1 ||
+        stage.progress <= previous) {
+      throw new TypeError("Regional City growth stages require ordered progress, captions and spatial descriptions.");
+    }
+    previous = stage.progress;
+    return { at: stage.progress, title: stage.captionTitle, detail: stage.spatialChange };
+  });
+  updateStoryBeat(Math.min(1, (performance.now() - start) / duration));
+}
+loadAuthoredChronology().catch(error => {
+  console.warn("Using the deterministic Genesis fallback chronology.", error);
+});
 let activeBeat = -1;
 function updateStoryBeat(progress) {
   const index = storyBeats.reduce((found, beat, i) => progress >= beat.at ? i : found, 0);
