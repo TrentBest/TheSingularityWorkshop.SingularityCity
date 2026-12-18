@@ -74,5 +74,5 @@ test("Genesis cinematic captions and settlement reveals consume the regional sna
   assert.match(eras, /fetch\("assets\/data\/regional-plan\.v1\.json"/);
   assert.match(eras, /stages\.get\("colony"\)/);
   assert.match(eras, /stages\.get\("city"\)/);
-  assert.match(genesisDocs, /same versioned City regional snapshot/);
+  assert.match(genesisDocs, /same versioned regional snapshot/);
 });

@@ -224,6 +224,7 @@ jobs:
           test -s tests/city-arrival-scene.test.mjs
           test -s assets/js/city-genesis-eras.mjs
           node --check assets/js/city-genesis-eras.mjs
+          node --check assets/js/city-genesis.mjs
           test -s tests/genesis-arrival.test.mjs
           test -s schemas/city-systems.schema.json
           test -s schemas/city-blueprint.schema.json
