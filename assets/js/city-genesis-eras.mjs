@@ -13,7 +13,7 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
   section.style.position = "relative";
   section.append(layer);
   const context = layer.getContext("2d");
-  const duration = 26000;
+  const duration = 42000;
   const started = performance.now();
   let ratio = 1;
   const random = n => {
@@ -26,14 +26,14 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     width: .012 + random(i + 180) * .014,
     height: .012 + random(i + 270) * .027,
     roof: random(i + 360),
-    phase: .17 + random(i + 450) * .15
+    phase: .25 + random(i + 450) * .12
   })).sort((a,b) => a.depth - b.depth);
   const factories = Array.from({length: 34}, (_, i) => ({
     x: (random(i + 610) - .5) * .88,
     depth: .22 + random(i + 710) * .74,
     width: .018 + random(i + 810) * .025,
     height: .035 + random(i + 910) * .055,
-    phase: .39 + random(i + 1010) * .16,
+    phase: .43 + random(i + 1010) * .13,
     chimney: random(i + 1110) > .45
   })).sort((a,b) => a.depth - b.depth);
   function resize() {
@@ -42,6 +42,90 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     layer.width = Math.max(1, Math.round(box.width * ratio));
     layer.height = Math.max(1, Math.round(box.height * ratio));
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+  function drawShip(w, h, progress, now) {
+    // A compact landing craft is the first built object in the founding chronology.
+    const approach = Math.max(0, Math.min(1, progress / 0.16));
+    const parked = Math.max(0, Math.min(1, (progress - 0.13) / 0.035));
+    const departure = Math.max(0, Math.min(1, (progress - 0.29) / 0.11));
+    const visible = Math.max(0, 1 - departure);
+    if (progress > 0.4 || visible <= 0.01) return;
+    const ease = approach * approach * (3 - 2 * approach);
+    const x = w * (0.54 + Math.sin(now * 0.0007) * 0.001 * (1 - parked));
+    const y = h * (0.18 + ease * 0.39);
+    const scale = 0.72 + ease * 0.38;
+    const width = w * 0.105 * scale;
+    const height = h * 0.075 * scale;
+    ctx.save();
+    ctx.globalAlpha = visible;
+    // Landing beacon and pad become permanent spatial references.
+    ctx.strokeStyle = "rgba(236,211,157,.68)";
+    ctx.lineWidth = Math.max(1.5, w * 0.0018);
+    ctx.setLineDash([8, 9]);
+    ctx.beginPath();
+    ctx.ellipse(w * 0.54, h * 0.69, w * 0.105, h * 0.022, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(238,189,115,.1)";
+    ctx.beginPath();
+    ctx.ellipse(w * 0.54, h * 0.69, w * 0.105, h * 0.022, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Descent plume, tapering as the craft settles.
+    const plume = ctx.createLinearGradient(x, y + height * .35, x, h * .69);
+    plume.addColorStop(0, "rgba(255,232,177,.72)");
+    plume.addColorStop(0.35, "rgba(255,191,105,.32)");
+    plume.addColorStop(1, "rgba(255,191,105,0)");
+    ctx.fillStyle = plume;
+    ctx.beginPath();
+    ctx.moveTo(x - width * .17, y + height * .28);
+    ctx.lineTo(x + width * .17, y + height * .28);
+    ctx.lineTo(x + width * .34, h * .69);
+    ctx.lineTo(x - width * .34, h * .69);
+    ctx.closePath();
+    ctx.fill();
+    // Hull, cockpit, side pods and landing legs.
+    ctx.fillStyle = "#b8c5bd";
+    ctx.strokeStyle = "#f0d8aa";
+    ctx.lineWidth = Math.max(1, w * .0014);
+    ctx.beginPath();
+    ctx.moveTo(x, y - height * .55);
+    ctx.lineTo(x + width * .17, y - height * .08);
+    ctx.lineTo(x + width * .5, y + height * .12);
+    ctx.lineTo(x + width * .43, y + height * .34);
+    ctx.lineTo(x - width * .43, y + height * .34);
+    ctx.lineTo(x - width * .5, y + height * .12);
+    ctx.lineTo(x - width * .17, y - height * .08);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#355c68";
+    ctx.beginPath();
+    ctx.ellipse(x, y - height * .13, width * .105, height * .13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#d9c08e";
+    ctx.beginPath();
+    for (const side of [-1, 1]) {
+      ctx.moveTo(x + side * width * .29, y + height * .23);
+      ctx.lineTo(x + side * width * .37, y + height * .57);
+      ctx.lineTo(x + side * width * .25, y + height * .57);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#ffe2a6";
+    ctx.shadowColor = "#ffc36d";
+    ctx.shadowBlur = 16;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(x + side * width * .29, y + height * .36, Math.max(2, width * .025), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    if (parked > 0) {
+      ctx.globalAlpha *= parked;
+      ctx.fillStyle = "rgba(246,209,142,.72)";
+      ctx.font = `10px 'DM Mono', monospace`;
+      ctx.textAlign = "center";
+      ctx.fillText("FOUNDING LANDING SITE", w * .54, h * .735);
+    }
+    ctx.restore();
   }
   function drawHouse(item, w, h, progress, now) {
     const reveal = Math.max(0, Math.min(1, (progress - item.phase) / .055));
