@@ -204,6 +204,8 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     if (layer.width!==Math.round(w*ratio) || layer.height!==Math.round(h*ratio)) resize();
     const p=Math.min(1,(now-started)/duration);
     context.clearRect(0,0,w,h);
+    // The landing precedes every permanent structure.
+    drawShip(w,h,p,now);
     // The founding settlement hugs the river valley and stays deliberately low-rise.
     for (const house of houses) drawHouse(house,w,h,p,now);
     // Mills, warehouses, chimneys and cranes signal the industrial century.
