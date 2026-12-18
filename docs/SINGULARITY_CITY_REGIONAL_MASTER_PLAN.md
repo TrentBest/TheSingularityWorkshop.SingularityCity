@@ -240,6 +240,23 @@ These are reference patterns, not templates to copy:
 - Biodiversity Infrastructure Handbook, [Wildlife passages](https://www.biodiversityinfrastructure.org/handbook/5-solutions/5-5-wildlife-passages/).
 - NASA Technical Reports Server, [Critical Technologies for the Development of Future Space Elevator Systems](https://ntrs.nasa.gov/citations/20060000015).
 
+
+## 10.1 Regional plan data contract
+
+The first City-owned regional snapshot now lives at `assets/data/regional-plan.v1.json`, with its contract in `schemas/regional-plan.schema.json` and browser projection in `assets/js/regional-plan.mjs`. The regional-plan page reads that JSON at runtime and renders a place register and growth-stage sequence from the same source. This is the beginning of a shared model, not yet a full geographic information system or a simulation.
+
+Contract rules:
+
+- `schemaVersion` is explicit; incompatible changes require a new schema version and corresponding validation.
+- `planId` identifies the City-owned plan. Place IDs are stable City strings, not StoryBuilder GUIDs and not interchangeable with district fixture IDs.
+- `revision` pins an authored snapshot. Future revisions must preserve identity or provide explicit supersession/migration records.
+- `coordinateSpace` is explicitly schematic-normalized and `georeferenced: false`. The normalized positions are for concept relationships only; do not feed them into Physics, GIS, surveying, navigation or engineering calculations.
+- Every place has a maturity classification, evidence note, proposed relationships and dependencies. Relationships must resolve to known place IDs.
+- `provenance` keeps City authorship, StoryBuilder canon status and physical validation status separate. A visualized place does not become canon or physically validated by appearing on the map.
+- `growthStages` are illustrative planning beats. They do not imply a world-state transition, population count, elapsed simulation time or committed historical event.
+
+The regional page is part of the Pages artifact and its contract test checks identity uniqueness, relationship closure, coordinate bounds, growth stages and provenance boundaries. The static SVG remains a presentation illustration; the JSON register is the structured City-owned concept snapshot. Their geometry is not yet guaranteed to be a one-to-one rendering of the same coordinates. That alignment is a follow-on task before treating the map as a digital-twin view.
+
 ## 11. Implementation sequence
 
 1. **Accept the conceptual geography:** decide the world/site and establish authoritative physical/ecological baselines before assigning real coordinates.
