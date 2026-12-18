@@ -39,9 +39,15 @@ test("growth sequence and browser register consume the same model contract", () 
   const names = plan.growthStages.map(stage => stage.name);
   for (const name of ["Founding colony", "Town", "City", "Megacity", "Gigacity", "Singularity City"]) assert.ok(names.includes(name));
   assert.match(page, /id="regional-place-register"/);
+  assert.match(page, /id="regional-map-overlay"/);
   assert.match(page, /assets\/js\/regional-plan\.mjs/);
   assert.match(page, /assets\/data\/regional-plan\.v1\.json/);
   assert.match(renderer, /validatePlan/);
+  assert.match(renderer, /function renderMap/);
+  assert.match(renderer, /createElementNS/);
+  assert.match(renderer, /place-marker/);
+  assert.match(renderer, /data-place-id/);
+  assert.match(renderer, /focusRecord/);
   assert.match(renderer, /place\.connectsTo/);
   assert.match(renderer, /not georeferenced/);
   assert.match(renderer, /textContent/);
