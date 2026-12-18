@@ -36,6 +36,31 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     phase: .43 + random(i + 1010) * .13,
     chimney: random(i + 1110) > .45
   })).sort((a,b) => a.depth - b.depth);
+  async function alignEraTimingToCitySnapshot() {
+    try {
+      const response = await fetch("assets/data/regional-plan.v1.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Regional City snapshot unavailable: " + response.status);
+      const plan = await response.json();
+      if (plan.schemaVersion !== "1.0.0" || !Array.isArray(plan.growthStages)) {
+        throw new TypeError("Regional City snapshot has an unsupported chronology contract.");
+      }
+      const stages = new Map(plan.growthStages.map(stage => [stage.id, stage.progress]));
+      const colony = stages.get("colony");
+      const city = stages.get("city");
+      if (!Number.isFinite(colony) || !Number.isFinite(city) || colony >= city) {
+        throw new TypeError("Genesis visual eras require ordered colony and city stages.");
+      }
+      houses.forEach((house, index) => {
+        house.phase = colony + random(index + 450) * 0.12;
+      });
+      factories.forEach((factory, index) => {
+        factory.phase = Math.max(colony, city - 0.12) + random(index + 1010) * 0.13;
+      });
+    } catch (error) {
+      console.warn("Using deterministic fallback timing for Genesis visual layers.", error);
+    }
+  }
+  alignEraTimingToCitySnapshot();
   function resize() {
     ratio = Math.min(devicePixelRatio || 1, 1.75);
     const box = section.getBoundingClientRect();

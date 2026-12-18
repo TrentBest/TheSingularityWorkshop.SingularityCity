@@ -253,9 +253,9 @@ Contract rules:
 - `coordinateSpace` is explicitly schematic-normalized and `georeferenced: false`. The normalized positions are for concept relationships only; do not feed them into Physics, GIS, surveying, navigation or engineering calculations.
 - Every place has a maturity classification, evidence note, proposed relationships and dependencies. Relationships must resolve to known place IDs.
 - `provenance` keeps City authorship, StoryBuilder canon status and physical validation status separate. A visualized place does not become canon or physically validated by appearing on the map.
-- `growthStages` are illustrative planning beats. They do not imply a world-state transition, population count, elapsed simulation time or committed historical event.
+- `growthStages` are the eight illustrative planning beats (Arrival, First Footprint, Colony, Town, City, Megacity, Gigacity and Singularity City). Each carries a `captionTitle`, a normalized `progress` value for deterministic presentation timing, and a spatial-change description. Genesis captions and the settlement-overlay timing read this same snapshot. These values do not imply a world-state transition, population count, elapsed simulation time or committed historical event.
 
-The regional page is part of the Pages artifact and its contract test checks identity uniqueness, relationship closure, coordinate bounds, growth stages and provenance boundaries. The static SVG remains a presentation illustration; the JSON register is the structured City-owned concept snapshot. Their geometry is not yet guaranteed to be a one-to-one rendering of the same coordinates. That alignment is a follow-on task before treating the map as a digital-twin view.
+The regional page is part of the Pages artifact and its contract test checks identity uniqueness, relationship closure, coordinate bounds, all eight ordered growth stages, their caption/timing contract, Genesis consumption and provenance boundaries. The static SVG remains a presentation illustration; the JSON register is the structured City-owned concept snapshot. Their geometry is not yet guaranteed to be a one-to-one rendering of the same coordinates. That alignment is a follow-on task before treating the map as a digital-twin view.
 
 ## 11. Implementation sequence
 

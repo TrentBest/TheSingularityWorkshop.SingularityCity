@@ -6,6 +6,9 @@ const plan = JSON.parse(await readFile(new URL("../assets/data/regional-plan.v1.
 const schema = JSON.parse(await readFile(new URL("../schemas/regional-plan.schema.json", import.meta.url), "utf8"));
 const page = await readFile(new URL("../regional-plan.html", import.meta.url), "utf8");
 const renderer = await readFile(new URL("../assets/js/regional-plan.mjs", import.meta.url), "utf8");
+const genesis = await readFile(new URL("../assets/js/city-genesis.mjs", import.meta.url), "utf8");
+const eras = await readFile(new URL("../assets/js/city-genesis-eras.mjs", import.meta.url), "utf8");
+const genesisDocs = await readFile(new URL("../docs/GENESIS_AND_MANIFESTATION.md", import.meta.url), "utf8");
 
 test("regional plan is a versioned, non-georeferenced City concept", () => {
   assert.equal(plan.schemaVersion, "1.0.0");
@@ -37,7 +40,15 @@ test("regional place identities and relationships form a closed graph", () => {
 
 test("growth sequence and browser register consume the same model contract", () => {
   const names = plan.growthStages.map(stage => stage.name);
-  for (const name of ["Founding colony", "Town", "City", "Megacity", "Gigacity", "Singularity City"]) assert.ok(names.includes(name));
+  assert.deepEqual(plan.growthStages.map(stage => stage.id), ["arrival", "first-footprint", "colony", "town", "city", "megacity", "gigacity", "singularity"]);
+  assert.deepEqual(names, ["Arrival", "First Footprint", "Colony", "Town", "City", "Megacity", "Gigacity", "Singularity City"]);
+  let previous = -1;
+  for (const stage of plan.growthStages) {
+    assert.ok(stage.captionTitle && stage.spatialChange);
+    assert.ok(Number.isFinite(stage.progress) && stage.progress > previous && stage.progress <= 1);
+    assert.equal(stage.classification, "illustrative");
+    previous = stage.progress;
+  }
   assert.match(page, /id="regional-place-register"/);
   assert.match(page, /id="regional-map-overlay"/);
   assert.match(page, /pointer-events:all/);
@@ -53,4 +64,15 @@ test("growth sequence and browser register consume the same model contract", () 
   assert.match(renderer, /place\.connectsTo/);
   assert.match(renderer, /not georeferenced/);
   assert.match(renderer, /textContent/);
+});
+
+test("Genesis cinematic captions and settlement reveals consume the regional snapshot", () => {
+  assert.match(genesis, /fetch\("assets\/data\/regional-plan\.v1\.json"/);
+  assert.match(genesis, /plan\.growthStages\.map/);
+  assert.match(genesis, /stage\.captionTitle/);
+  assert.match(genesis, /stage\.spatialChange/);
+  assert.match(eras, /fetch\("assets\/data\/regional-plan\.v1\.json"/);
+  assert.match(eras, /stages\.get\("colony"\)/);
+  assert.match(eras, /stages\.get\("city"\)/);
+  assert.match(genesisDocs, /same versioned City regional snapshot/);
 });
