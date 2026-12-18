@@ -39,6 +39,8 @@ test("regional place identities and relationships form a closed graph", () => {
 });
 
 test("growth sequence and browser register consume the same model contract", () => {
+  assert.equal(schema.properties.growthStages.minItems, 8);
+  assert.equal(schema.properties.growthStages.maxItems, 8);
   const names = plan.growthStages.map(stage => stage.name);
   assert.deepEqual(plan.growthStages.map(stage => stage.id), ["arrival", "first-footprint", "colony", "town", "city", "megacity", "gigacity", "singularity"]);
   assert.deepEqual(names, ["Arrival", "First Footprint", "Colony", "Town", "City", "Megacity", "Gigacity", "Singularity City"]);
