@@ -31,6 +31,16 @@ The schema requires:
 
 Optional host requirements and presentation metadata do not grant permissions. City describes the requested handoff; a trusted host remains responsible for authentication, authorization, capability availability, context creation and audit.
 
+## City entry declarations versus executable runtime manifests
+
+The City `experience-entry.v1` record is a **spatial discovery and handoff declaration**. It identifies where an experience can be entered, which repository owns it, which opaque target reference is requested, which capabilities are relevant, and which access policy a trusted host must evaluate. It does not describe executable MicroBundle composition and it does not make a destination installed, authorized or runnable.
+
+Do not confuse it with the executable runtime manifest consumed by a host. AnyApp already demonstrates that separate contract: its Forge runtime manifest at [experiences/forge/1.0.0/manifest.json](https://github.com/TrentBest/AnyApp/blob/development/experiences/forge/1.0.0/manifest.json) selects an Experience version, runtime identity, semantic intent and bundle configuration for the FSM_COS composition path. The host validates and composes that runtime declaration; City resolves the spatial entry and hands off only the approved reference/context.
+
+These identities serve different domains and must not be collapsed or guessed into one another. City IDs remain stable spatial/domain identities. Runtime Experience, protocol and bundle identities remain owned by the runtime manifest and its owning repositories. A future adapter may explicitly map them, but the mapping must be versioned, validated and observable.
+
+The five hosts—AnyApp, WebApp, MyVR, ServerApp and ConsoleApp—may differ in device support and execution capability. They should consume the same City entry identity through host-specific adapters, not force City to embed five host implementations. See [the host-neutral handoff coordination issue](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/issues/12) and the linked sibling work for the actual host contracts. A manifest declaration alone is never authorization.
+
 ## First destination portfolio
 
 | City location | Experience / capability | Owning domain |
