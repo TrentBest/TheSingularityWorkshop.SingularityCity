@@ -13,7 +13,7 @@ test("stadium destination consumes the City spatial study and local Bunnies pass
   assert.match(page, /stadium-explorer\.mjs/);
   assert.match(script, /data\/venues\/singularity-stadium\.spatial-study\.v1\.json/);
   assert.match(script, /hasVisited\("singularity-bunnies"\)/);
-  assert.match(script, /actorReaction/); // cameo data remains presentation-only and is asserted in the spatial contract
+  assert.match(script, /bufferSubData/); // the two cameo rabbits have independent, lightweight running motion
   assert.equal(data.rabbitCameo.actorReaction, "none");
   assert.equal(data.rabbitCameo.collision, "none");
   assert.equal(data.rabbitCameo.matchStateMutation, "none");
