@@ -38,7 +38,8 @@ test("the regional time-lapse develops twelve polycentric centers from the versi
   assert.equal(new Set(centerIds).size, 12);
   assert.equal(chronology.genesisPresentation.formsPerCenter, 520);
   assert.equal(chronology.genesisPresentation.durationMs, 42000);
-  assert.equal(chronology.genesisPresentation.yearSpan, 300);\n  assert.match(chronology.growthStages.find(stage => stage.id === "singularity").spatialChange, /wildlife corridors/);
+  assert.equal(chronology.genesisPresentation.yearSpan, 300);
+  assert.match(chronology.growthStages.find(stage => stage.id === "singularity").spatialChange, /wildlife corridors/);
   assert.equal(chronology.genesisPresentation.world.width, 2600);
   assert.equal(chronology.genesisPresentation.world.height, 1500);
   assert.ok(chronology.genesisPresentation.centers.every(center =>
