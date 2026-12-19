@@ -6,8 +6,8 @@ This is the first district model that connects multiple city domains through sha
 
 ## Model
 
-- **Land:** four parcels with explicit land-use classes and parcel-to-building relationships.
-- **Buildings:** Civic Hall, Civic Library and Community Clinic; each contains floor-aware room identities. The current first-person skyline fixture has three building records, so only three of its five upper-floor profile families are exercised in that default route; the remaining two are implementation branches, not yet demonstrated by this district.
+- **Land:** six parcels with explicit land-use classes and parcel-to-building relationships.
+- **Buildings:** Civic Hall, Civic Library, Community Clinic, Founders' Archive and Civic Exchange; each contains floor-aware room identities. Five records exercise all five deterministic upper-floor profile families in the default first-person route.
 - **Mobility:** a connected pedestrian/street graph with typed traversal modes and measured-in-fixture edge lengths.
 - **Transit:** a shuttle route connecting two stops anchored to mobility nodes.
 - **Water:** a distribution source, building service connections and a stormwater outfall with illustrative capacities and flows.
