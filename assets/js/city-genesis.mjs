@@ -704,10 +704,11 @@ function drawCity(w, h, t, now) {
 function revealChoice() {
   if (finished) return;
   finished = true;
+  window.dispatchEvent(new Event("city:genesis-finish"));
   chooser.hidden = false;
   skip.hidden = true;
   document.body.classList.remove("genesis-playing");
-  canvas.setAttribute("aria-label", "A dense futuristic city has emerged. Choose a way to enter.");
+  canvas.setAttribute("aria-label", "A vast polycentric Singularity City has emerged across the regional landscape. Choose a way to enter.");
   updateStoryBeat(1);
 }
 
@@ -755,6 +756,7 @@ function replayGenesis() {
   skip.hidden = false;
   finished = false;
   start = performance.now();
+  window.dispatchEvent(new Event("city:genesis-replay"));
   document.body.classList.add("genesis-playing");
   activeBeat = -1;
   canvas.setAttribute("aria-label", "Replaying the silent City Genesis time-lapse");
@@ -778,7 +780,7 @@ window.addEventListener("resize", () => {
 });
 
 resize();
-canvas.setAttribute("aria-label", "A silent time-lapse from untouched landscape to a dense, illuminated futuristic city");
+canvas.setAttribute("aria-label", "A silent 300-year founding time-lapse from colony-ship landing to a vast polycentric Singularity City");
 if (reducedMotion) {
   showFinalCity();
 } else {
