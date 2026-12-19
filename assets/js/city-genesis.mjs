@@ -1,12 +1,9 @@
 const canvas = document.querySelector("#genesis-world");
 const ctx = canvas.getContext("2d", { alpha: false });
-const arrivalPlate = new Image();
-arrivalPlate.decoding = "async";
-arrivalPlate.src = "assets/images/singularity-city-arrival.svg";
 const chooser = document.querySelector("#manifestation-choice");
 const skip = document.querySelector("#skip-genesis");
 const replay = document.querySelector("#replay-genesis");
-const duration = 42000;
+const duration = 18000;
 let start = performance.now();
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let finished = false;
@@ -141,6 +138,48 @@ const towers = Array.from({ length: 1050 }, (_, i) => {
     antenna: landmark && rand(i + 900) > 0.45
   };
 }).sort((a, b) => a.depth - b.depth);
+
+
+// The Genesis finale is a regional aerial manifestation, not a single skyline.
+// These deterministic centers and structures are authored cinematic massing;
+// they are not authoritative parcels, surveyed geography, or a growth solver.
+const CITY_WORLD = { width: 2600, height: 1500, founding: { x: 1290, y: 760 } };
+const CITY_CENTERS = [
+  { id: "founding", x: 1290, y: 760, phase: 0.02, radius: 235, density: 0.72, height: 0.35 },
+  { id: "workshop", x: 850, y: 840, phase: 0.34, radius: 300, density: 0.82, height: 0.46 },
+  { id: "civic", x: 1080, y: 470, phase: 0.43, radius: 315, density: 0.88, height: 0.78 },
+  { id: "research", x: 1510, y: 420, phase: 0.52, radius: 280, density: 0.76, height: 0.9 },
+  { id: "waterfront", x: 1780, y: 820, phase: 0.59, radius: 325, density: 0.7, height: 0.58 },
+  { id: "north", x: 1320, y: 190, phase: 0.66, radius: 350, density: 0.78, height: 0.72 },
+  { id: "west", x: 440, y: 550, phase: 0.71, radius: 310, density: 0.68, height: 0.48 },
+  { id: "east", x: 2150, y: 510, phase: 0.73, radius: 330, density: 0.82, height: 0.92 },
+  { id: "south", x: 1320, y: 1230, phase: 0.77, radius: 300, density: 0.76, height: 0.62 },
+  { id: "arcology", x: 1910, y: 1120, phase: 0.83, radius: 285, density: 0.9, height: 1.0 },
+  { id: "greenbelt", x: 620, y: 1170, phase: 0.86, radius: 245, density: 0.46, height: 0.32 },
+  { id: "gateway", x: 2350, y: 180, phase: 0.91, radius: 205, density: 0.54, height: 0.76 }
+];
+const CITY_BUILDINGS = CITY_CENTERS.flatMap((center, district) =>
+  Array.from({ length: 520 }, (_, index) => {
+    const seed = district * 1000 + index;
+    const angle = rand(seed + 31) * Math.PI * 2;
+    const radial = Math.sqrt(rand(seed + 71));
+    const spread = center.radius * radial;
+    const industrial = district === 1 || (district === 4 && rand(seed + 91) > 0.7);
+    const landmark = rand(seed + 111) > 0.982;
+    return {
+      x: center.x + Math.cos(angle) * spread,
+      y: center.y + Math.sin(angle) * spread * 0.68,
+      phase: Math.min(0.985, center.phase + radial * 0.13 + rand(seed + 151) * 0.12),
+      width: 5 + rand(seed + 181) * (industrial ? 13 : 10),
+      depth: 4 + rand(seed + 211) * (industrial ? 10 : 8),
+      height: (3 + rand(seed + 241) * 15) * center.height * (landmark ? 2.5 : 1),
+      hue: rand(seed + 271),
+      industrial,
+      landmark,
+      profile: Math.floor(rand(seed + 301) * 5)
+    };
+  })
+).sort((a, b) => a.y - b.y);
 
 function resize() {
   pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -449,56 +488,219 @@ function drawArrivalPlate(w, h, progress, now) {
 
 function drawCity(w, h, t, now) {
   const progress = Math.max(0, Math.min(1, (t - 0.1) / 0.82));
-  const horizon = h * 0.43;
-  const ground = h * 0.88;
-  const urbanSky = ctx.createLinearGradient(0, 0, 0, h);
-  urbanSky.addColorStop(0, "#071522");
-  urbanSky.addColorStop(0.42, "#183747");
-  urbanSky.addColorStop(0.72, "#243f48");
-  urbanSky.addColorStop(1, "#111f2b");
+  const ease = progress * progress * (3 - 2 * progress);
+  const baseScale = Math.min(w / CITY_WORLD.width, h / CITY_WORLD.height);
+  const cameraScale = baseScale * (2.15 - 1.15 * ease);
+  const cameraX = CITY_WORLD.founding.x + (1300 - CITY_WORLD.founding.x) * ease;
+  const cameraY = CITY_WORLD.founding.y + (750 - CITY_WORLD.founding.y) * ease;
+
   ctx.save();
-  // A restrained, eased camera push makes the skyline arrive with scale.
-  const cameraPush = 1 + 0.065 * (progress * progress * (3 - 2 * progress));
-  ctx.translate(w * 0.5, h * 0.48);
-  ctx.scale(cameraPush, cameraPush);
-  ctx.translate(-w * 0.5, -h * 0.48);
-  ctx.globalAlpha = Math.min(1, (t - 0.1) * 2.5);
-  ctx.fillStyle = urbanSky;
-  ctx.fillRect(0, 0, w, h);
+  ctx.globalAlpha = Math.min(1, Math.max(0, (t - 0.08) * 5));
+  ctx.translate(w * 0.5, h * 0.5);
+  ctx.scale(cameraScale, cameraScale);
+  ctx.translate(-cameraX, -cameraY);
 
-  drawCloudLayers(w, h, t, now, Math.max(0, 0.7 - progress) / 0.7);
-  drawSkylineAtmosphere(w, h, progress);
-  drawRiver(w, h, progress);
-  drawInfrastructure(w, h, progress);
-
-  for (const tower of towers) drawTower(tower, w, h, progress, now);
-
-  // Moving light traces make the transit network feel inhabited, not static.
-  if (progress > 0.62) {
-    ctx.globalAlpha = Math.min(0.8, (progress - 0.62) * 2.1);
-    for (let i = 0; i < 9; i++) {
-      const travel = (now * (0.000025 + i * 0.000001) + i * 0.117) % 1;
-      const x = w * (0.08 + travel * 0.82);
-      const y = h * (0.63 - travel * 0.13 + Math.sin(travel * 8 + i) * 0.018);
-      ctx.fillStyle = i % 3 === 0 ? "#a9fff0" : "#f2d7a0";
-      ctx.shadowColor = ctx.fillStyle;
-      ctx.shadowBlur = 9;
-      ctx.fillRect(x, y, Math.max(3, w * 0.006), Math.max(1.5, h * 0.002));
-    }
-    ctx.shadowBlur = 0;
+  // Broad terrain first: river basin, watersheds, forests and protected green
+  // corridors remain visible between the polycentric urban centers.
+  const ground = ctx.createLinearGradient(0, 0, CITY_WORLD.width, CITY_WORLD.height);
+  ground.addColorStop(0, "#183b36");
+  ground.addColorStop(0.48, "#294b3d");
+  ground.addColorStop(1, "#132f35");
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, 0, CITY_WORLD.width, CITY_WORLD.height);
+  for (let i = 0; i < 48; i++) {
+    const x = rand(i + 1800) * CITY_WORLD.width;
+    const y = rand(i + 1900) * CITY_WORLD.height;
+    const rx = 35 + rand(i + 2000) * 125;
+    const ry = 18 + rand(i + 2100) * 70;
+    ctx.fillStyle = i % 3 === 0 ? "rgba(90,139,91,.16)" : "rgba(8,29,30,.17)";
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, rand(i + 2200) * Math.PI, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  // A restrained atmospheric veil separates the distant core from foreground massing.
-  const haze = ctx.createLinearGradient(0, horizon, 0, horizon + h * 0.24);
-  haze.addColorStop(0, "rgba(176,220,214,.2)");
-  haze.addColorStop(1, "rgba(176,220,214,0)");
-  ctx.fillStyle = haze;
-  ctx.fillRect(0, horizon, w, h * 0.24);
-  // The authored panorama becomes the final hero plate, while the procedural skyline remains the fallback.
-  drawArrivalPlate(w, h, progress, now);
+  // The watershed is a permanent organizing feature, not a decorative stripe.
+  ctx.beginPath();
+  ctx.moveTo(2050, -80);
+  ctx.bezierCurveTo(1840, 190, 1960, 390, 1650, 570);
+  ctx.bezierCurveTo(1320, 770, 1600, 930, 1270, 1110);
+  ctx.bezierCurveTo(1010, 1250, 1080, 1390, 900, 1580);
+  ctx.lineWidth = 104;
+  ctx.strokeStyle = "#174d61";
+  ctx.stroke();
+  ctx.lineWidth = 62;
+  ctx.strokeStyle = "#287b89";
+  ctx.stroke();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "rgba(153,231,224,.28)";
+  ctx.stroke();
+
+  // Protected ecological corridors are deliberately continuous through the
+  // urban footprint rather than being erased as density increases.
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(112,173,105,.52)";
+  ctx.lineWidth = 48;
+  ctx.beginPath();
+  ctx.moveTo(40, 1040);
+  ctx.bezierCurveTo(520, 920, 620, 430, 1100, 350);
+  ctx.bezierCurveTo(1530, 280, 1760, 80, 2510, 360);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(270, 1380);
+  ctx.bezierCurveTo(780, 1190, 1450, 1390, 1880, 1320);
+  ctx.bezierCurveTo(2190, 1270, 2250, 930, 2590, 880);
+  ctx.stroke();
+  ctx.restore();
+
+  // Polycentric rapid-transit and freight spines connect the centers as each
+  // era reaches the corresponding regional scale.
+  const founding = CITY_CENTERS[0];
+  for (let i = 1; i < CITY_CENTERS.length; i++) {
+    const center = CITY_CENTERS[i];
+    const reveal = Math.max(0, Math.min(1, (progress - center.phase + 0.12) / 0.18));
+    if (!reveal) continue;
+    ctx.save();
+    ctx.globalAlpha *= reveal;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(founding.x, founding.y);
+    ctx.quadraticCurveTo((founding.x + center.x) * 0.5 + (i % 2 ? 85 : -85),
+      (founding.y + center.y) * 0.5 - 75, center.x, center.y);
+    ctx.strokeStyle = "rgba(13,27,35,.88)";
+    ctx.lineWidth = 26;
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(202,187,143,.8)";
+    ctx.lineWidth = 14;
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(92,228,218,.94)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Local street grids grow with each center. Fine streets appear only after
+  // the founding access and regional connections have reached that district.
+  for (const center of CITY_CENTERS) {
+    const reveal = Math.max(0, Math.min(1, (progress - center.phase + 0.08) / 0.16));
+    if (!reveal) continue;
+    const radius = center.radius * (0.22 + 0.78 * reveal);
+    ctx.save();
+    ctx.globalAlpha *= reveal * 0.76;
+    ctx.strokeStyle = "rgba(181,190,164,.52)";
+    ctx.lineWidth = 5;
+    for (let ring = 1; ring <= 3; ring++) {
+      ctx.beginPath();
+      ctx.ellipse(center.x, center.y, radius * ring / 3, radius * ring * 0.48 / 3, -0.12, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(202,196,168,.38)";
+    ctx.lineWidth = 2.4;
+    for (let street = -4; street <= 4; street++) {
+      const offset = street * radius * 0.17;
+      ctx.beginPath();
+      ctx.moveTo(center.x - radius, center.y + offset * 0.45);
+      ctx.lineTo(center.x + radius, center.y - offset * 0.45);
+      ctx.moveTo(center.x + offset, center.y - radius * 0.48);
+      ctx.lineTo(center.x - offset, center.y + radius * 0.48);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Thousands of deterministic structures fill the districts. Their phases
+  // are spread across the founding centuries, so the city expands outward and
+  // develops several distinct skylines instead of growing one central tower.
+  for (const building of CITY_BUILDINGS) {
+    if (building.phase > progress) continue;
+    const age = Math.min(1, (progress - building.phase) / 0.045);
+    const height = building.height * (0.18 + 0.82 * age);
+    const x = building.x;
+    const y = building.y;
+    const width = building.width;
+    const depth = building.depth;
+    const lift = height * 1.55;
+    const front = building.industrial ? "#334b51" : building.hue > 0.66 ? "#47717a" : "#345665";
+    const side = building.industrial ? "#1d333b" : "#1d3c4b";
+    const roof = building.hue > 0.72 ? "#80b9ad" : "#78969a";
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, age * 1.5);
+    // Shadow and three visible faces give the regional massing a legible
+    // oblique 3D read even when the camera pulls back to civilization scale.
+    ctx.fillStyle = "rgba(3,13,20,.34)";
+    ctx.beginPath();
+    ctx.moveTo(x - width * 0.5 + 8, y - depth * 0.25 + 8);
+    ctx.lineTo(x + width * 0.5 + 8, y - depth * 0.25 + 8);
+    ctx.lineTo(x + width * 0.5 + 8, y + depth * 0.25 + 8);
+    ctx.lineTo(x - width * 0.5 + 8, y + depth * 0.25 + 8);
+    ctx.fill();
+    polygon([[x-width/2,y],[x-width/2,y-lift],[x,y-depth*.25-lift],[x,y-depth*.25]], front);
+    polygon([[x,y-depth*.25],[x,y-depth*.25-lift],[x+width/2,y-lift],[x+width/2,y]], side);
+    polygon([[x-width/2,y-lift],[x,y-depth*.25-lift],[x+width/2,y-lift],[x,y+depth*.25-lift]], roof,
+      "rgba(157,224,213,.24)", 0.7);
+    if (height > 12 && cameraScale > baseScale * 0.9) {
+      ctx.strokeStyle = building.hue > 0.7 ? "rgba(143,255,224,.72)" : "rgba(246,213,153,.52)";
+      ctx.lineWidth = Math.max(1, width * 0.045);
+      ctx.beginPath();
+      ctx.moveTo(x - width * 0.25, y - lift * 0.25);
+      ctx.lineTo(x - width * 0.25, y - lift * 0.82);
+      ctx.moveTo(x + width * 0.2, y - lift * 0.25);
+      ctx.lineTo(x + width * 0.2, y - lift * 0.82);
+      ctx.stroke();
+    }
+    if (building.landmark && age > 0.9) {
+      ctx.strokeStyle = "rgba(131,244,224,.92)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y - lift);
+      ctx.lineTo(x, y - lift - 24);
+      ctx.stroke();
+      ctx.fillStyle = "#c7fff1";
+      ctx.beginPath();
+      ctx.arc(x, y - lift - 25, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Transit vehicles, orbital logistics and district beacons establish scale.
+  if (progress > 0.58) {
+    ctx.save();
+    ctx.globalAlpha *= Math.min(0.9, (progress - 0.58) * 2.4);
+    for (let i = 0; i < 26; i++) {
+      const travel = (now * (0.000018 + (i % 5) * 0.000002) + i * 0.137) % 1;
+      const x = 250 + travel * 2100;
+      const y = 240 + ((i * 137) % 980) + Math.sin(travel * 7 + i) * 14;
+      ctx.fillStyle = i % 4 === 0 ? "#a9fff0" : "#f0d7a2";
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = 12;
+      ctx.fillRect(x, y, 16, 4);
+    }
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  }
+
+  // Final reveal: many urban cores, protected green systems and the regional
+  // transit web are visible at once. The pullback is the actual scale payoff.
+  if (progress > 0.92) {
+    const reveal = Math.min(1, (progress - 0.92) / 0.08);
+    ctx.save();
+    ctx.globalAlpha *= reveal;
+    ctx.fillStyle = "rgba(3,13,24,.78)";
+    ctx.fillRect(1750, 1260, 770, 120);
+    ctx.strokeStyle = "rgba(111,232,221,.72)";
+    ctx.strokeRect(1750, 1260, 770, 120);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#d9fff4";
+    ctx.font = "700 30px 'DM Mono', monospace";
+    ctx.fillText("SINGULARITY CITY", 2480, 1310);
+    ctx.font = "14px 'DM Mono', monospace";
+    ctx.fillStyle = "#9dc9c6";
+    ctx.fillText("300 YEARS LATER  ·  A CIVILIZATION STILL IN MOTION", 2480, 1348);
+    ctx.restore();
+  }
   ctx.restore();
 }
-
 function revealChoice() {
   if (finished) return;
   finished = true;
@@ -576,7 +778,6 @@ window.addEventListener("resize", () => {
 });
 
 resize();
-arrivalPlate.addEventListener("load", () => { if (finished) showFinalCity(); });
 canvas.setAttribute("aria-label", "A silent time-lapse from untouched landscape to a dense, illuminated futuristic city");
 if (reducedMotion) {
   showFinalCity();
