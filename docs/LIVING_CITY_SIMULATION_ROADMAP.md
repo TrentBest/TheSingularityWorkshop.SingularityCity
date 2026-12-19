@@ -161,3 +161,10 @@ The cinematic is a presentation clock. Entering the city should transition to a 
 The repository already contains architecture documents for massive-world simulation, City identity, Economy, player experiences/FSM_UserIO, vehicles, public safety, justice and the underworld. It also contains synthetic connected district fixtures and a browser first-person proof. Those are foundations, not proof that the delivery gates above are complete.
 
 The next implementation should build one small living block end to end before multiplying districts or claiming city-scale autonomy. This is how Singularity City becomes massive without becoming hollow.
+
+
+## Transport interaction proof: Genesis flying taxi
+
+A browser transport interaction proof is now present in the first-person route. It stages a stylized taxi and open passenger-door affordance, boards on explicit interaction, presents a rear-seat dashboard, drills the City blueprint through connected district → generated neighborhood grouping → parcel/block → building destination, animates a route trace, and places the first-person visitor beside the selected destination on arrival. The visitor can step out and continue on foot or hail another taxi. The map is sourced from the existing City blueprint, district catalog and connected district model records; unsupported blueprint-only districts are not presented as connected destinations.
+
+This is deliberately a presentation vertical slice, not completion of delivery gate 3. The current route marker animation is not Physics-owned vehicle motion, the cabin is a diegetic overlay rather than a distinct fully modeled interior, and the static Pages client has no persistent dispatch/fleet/fare service. Only two districts currently have connected synthetic models. The next transport increment is to define a versioned City↔Physics vehicle/route contract, then make the taxi itself travel through the same streamed world while Renderer selects observer-relative exterior, window and destination detail. Public transit needs its own route/stop/vehicle state and transfer UX rather than a decorative button.
