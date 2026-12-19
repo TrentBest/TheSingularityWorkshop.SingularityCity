@@ -31,7 +31,7 @@ The canopy scenario changes three displayed values: canopy coverage, illustrativ
 
 ## First-person architecture coverage
 
-The street-view renderer assigns deterministic upper-floor profiles by building order (`buildingIndex % 5`). The current Civic Quarter fixture contains three buildings, so its normal route visibly exercises only the tapered, stepped and cantilevered families. Split-spire and sky-garden geometry remain available to larger district fixtures. This is a known demonstration-coverage gap, not a claim that the five profiles are all visible in the default district.
+The street-view renderer assigns deterministic upper-floor profiles by building order (`buildingIndex % 5`). The Civic Quarter fixture now contains five building records, so its normal route exercises all five families: tapered, stepped, cantilevered, split-spire and sky-garden. Profile assignment remains deterministic by building order; the synthetic records are coverage fixtures, not evidence of five independently simulated architectural histories.
 
 ## Reproduce
 
