@@ -56,37 +56,36 @@ test("growth sequence and browser register consume the same model contract", () 
   assert.match(page, /id="regional-map-overlay"/);
   assert.match(page, /pointer-events:all/);
   assert.match(page, /focus-visible/);
-  assert.match(page, /assets\/js\/regional-plan\.mjs/);
-  assert.match(renderer, /assets\/data\/regional-plan\.v1\.json/);
+  assert.match(page, /assets\\/js\\/regional-plan\\.mjs/);
+  assert.match(renderer, /assets\\/data\\/regional-plan\\.v1\\.json/);
   assert.match(renderer, /validatePlan/);
   assert.match(renderer, /function renderMap/);
   assert.match(renderer, /createElementNS/);
   assert.match(renderer, /place-marker/);
   assert.match(renderer, /data-place-id/);
   assert.match(renderer, /focusRecord/);
-  assert.match(renderer, /place\.connectsTo/);
+  assert.match(renderer, /place\\.connectsTo/);
   assert.match(renderer, /not georeferenced/);
   assert.match(renderer, /textContent/);
 });
 
-
 test("regional place geometry is projected from the shared model, not duplicated in the backdrop", () => {
   assert.match(mapBackdrop, /viewBox="0 0 1000 620"/);
   assert.match(mapBackdrop, /landscape-only illustrative substrate|landscape backdrop/i);
-  assert.doesNotMatch(mapBackdrop, /FOUNDERS' QUARTER|CIVIC \+ KNOWLEDGE CORE|WORKSHOP \+ INNOVATION|ORBITAL GATEWAY/);
-  assert.match(page, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
-  assert.match(page, /model-driven place positions/);
-  assert.match(renderer, /place\.position\.x/);
-  assert.match(renderer, /place\.position\.y/);
+  assert.doesNotMatch(mapBackdrop, /FOUNDERS' QUARTER|CIVIC \\+ KNOWLEDGE CORE|WORKSHOP \\+ INNOVATION|ORBITAL GATEWAY/);
+  assert.match(page, /grid-template-columns:repeat\\(4,minmax\\(0,1fr\\)\\)/);
+  assert.match(page, /place positions and relationship lines are projected from the versioned City regional-plan model/);
+  assert.match(renderer, /place\\.position\\.x/);
+  assert.match(renderer, /place\\.position\\.y/);
 });
 
 test("Genesis cinematic captions and settlement reveals consume the regional snapshot", () => {
-  assert.match(genesis, /fetch\("assets\/data\/regional-plan\.v1\.json"/);
-  assert.match(genesis, /plan\.growthStages\.map/);
-  assert.match(genesis, /stage\.captionTitle/);
-  assert.match(genesis, /stage\.spatialChange/);
-  assert.match(eras, /fetch\("assets\/data\/regional-plan\.v1\.json"/);
-  assert.match(eras, /stages\.get\("colony"\)/);
-  assert.match(eras, /stages\.get\("city"\)/);
+  assert.match(genesis, /fetch\\("assets\\/data\\/regional-plan\\.v1\\.json"/);
+  assert.match(genesis, /plan\\.growthStages\\.map/);
+  assert.match(genesis, /stage\\.captionTitle/);
+  assert.match(genesis, /stage\\.spatialChange/);
+  assert.match(eras, /fetch\\("assets\\/data\\/regional-plan\\.v1\\.json"/);
+  assert.match(eras, /stages\\.get\\("colony"\\)/);
+  assert.match(eras, /stages\\.get\\("city"\\)/);
   assert.match(genesisDocs, /same versioned regional snapshot/);
 });
