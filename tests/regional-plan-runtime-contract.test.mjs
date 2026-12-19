@@ -44,3 +44,11 @@ test("older v1 snapshots remain valid without the optional Genesis presentation 
   delete legacy.genesisPresentation;
   assert.equal(validateRegionalPlan(legacy), legacy);
 });
+
+test("runtime maturity values remain aligned with the v1 schema vocabulary", () => {
+  for (const status of ["proposed", "accepted", "superseded"]) {
+    const candidate = structuredClone(source);
+    candidate.status = status;
+    assert.equal(validateRegionalPlan(candidate), candidate);
+  }
+});
