@@ -46,6 +46,13 @@ test("the colony ship lands first, holds at the founding pad, then departs as th
 
 test("the eight City chronology beats remain the shared timing source", () => {
   assert.equal(chronology.growthStages.length, 8);
+  assert.equal(chronology.genesisPresentation.durationMs, 18000);
+  assert.equal(chronology.genesisPresentation.yearSpan, 300);
+  assert.equal(chronology.genesisPresentation.formsPerCenter, 520);
+  assert.equal(chronology.genesisPresentation.centers.length, 12);
+  assert.equal(new Set(chronology.genesisPresentation.centers.map(center => center.id)).size, 12);
+  assert.equal(chronology.genesisPresentation.world.width, 2600);
+  assert.equal(chronology.genesisPresentation.world.height, 1500);
   assert.deepEqual(chronology.growthStages.map(stage => stage.id), [
     "arrival", "first-footprint", "colony", "town", "city", "megacity", "gigacity", "singularity"
   ]);
