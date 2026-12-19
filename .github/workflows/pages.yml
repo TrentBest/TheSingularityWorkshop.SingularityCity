@@ -349,10 +349,11 @@ jobs:
           test -f _site/.nojekyll
           test ! -d _site/.github
           test ! -d _site/tests
-      - name: Validate inhabited Genesis landing and construction
+      - name: Validate inhabited Genesis, flying taxi and destination map
         run: |
           node --check assets/js/street-explorer.mjs
-          node --test tests/inhabited-genesis-growth.test.mjs
+          node --check assets/js/taxi-experience.mjs
+          node --test tests/inhabited-genesis-growth.test.mjs tests/taxi-experience.test.mjs
 
       - name: Stamp StoryBuilder Jazz Hands on every published HTML page
         run: |
