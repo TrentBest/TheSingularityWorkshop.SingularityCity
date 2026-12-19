@@ -15,7 +15,7 @@ if (section && base && !reducedMotion) {
   section.style.position = "relative";
   section.append(layer);
   const context = layer.getContext("2d");
-  const duration = 18000;
+  const duration = 42000;
   let started = performance.now();
   let ratio = 1;
   let active = true;
