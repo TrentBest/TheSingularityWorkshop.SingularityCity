@@ -34,7 +34,7 @@ Scoring should reward more than speed: safe handling, passenger comfort, route k
 
 ## FSM_UserIO: the interaction boundary
 
-FSM_UserIO is the Workshop's platform-neutral semantic interaction package. It is not a keyboard/controller library or a GUI event system. Its current alpha contract centers on SemanticIntent(string Name, ulong? ProtocolId = null) and deliberately does not own device discovery, UI frameworks, authorization or execution.
+FSM_UserIO is the Workshop's platform-neutral semantic interaction package. It is not a keyboard/controller library or a GUI event system. The published `0.1.0-alpha.1` package exposes the `SemanticIntent(string Name, ulong? ProtocolId = null)` baseline. The current `development` source additionally defines `SemanticInteraction`, `InteractionContext`, `SemanticObservation`, `SemanticExpression`, `InteractionCapability`, `SemanticPayload` and non-authoritative feedback contracts; those expanded APIs are not available from the published alpha package until a separately authorized release. Neither surface owns device discovery, UI frameworks, authorization or execution.
 
 Singularity City should consume that semantic boundary through a host adapter. The City domain must not depend directly on keyboard, mouse, gamepad, VR, WebXR, speech SDK, accessibility toolkit or browser event types.
 
