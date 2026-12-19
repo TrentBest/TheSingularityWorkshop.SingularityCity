@@ -204,7 +204,7 @@
       "captionTitle": "THE COLONY",
       "progress": 0.25,
       "classification": "illustrative",
-      "spatialChange": "A working colony grows from fixed-footprint homes, workshops, greenhouses and service networks; people and the first local wildlife corridors become visible."
+      "spatialChange": "A working colony grows from fixed-footprint homes and workshops, adding upper modules above established roofs as greenhouses, service networks, people and wildlife corridors emerge."
     },
     {
       "id": "town",
@@ -220,7 +220,7 @@
       "captionTitle": "THE CITY",
       "progress": 0.55,
       "classification": "illustrative",
-      "spatialChange": "A planned city emerges in distinct districts: civic institutions, research, industry, housing, transit, parks and layered public infrastructure."
+      "spatialChange": "A planned city emerges in distinct districts: civic institutions, research, industry, housing, vertical arcologies, transit, parks and layered public infrastructure."
     },
     {
       "id": "megacity",
