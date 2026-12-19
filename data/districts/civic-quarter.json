@@ -76,6 +76,34 @@
         "height": 78
       },
       "buildingIds": []
+    },
+    {
+      "id": "civic-parcel-archive",
+      "use": "civic-culture",
+      "area": 3900,
+      "geometry": {
+        "x": 65,
+        "y": 62,
+        "width": 72,
+        "height": 58
+      },
+      "buildingIds": [
+        "civic-building-archive"
+      ]
+    },
+    {
+      "id": "civic-parcel-exchange",
+      "use": "civic-commerce",
+      "area": 4400,
+      "geometry": {
+        "x": 510,
+        "y": 62,
+        "width": 78,
+        "height": 62
+      },
+      "buildingIds": [
+        "civic-building-exchange"
+      ]
     }
   ],
   "buildings": [
@@ -139,6 +167,60 @@
           "name": "Care Room",
           "floor": 2,
           "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "civic-building-archive",
+      "parcelId": "civic-parcel-archive",
+      "name": "Founders' Archive",
+      "floors": 5,
+      "footprintArea": 1180,
+      "rooms": [
+        {
+          "id": "civic-room-archive-gallery",
+          "name": "Founding Gallery",
+          "floor": 1,
+          "capacity": 64
+        },
+        {
+          "id": "civic-room-archive-vault",
+          "name": "Public Records Vault",
+          "floor": 2,
+          "capacity": 18
+        },
+        {
+          "id": "civic-room-archive-lab",
+          "name": "Digital Preservation Lab",
+          "floor": 4,
+          "capacity": 22
+        }
+      ]
+    },
+    {
+      "id": "civic-building-exchange",
+      "parcelId": "civic-parcel-exchange",
+      "name": "Civic Exchange",
+      "floors": 6,
+      "footprintArea": 1420,
+      "rooms": [
+        {
+          "id": "civic-room-exchange-forum",
+          "name": "Assembly Forum",
+          "floor": 1,
+          "capacity": 90
+        },
+        {
+          "id": "civic-room-exchange-studios",
+          "name": "Community Studios",
+          "floor": 3,
+          "capacity": 48
+        },
+        {
+          "id": "civic-room-exchange-roof",
+          "name": "Sky Garden Hall",
+          "floor": 6,
+          "capacity": 36
         }
       ]
     }
