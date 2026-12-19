@@ -21,6 +21,14 @@ test("regional plan is a versioned, non-georeferenced City concept", () => {
   assert.equal(plan.provenance.classification, "authored-concept");
   assert.equal(plan.provenance.storyBuilderCanon, "not-reviewed-or-accepted");
   assert.equal(schema.properties.planId.const, plan.planId);
+  assert.equal(schema.required.includes("genesisPresentation"), true);
+  assert.equal(schema.properties.genesisPresentation.properties.durationMs.const, 18000);
+  assert.equal(schema.properties.genesisPresentation.properties.yearSpan.const, 300);
+  assert.equal(schema.properties.genesisPresentation.properties.centers.minItems, 12);
+  assert.equal(schema.properties.genesisPresentation.properties.centers.maxItems, 12);
+  assert.equal(plan.genesisPresentation.classification, "authored-presentation-massing");
+  assert.equal(plan.genesisPresentation.centers.length, 12);
+  assert.equal(new Set(plan.genesisPresentation.centers.map(center => center.id)).size, 12);
   assert.equal(schema.properties.coordinateSpace.properties.georeferenced.const, false);
 });
 
