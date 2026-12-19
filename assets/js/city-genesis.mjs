@@ -160,7 +160,7 @@ function buildCityBuildings(centers, formsPerCenter) {
       const seed = district * 1000 + index;
       const angle = rand(seed + 31) * Math.PI * 2;
       const radial = Math.sqrt(rand(seed + 71));
-      const spread = center.radius * radial;
+      const spread = center.radius * radial * (1.12 - center.density * 0.18);
       const industrial = district === 1 || (district === 4 && rand(seed + 91) > 0.7);
       const landmark = rand(seed + 111) > 0.982;
       return {
