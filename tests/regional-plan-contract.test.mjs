@@ -66,6 +66,8 @@ test("growth sequence and browser register consume the same model contract", () 
   }
   assert.match(page, /id="regional-place-register"/);
   assert.match(page, /id="regional-map-overlay"/);
+  assert.match(page, /Dashed gold lines = proposed place relationships/);
+  assert.doesNotMatch(page, /Gold = transit · Blue = watershed/);
   assert.match(page, /pointer-events:all/);
   assert.match(page, /focus-visible/);
   assert.match(page, /assets\/js\/regional-plan\.mjs/);
