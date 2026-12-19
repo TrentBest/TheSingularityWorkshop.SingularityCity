@@ -449,6 +449,19 @@ function drawCity(w, h, t, now) {
     ctx.restore();
   }
   ctx.restore();
+
+  // A diegetic founding-year counter communicates centuries compressed into
+  // seconds without claiming to advance authoritative City world time.
+  ctx.save();
+  ctx.textAlign = "right";
+  ctx.font = "600 11px 'DM Mono', monospace";
+  ctx.fillStyle = "rgba(220,245,237,.82)";
+  ctx.fillText(`FOUNDING YEAR  ${String(Math.round(progress * 300)).padStart(3, "0")} / 300`, w - 34, 38);
+  ctx.fillStyle = "rgba(112,232,221,.62)";
+  ctx.fillRect(w - 244, 50, 210, 2);
+  ctx.fillStyle = "rgba(112,232,221,.95)";
+  ctx.fillRect(w - 244, 50, 210 * progress, 2);
+  ctx.restore();
 }
 function revealChoice() {
   if (finished) return;
