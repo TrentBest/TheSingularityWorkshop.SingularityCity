@@ -9,7 +9,8 @@ The City front door begins with a silent, full-screen progression: untouched lan
 At the end, the visitor chooses a way to inhabit the same place:
 
 - **First person:** WASD/arrow-key movement, mouse look, direct spatial inspection.
-- **Isometric:** click-to-move, click-to-inspect, readable overview and destination selection.
+- **Isometric / city overview:** click-to-move, click-to-inspect, readable overview and destination selection.
+- **Technology:** inspect the [Massive World Simulation Architecture](MASSIVE_WORLD_SIMULATION_ARCHITECTURE.md) and [Living City Simulation Roadmap](LIVING_CITY_SIMULATION_ROADMAP.md), including the boundary between implemented proofs and future simulation.
 
 The first-person browser proof derives axis-aligned walk-blocking footprints from each connected building parcel and keeps the visitor outside those footprints while allowing sliding along their edges. This is a lightweight navigation constraint, not a full collision/physics system: terrain elevation, ramps, doors, dynamic obstacles and authoritative Physics collision remain outside this fixture. The initial browser proof uses the synthetic Civic Quarter as a shared fixture. Its five building records now exercise all five deterministic upper-floor profile families in the default first-person route. The opening provides both Skip and Replay controls; visitors who request reduced motion are taken directly to the final city. The two views are separate manifestations, not separate world models. They must resolve the same City entity IDs and coordinate frame. The isometric proof is a lightweight browser presentation, not a substitute for the full production observer/renderer pipeline.
 
