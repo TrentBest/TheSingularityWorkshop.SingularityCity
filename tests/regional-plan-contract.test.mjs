@@ -45,6 +45,9 @@ test("growth sequence and browser register consume the same model contract", () 
   const names = plan.growthStages.map(stage => stage.name);
   assert.deepEqual(plan.growthStages.map(stage => stage.id), ["arrival", "first-footprint", "colony", "town", "city", "megacity", "gigacity", "singularity"]);
   assert.deepEqual(names, ["Arrival", "First Footprint", "Colony", "Town", "City", "Megacity", "Gigacity", "Singularity City"]);
+  assert.match(plan.growthStages[0].spatialChange, /touches down.*founding pad/i);
+  assert.match(plan.growthStages[2].spatialChange, /fixed-footprint.*above established roofs/i);
+  assert.match(plan.growthStages[4].spatialChange, /vertical arcologies/i);
   let previous = -1;
   for (const stage of plan.growthStages) {
     assert.ok(stage.captionTitle && stage.spatialChange);
