@@ -25,8 +25,8 @@ test("the regional time-lapse develops twelve polycentric centers and more than 
   const centerIds = [...cinematic.matchAll(/\{ id: "([^"]+)", x:/g)].map(match => match[1]);
   assert.equal(centerIds.length, 12);
   assert.equal(new Set(centerIds).size, 12);
-  assert.match(cinematic, /length: 520/);
-  assert.match(cinematic, /CITY_CENTERS\.flatMap/);
+  assert.match(cinematic, /formsPerCenter: 520/);
+  assert.match(cinematic, /plan\\.genesisPresentation/);\n  assert.match(cinematic, /CITY_CENTERS = presentation\\.centers/);\n  assert.match(cinematic, /buildCityBuildings\\(CITY_CENTERS, presentation\\.formsPerCenter\\)/);
   assert.match(cinematic, /CITY_BUILDINGS/);
   assert.match(cinematic, /Protected ecological corridors/);
   assert.match(cinematic, /rapid-transit and freight spines/);
@@ -45,7 +45,7 @@ test("the colony ship lands first, holds at the founding pad, then departs as th
 });
 
 test("the eight City chronology beats remain the shared timing source", () => {
-  assert.equal(chronology.growthStages.length, 8);
+  assert.equal(chronology.growthStages.length, 8);\n  assert.equal(chronology.genesisPresentation.durationMs, 18000);\n  assert.equal(chronology.genesisPresentation.yearSpan, 300);\n  assert.equal(chronology.genesisPresentation.formsPerCenter, 520);\n  assert.equal(chronology.genesisPresentation.centers.length, 12);\n  assert.equal(new Set(chronology.genesisPresentation.centers.map(center => center.id)).size, 12);\n  assert.equal(chronology.genesisPresentation.world.width, 2600);\n  assert.equal(chronology.genesisPresentation.world.height, 1500);
   assert.equal(chronology.genesisPresentation.durationMs, 18000);
   assert.equal(chronology.genesisPresentation.yearSpan, 300);
   assert.equal(chronology.genesisPresentation.formsPerCenter, 520);
