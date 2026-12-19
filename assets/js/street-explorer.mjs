@@ -7,7 +7,115 @@ function makeProgram(){const p=gl.createProgram();gl.attachShader(p,compile(gl.V
 function mesh(){return{p:[],n:[],c:[]}}
 function box(m,cx,cy,cz,w,h,d,color){const x=w/2,y=h/2,z=d/2,faces=[[[ -x,-y,z],[x,-y,z],[x,y,z],[-x,y,z],[0,0,1]],[[x,-y,-z],[-x,-y,-z],[-x,y,-z],[x,y,-z],[0,0,-1]],[[-x,-y,-z],[-x,-y,z],[-x,y,z],[-x,y,-z],[-1,0,0]],[[x,-y,z],[x,-y,-z],[x,y,-z],[x,y,z],[1,0,0]],[[-x,y,z],[x,y,z],[x,y,-z],[-x,y,-z],[0,1,0]],[[-x,-y,-z],[x,-y,-z],[x,-y,z],[-x,-y,z],[0,-1,0]]];for(const f of faces)for(const v of [f[0],f[1],f[2],f[0],f[2],f[3]]){m.p.push(v[0]+cx,v[1]+cy,v[2]+cz);m.n.push(...f[4]);m.c.push(...color)}}
 function boxRotated(m,cx,cy,cz,w,h,d,color,angle){const part=mesh();box(part,0,0,0,w,h,d,color);const c=Math.cos(angle),s=Math.sin(angle);for(let i=0;i<part.p.length;i+=3){const x=part.p[i],z=part.p[i+2];m.p.push(cx+x*c+z*s,cy+part.p[i+1],cz-x*s+z*c);m.n.push(part.n[i]*c+part.n[i+2]*s,part.n[i+1],-part.n[i]*s+part.n[i+2]*c);m.c.push(part.c[i],part.c[i+1],part.c[i+2])}}
-function buildWorld(data,progress=1){const m=mesh(),frame=data.district.coordinateSpace,centerX=frame.width/2,centerZ=frame.height/2;state.buildings=[];box(m,0,-.18,0,80,.3,80,[.19,.27,.28]);for(const [streetIndex,street] of data.streets.entries()){if(progress<.2+streetIndex*.18)continue;for(let i=0;i+1<street.points.length;i++){const a=street.points[i],b=street.points[i+1],ax=(a[0]-centerX)/24,az=(a[1]-centerZ)/24,bx=(b[0]-centerX)/24,bz=(b[1]-centerZ)/24,dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz),width=street.mode==="street"?1.25:street.mode==="local"?.86:.46,color=street.mode==="pedestrian"?[.35,.39,.34]:[.13,.17,.19];boxRotated(m,(ax+bx)/2,.005,(az+bz)/2,len,.08,width,color,Math.atan2(-dz,dx))}}const parcels=new Map(data.parcels.map(p=>[p.id,p]));for(const [buildingIndex,b] of data.buildings.entries()){if(progress<.42+buildingIndex*.2)continue;const g=parcels.get(b.parcelId).geometry,buildingX=(g.x+g.width/2-centerX)/24,buildingZ=(g.y+g.height/2-centerZ)/24,w=g.width/24*.72,d=g.height/24*.72,h=b.floors*.92,color=b.id.endsWith("hall")?[.57,.68,.70]:b.id.endsWith("library")?[.39,.58,.65]:[.68,.59,.45];box(m,buildingX,h/2,buildingZ,w,h,d,color);for(let f=0;f<b.floors;f++)for(let side of [-1,1])for(let i=0;i<Math.max(2,Math.floor(w/.7));i++){const wx=buildingX-w/2+.38+i*.7;if(wx<buildingX+w/2-.2)box(m,wx,f*.92+.48,buildingZ+side*(d/2+.012),.28,.38,.035,[.12,.27,.34])}box(m,buildingX,h+.04,buildingZ,w+.12,.08,d+.12,[.22,.34,.39]);state.buildings.push({...b,parcelId:b.parcelId,bounds:{x:buildingX,z:buildingZ,halfWidth:w/2,halfDepth:d/2}})}const sq=data.publicRealm.spaces[0],g=parcels.get(sq.parcelId).geometry,sx=(g.x+g.width/2-centerX)/24,sz=(g.y+g.height/2-centerZ)/24;box(m,sx,.04,sz,g.width/24,.12,g.height/24,[.25,.39,.29]);for(const [x,z] of [[-5,2],[-3,3],[0,2.5],[2,3],[4,2],[-6,-.1],[6,-.1]]){box(m,x,.8,z,.18,1.5,.18,[.36,.27,.18]);box(m,x,1.85,z,.95,1.15,.95,[.16,.38,.27])}return m}
+function buildWorld(data,progress=1){
+  const m=mesh(),frame=data.district.coordinateSpace,centerX=frame.width/2,centerZ=frame.height/2;
+  state.buildings=[];
+  box(m,0,-.18,0,80,.3,80,[.19,.27,.28]);
+
+  // The founding pad and arrival craft belong to the inhabited scene, not the
+  // separate canvas cinematic. The craft descends, settles, then lifts away.
+  if(progress<.52){
+    const padX=-6.5,padZ=-5.5;
+    box(m,padX,-.015,padZ,8,.12,7,[.18,.29,.32]);
+    box(m,padX,.055,padZ,6.8,.025,5.8,[.28,.39,.40]);
+    for(const offset of [-2.4,2.4]){
+      box(m,padX+offset,.09,padZ, .12,.035,5.2,[.55,.72,.67]);
+      box(m,padX,.09,padZ+offset,6.2,.035,.12,[.55,.72,.67]);
+    }
+    const altitude=progress<.18?1.65+(1-progress/.18)*10.5:
+      progress<.42?1.65:1.65+((progress-.42)/.10)*10.5;
+    if(progress<.48){
+      const hullY=altitude;
+      box(m,padX,hullY,padZ,2.5,.72,4.6,[.58,.68,.70]);
+      box(m,padX,hullY+.42,padZ-.35,1.25,.18,2.1,[.20,.43,.53]);
+      box(m,padX,hullY-.08,padZ,4.8,.16,1.0,[.35,.48,.53]);
+      box(m,padX,hullY-.34,padZ-1.85,.18,.78,.18,[.72,.76,.68]);
+      box(m,padX,hullY-.34,padZ+1.85,.18,.78,.18,[.72,.76,.68]);
+      for(const side of [-1,1]){
+        box(m,padX+side*1.05,hullY-.58,padZ-1.55,.12,.95,.12,[.78,.79,.70]);
+        box(m,padX+side*1.05,hullY-.58,padZ+1.55,.12,.95,.12,[.78,.79,.70]);
+        box(m,padX+side*1.05,hullY-.98,padZ-1.55,.38,.10,.38,[.28,.39,.43]);
+        box(m,padX+side*1.05,hullY-.98,padZ+1.55,.38,.10,.38,[.28,.39,.43]);
+      }
+      box(m,padX,hullY+.56,padZ-1.5,.42,.12,.42,[.42,.82,.83]);
+    }
+  }
+
+  for(const [streetIndex,street] of data.streets.entries()){
+    if(progress<.2+streetIndex*.055)continue;
+    for(let i=0;i+1<street.points.length;i++){
+      const a=street.points[i],b=street.points[i+1],
+        ax=(a[0]-centerX)/24,az=(a[1]-centerZ)/24,
+        bx=(b[0]-centerX)/24,bz=(b[1]-centerZ)/24,
+        dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz),
+        width=street.mode==="street"?1.25:street.mode==="local"?.86:.46,
+        color=street.mode==="pedestrian"?[.35,.39,.34]:[.13,.17,.19];
+      boxRotated(m,(ax+bx)/2,.005,(az+bz)/2,len,.08,width,color,Math.atan2(-dz,dx));
+    }
+  }
+
+  const parcels=new Map(data.parcels.map(p=>[p.id,p]));
+  for(const [buildingIndex,b] of data.buildings.entries()){
+    const revealStart=.49+buildingIndex*.045;
+    if(progress<revealStart)continue;
+    const localProgress=Math.max(0,Math.min(1,(progress-revealStart)/.36));
+    const g=parcels.get(b.parcelId).geometry,
+      buildingX=(g.x+g.width/2-centerX)/24,
+      buildingZ=(g.y+g.height/2-centerZ)/24,
+      w=g.width/24*.72,d=g.height/24*.72,
+      floorHeight=.92,baseFloors=Math.min(2,b.floors),
+      upperFloors=b.floors-baseFloors,
+      upperProgress=upperFloors*localProgress,
+      completeUpper=Math.floor(upperProgress),
+      partialUpper=upperProgress-completeUpper,
+      visibleFloors=baseFloors+completeUpper,
+      color=b.id.endsWith("hall")?[.57,.68,.70]:
+        b.id.endsWith("library")?[.39,.58,.65]:[.68,.59,.45];
+
+    // Foundation and podium are established once. Each new floor is a module
+    // stacked above the previous roof; existing lower floors never stretch.
+    box(m,buildingX,baseFloors*floorHeight/2,buildingZ,w,baseFloors*floorHeight,d,[.40,.51,.53]);
+    for(let floor=0;floor<visibleFloors;floor++){
+      const floorY=floor*floorHeight;
+      const floorColor=floor<baseFloors?color:[color[0]*.88,color[1]*.91,color[2]*.94];
+      box(m,buildingX,floorY+floorHeight/2,buildingZ,w,floorHeight*.94,d,floorColor);
+      for(const side of [-1,1]){
+        const count=Math.max(2,Math.floor(w/.7));
+        for(let i=0;i<count;i++){
+          const wx=buildingX-w/2+.38+i*.7;
+          if(wx<buildingX+w/2-.2)
+            box(m,wx,floorY+.48,buildingZ+side*(d/2+.012),.28,.38,.035,[.12,.27,.34]);
+        }
+      }
+      for(const side of [-1,1]){
+        box(m,buildingX+side*(w/2+.025),floorY+.46,buildingZ,.055,.88,.055,[.28,.52,.58]);
+      }
+    }
+    if(partialUpper>.08){
+      const partialHeight=floorHeight*partialUpper;
+      box(m,buildingX,visibleFloors*floorHeight+partialHeight/2,buildingZ,w,partialHeight,d,[.48,.60,.62]);
+    }
+    const roofY=(visibleFloors+partialUpper)*floorHeight;
+    box(m,buildingX,roofY+.04,buildingZ,w+.12,.08,d+.12,[.22,.34,.39]);
+    if(localProgress>.28){
+      box(m,buildingX,roofY+.18,buildingZ,w*.72,.18,d*.72,[.24,.42,.46]);
+      for(const side of [-1,1])
+        box(m,buildingX+side*w*.34,roofY+.30,buildingZ,.08,.42,d*.72,[.36,.72,.72]);
+    }
+    state.buildings.push({...b,parcelId:b.parcelId,bounds:{x:buildingX,z:buildingZ,halfWidth:w/2,halfDepth:d/2}});
+  }
+
+  if(progress>.34){
+    const sq=data.publicRealm.spaces[0],g=parcels.get(sq.parcelId).geometry,
+      sx=(g.x+g.width/2-centerX)/24,sz=(g.y+g.height/2-centerZ)/24;
+    box(m,sx,.04,sz,g.width/24,.12,g.height/24,[.25,.39,.29]);
+    for(const [x,z] of [[-5,2],[-3,3],[0,2.5],[2,3],[4,2],[-6,-.1],[6,-.1]]){
+      box(m,x,.8,z,.18,1.5,.18,[.36,.27,.18]);
+      box(m,x,1.85,z,.95,1.15,.95,[.16,.38,.27]);
+    }
+  }
+  return m;
+}
 function upload(a){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return b}
 function mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
 function projection(fov,aspect,n,f){const q=1/Math.tan(fov/2),nf=1/(n-f);return new Float32Array([q/aspect,0,0,0,0,q,0,0,0,0,(f+n)*nf,-1,0,0,2*f*n*nf,0])}
