@@ -30,8 +30,8 @@ test("Singularity Stadium is a clearly provisional City venue with explicit auth
   assert.equal(venue.citySpatialScope.fieldGeometry, "not-authored");
   assert.ok(venue.authority.city.includes("visitor access"));
   assert.ok(venue.authority.matchConsumer.includes("match lifecycle and persistent match state"));
-  assert.ok(venue.authority.physics.includes("physical outcomes"));
+  assert.ok(venue.authority.physics.some(item => item.includes("physical outcomes")));
   assert.ok(venue.authority.storyBuilder.includes("canon"));
-  assert.ok(venue.limitations.some(item => item.includes("not a surveyed location")));
+  assert.ok(venue.limitations.some(item => item.includes("not a surveyed site")));
   assert.ok(venue.limitations.some(item => item.includes("No visitor navigation")));
 });
