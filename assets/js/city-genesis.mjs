@@ -3,7 +3,7 @@ const ctx = canvas.getContext("2d", { alpha: false });
 const chooser = document.querySelector("#manifestation-choice");
 const skip = document.querySelector("#skip-genesis");
 const replay = document.querySelector("#replay-genesis");
-const duration = 18000;
+const duration = 42000;
 let start = performance.now();
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let finished = false;
@@ -253,6 +253,101 @@ function drawNature(w, h, t) {
   drawForestCanopy(w, h, performance.now());
 }
 
+
+function drawLivingSystems(progress, now) {
+  if (progress < 0.32) return;
+  const reveal = Math.min(1, (progress - 0.32) / 0.22);
+  ctx.save();
+  ctx.globalAlpha *= reveal;
+  // Authored movement traces suggest inhabited districts; they are not resident records.
+  for (let district = 0; district < CITY_CENTERS.length; district++) {
+    const center = CITY_CENTERS[district];
+    for (let person = 0; person < 34; person++) {
+      const seed = district * 811 + person * 17;
+      const angle = rand(seed + 9) * Math.PI * 2 + now * (0.000025 + (person % 4) * 0.000006);
+      const radius = center.radius * (0.12 + rand(seed + 21) * 0.62);
+      const x = center.x + Math.cos(angle) * radius;
+      const y = center.y + Math.sin(angle) * radius * 0.52;
+      ctx.fillStyle = person % 7 === 0 ? "rgba(255,218,151,.95)" : "rgba(115,242,221,.82)";
+      ctx.beginPath();
+      ctx.arc(x, y, 1.7 + rand(seed + 31) * 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // Wildlife traces follow the protected green corridors.
+  for (let animal = 0; animal < 84; animal++) {
+    const travel = (rand(animal + 5100) + now * (0.000006 + (animal % 3) * 0.000002)) % 1;
+    const x = 80 + travel * 2410;
+    const corridor = animal % 2 === 0
+      ? 1040 - Math.sin(travel * Math.PI * 2) * 440
+      : 1330 - Math.sin(travel * Math.PI * 2) * 90;
+    const y = corridor + Math.sin(now * 0.0007 + animal) * 5;
+    ctx.fillStyle = "rgba(185,218,133,.88)";
+    ctx.fillRect(x, y, 3.2, 2.2);
+    ctx.fillRect(x - 4, y + 1, 2.2, 1.5);
+  }
+  ctx.restore();
+}
+
+function drawOrbitalInfrastructure(progress, now) {
+  const reveal = Math.max(0, Math.min(1, (progress - 0.78) / 0.16));
+  if (reveal <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= reveal;
+  // Conceptual orbital-transfer towers; not approved construction sites.
+  const elevators = [
+    { x: 2240, ground: 470, width: 26, platform: -250 },
+    { x: 2415, ground: 390, width: 21, platform: -340 }
+  ];
+  for (const elevator of elevators) {
+    const { x, ground, width, platform } = elevator;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(103,231,218,.88)";
+    ctx.lineWidth = 4;
+    ctx.shadowColor = "#65e4dc";
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.moveTo(x - width * 0.24, ground);
+    ctx.lineTo(x - width * 0.12, platform);
+    ctx.moveTo(x + width * 0.24, ground);
+    ctx.lineTo(x + width * 0.12, platform);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "rgba(220,231,216,.8)";
+    ctx.lineWidth = 2;
+    for (let deck = 0; deck < 18; deck++) {
+      const y = ground - deck * ((ground - platform) / 18);
+      ctx.beginPath();
+      ctx.moveTo(x - width * 0.32, y);
+      ctx.lineTo(x + width * 0.32, y - 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#b9d4d0";
+    ctx.fillRect(x - width * 0.7, ground - 13, width * 1.4, 15);
+    ctx.fillStyle = "#75e9d8";
+    ctx.fillRect(x - width * 0.95, ground - 20, width * 1.9, 5);
+    ctx.strokeStyle = "rgba(230,202,151,.9)";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(x - width * 2.4, platform);
+    ctx.lineTo(x + width * 2.4, platform);
+    ctx.stroke();
+    const liftY = platform + ((now * 0.025) % Math.abs(ground - platform));
+    ctx.fillStyle = "#f4d49b";
+    ctx.fillRect(x - 5, liftY, 10, 13);
+  }
+  ctx.strokeStyle = "rgba(112,224,217,.32)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(2328, -300, 440, 68, -0.08, Math.PI * 1.05, Math.PI * 1.95);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(211,246,238,.92)";
+  ctx.font = "600 20px 'DM Mono', monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("ORBITAL TRANSFER SPINES", 2328, -380);
+  ctx.restore();
+}
+
 function drawCity(w, h, t, now) {
   const progress = Math.max(0, Math.min(1, (t - 0.1) / 0.82));
   const ease = progress * progress * (3 - 2 * progress);
@@ -447,7 +542,7 @@ function drawCity(w, h, t, now) {
     ctx.restore();
   }
 
-  // Final reveal: many urban cores, protected green systems and the regional
+  drawLivingSystems(progress, now);\n  drawOrbitalInfrastructure(progress, now);\n\n  // Final reveal: many urban cores, protected green systems and the regional
   // transit web are visible at once. The pullback is the actual scale payoff.
   if (progress > 0.92) {
     const reveal = Math.min(1, (progress - 0.92) / 0.08);
@@ -560,7 +655,7 @@ window.addEventListener("resize", () => {
 });
 
 resize();
-canvas.setAttribute("aria-label", "A silent 300-year founding time-lapse from colony-ship landing to a vast polycentric Singularity City");
+canvas.setAttribute("aria-label", "A 42-second civilization-history cinematic: colony ship landing, planned settlement growth, inhabited polycentric city, orbital transfer towers and protected wildlife corridors");
 if (reducedMotion) {
   showFinalCity();
 } else {
