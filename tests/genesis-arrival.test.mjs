@@ -25,22 +25,26 @@ test("City opens with a silent nature-to-city genesis sequence and a real mode c
 });
 
 test("the landing renderer uses its owned context and holds a visible touchdown", () => {
-  const ship = eras.match(/function drawShip\\([\\s\\S]*?\\n  }/);
-  assert.ok(ship, "ship renderer must exist");
-  assert.doesNotMatch(ship[0], /\\bctx\\b/, "landing renderer must not reference an undefined ctx");
-  assert.match(ship[0], /context\\.save\\(\\)/);
-  assert.match(ship[0], /touchdown/);
-  assert.match(ship[0], /FOUNDING LANDING SITE/);
-  assert.match(ship[0], /parked/);
+  const shipStart = eras.indexOf("function drawShip(");
+  const shipEnd = eras.indexOf("function drawHouse(", shipStart);
+  assert.ok(shipStart >= 0 && shipEnd > shipStart, "ship renderer must exist");
+  const ship = eras.slice(shipStart, shipEnd);
+  assert.doesNotMatch(ship, /\\bctx\\b/, "landing renderer must not reference an undefined ctx");
+  assert.match(ship, /context\\.save\\(\\)/);
+  assert.match(ship, /touchdown/);
+  assert.match(ship, /FOUNDING LANDING SITE/);
+  assert.match(ship, /parked/);
 });
 test("habitat and industrial construction preserve the foundation while adding roof modules", () => {
-  for (const name of ["drawHouse", "drawFactory"]) {
-    const renderer = eras.match(new RegExp("function " + name + "\\\\([\\s\\S]*?\\\\n  }"));
-    assert.ok(renderer, name + " renderer must exist");
-    assert.match(renderer[0], /const baseHeight/);
-    assert.match(renderer[0], /const floorHeight/);
-    assert.match(renderer[0], /upperProgress/);
-    assert.match(renderer[0], /baseTop = ground - baseHeight/);
+  for (const [name, nextName] of [["drawHouse", "drawFactory"], ["drawFactory", "drawCranes"]]) {
+    const rendererStart = eras.indexOf("function " + name + "(");
+    const rendererEnd = eras.indexOf("function " + nextName + "(", rendererStart);
+    assert.ok(rendererStart >= 0 && rendererEnd > rendererStart, name + " renderer must exist");
+    const renderer = eras.slice(rendererStart, rendererEnd);
+    assert.match(renderer, /const baseHeight/);
+    assert.match(renderer, /const floorHeight/);
+    assert.match(renderer, /upperProgress/);
+    assert.match(renderer, /baseTop = ground - baseHeight/);
   }
 });
 
