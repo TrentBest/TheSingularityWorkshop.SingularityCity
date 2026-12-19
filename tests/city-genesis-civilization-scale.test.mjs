@@ -10,7 +10,7 @@ const [cinematic, landing, chronology] = await Promise.all([
 
 test("Genesis is a compressed multi-century regional expansion, not a single rising skyline", () => {
   assert.match(cinematic, /const duration = 18000/);
-  assert.match(cinematic, /const CITY_WORLD = \{ width: 2600, height: 1500/);
+  assert.match(cinematic, /let CITY_WORLD = \{ width: 2600, height: 1500/);
   assert.match(cinematic, /cameraScale = baseScale \* \(2\.15 - 1\.15 \* ease\)/);
   assert.match(cinematic, /cameraX = CITY_WORLD\.founding\.x/);
   assert.match(cinematic, /cameraY = CITY_WORLD\.founding\.y/);
