@@ -70,30 +70,46 @@ function buildWorld(data,progress=1){
       partialUpper=upperProgress-completeUpper,
       visibleFloors=baseFloors+completeUpper,
       color=b.id.endsWith("hall")?[.57,.68,.70]:
-        b.id.endsWith("library")?[.39,.58,.65]:[.68,.59,.45];
+        b.id.endsWith("library")?[.39,.58,.65]:[.68,.59,.45],
+      profile=buildingIndex%5; // tapered, stepped, cantilevered, split-spire, sky-garden
 
     // Foundation and podium are established once. Each new floor is a module
     // stacked above the previous roof; existing lower floors never stretch.
     box(m,buildingX,.12,buildingZ,w+.24,.24,d+.24,[.40,.51,.53]);
     for(let floor=0;floor<visibleFloors;floor++){
-      const floorY=floor*floorHeight;
-      const floorColor=floor<baseFloors?color:[color[0]*.88,color[1]*.91,color[2]*.94];
-      box(m,buildingX,floorY+floorHeight/2,buildingZ,w,floorHeight*.94,d,floorColor);
-      for(const side of [-1,1]){
-        const count=Math.max(2,Math.floor(w/.7));
-        for(let i=0;i<count;i++){
-          const wx=buildingX-w/2+.38+i*.7;
-          if(wx<buildingX+w/2-.2)
-            box(m,wx,floorY+.48,buildingZ+side*(d/2+.012),.28,.38,.035,[.12,.27,.34]);
-        }
+      const floorY=floor*floorHeight,upperLevel=floor-baseFloors;
+      let setback=0,offsetX=0,terrace=false;
+      if(upperLevel>=0){
+        if(profile===0)setback=Math.min(w*.18,upperLevel*.10);
+        if(profile===1&&upperLevel>0&&upperLevel%2===0)setback=w*.12;
+        if(profile===2)offsetX=upperLevel%2===0?.34:-.34;
+        if(profile===3){setback=w*.14;offsetX=upperLevel%2===0?-.38:.38;}
+        if(profile===4)terrace=upperLevel%3===1;
       }
+      const floorWidth=terrace?w+.72:w-setback*2;
+      const floorDepth=terrace?d+.46:d-setback*1.2;
+      const floorX=buildingX+offsetX;
+      const floorColor=floor<baseFloors?color:[color[0]*.88,color[1]*.91,color[2]*.94];
+      box(m,floorX,floorY+floorHeight/2,buildingZ,floorWidth,floorHeight*.94,floorDepth,floorColor);
       for(const side of [-1,1]){
-        box(m,buildingX+side*(w/2+.025),floorY+.46,buildingZ,.055,.88,.055,[.28,.52,.58]);
+        const count=Math.max(2,Math.floor(floorWidth/.7));
+        for(let i=0;i<count;i++){
+          const wx=floorX-floorWidth/2+.38+i*.7;
+          if(wx<floorX+floorWidth/2-.2)
+            box(m,wx,floorY+.48,buildingZ+side*(floorDepth/2+.012),.28,.38,.035,[.12,.27,.34]);
+        }
+        box(m,floorX+side*(floorWidth/2+.025),floorY+.46,buildingZ,.055,.88,.055,[.28,.52,.58]);
+      }
+      if(terrace){
+        box(m,floorX,floorY+.90,buildingZ,floorWidth+.12,.10,floorDepth+.12,[.24,.43,.36]);
+        box(m,floorX,floorY+.98,buildingZ,floorWidth*.68,.06,floorDepth*.64,[.36,.58,.42]);
       }
     }
     if(partialUpper>.08){
       const partialHeight=floorHeight*partialUpper;
-      box(m,buildingX,visibleFloors*floorHeight+partialHeight/2,buildingZ,w,partialHeight,d,[.48,.60,.62]);
+      const upperOffset=profile===2?(completeUpper%2===0?.34:-.34):profile===3?(completeUpper%2===0?-.38:.38):0;
+      const partialWidth=profile===0?Math.max(w*.62,w-completeUpper*.2):w;
+      box(m,buildingX+upperOffset,visibleFloors*floorHeight+partialHeight/2,buildingZ,partialWidth,partialHeight,d,[.48,.60,.62]);
     }
     const roofY=(visibleFloors+partialUpper)*floorHeight;
     box(m,buildingX,roofY+.04,buildingZ,w+.12,.08,d+.12,[.22,.34,.39]);
@@ -101,6 +117,12 @@ function buildWorld(data,progress=1){
       box(m,buildingX,roofY+.18,buildingZ,w*.72,.18,d*.72,[.24,.42,.46]);
       for(const side of [-1,1])
         box(m,buildingX+side*w*.34,roofY+.30,buildingZ,.08,.42,d*.72,[.36,.72,.72]);
+    }
+    if(profile===3&&localProgress>.72){
+      for(const side of [-1,1]){
+        box(m,buildingX+side*.34,roofY+.70,buildingZ,.16,.92,.16,[.36,.68,.72]);
+        box(m,buildingX+side*.34,roofY+1.20,buildingZ,.34,.10,.34,[.72,.78,.70]);
+      }
     }
     state.buildings.push({...b,parcelId:b.parcelId,bounds:{x:buildingX,z:buildingZ,halfWidth:w/2,halfDepth:d/2}});
   }
