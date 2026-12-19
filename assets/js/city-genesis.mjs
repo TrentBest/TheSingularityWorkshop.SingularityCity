@@ -360,8 +360,6 @@ function drawTower(b, w, h, progress, time) {
   const crownOffset = profile === 3 ? width * 0.12 : 0;
   const left = x - width / 2;
   const right = x + width / 2;
-  const upperLeft = left + width * setback + cantilever;
-  const upperRight = right - width * setback + cantilever;
   const crownY = top + (profile === 4 ? floorHeight * 0.5 : 0);
   polygon([[left,base],[left,top+depth*.18],[x+crownOffset,crownY],[right,top+depth*.18],[right,base]], front, "rgba(151,214,218,.34)", 0.8);
   polygon([[right,top+depth*.18],[right+depth,top+depth*.5],[right+depth,base+depth*.3],[right,base]], side);
@@ -371,7 +369,7 @@ function drawTower(b, w, h, progress, time) {
   if (profile === 1 || profile === 2 || profile === 4) {
     const tierY = base - height * (profile === 4 ? 0.58 : 0.68);
     const tierWidth = width * (1 - setback);
-    polygon([[x-tierWidth/2+cantilever,tierY],[x-tierWidth/2+cantilever,top+depth*.2],[x+crownOffset,toptop(top,depth,profile)],[x+tierWidth/2+cantilever,top+depth*.2],[x+tierWidth/2+cantilever,tierY]], profile === 4 ? "#3b7180" : "#315a6c", "rgba(131,229,226,.32)", 0.7);
+    polygon([[x-tierWidth/2+cantilever,tierY],[x-tierWidth/2+cantilever,top+depth*.2],[x+crownOffset,top + (profile === 4 ? depth * 0.5 : 0)],[x+tierWidth/2+cantilever,top+depth*.2],[x+tierWidth/2+cantilever,tierY]], profile === 4 ? "#3b7180" : "#315a6c", "rgba(131,229,226,.32)", 0.7);
   }
 
   for (let floor = 0; floor < visibleFloors; floor++) {
@@ -433,9 +431,6 @@ function drawTower(b, w, h, progress, time) {
   }
 }
 
-function toptop(top, depth, profile) {
-  return top + (profile === 4 ? depth * 0.5 : 0);
-}
 
 function drawArrivalPlate(w, h, progress, now) {
   if (!arrivalPlate.complete || !arrivalPlate.naturalWidth) return;
