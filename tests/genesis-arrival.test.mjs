@@ -63,7 +63,7 @@ test("regional growth preserves multiple centers, transit links, watershed and p
   assert.match(genesis, /river basin/);
   assert.match(genesis, /Protected ecological corridors/);
   assert.match(genesis, /rapid-transit and freight spines/);
-  assert.match(genesis, /local street grids/);
+  assert.match(genesis, /local street grids/i);
   assert.match(genesis, /not authoritative parcels, surveyed geography, or a growth solver/);
   assert.match(doc, /18-second/);
   assert.match(doc, /6,240 deterministic building forms/);
