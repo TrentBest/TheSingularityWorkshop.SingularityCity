@@ -124,6 +124,13 @@ jobs:
           test -s schemas/city-venue-site.schema.json
           test -s data/venues/singularity-stadium.proposal.json
           test -s tests/city-venue-site-contract.test.mjs
+          test -s data/venues/singularity-stadium.spatial-study.v1.json
+          test -s schemas/stadium-spatial-study.schema.json
+          test -s stadium.html
+          test -s assets/css/stadium.css
+          test -s assets/js/stadium-explorer.mjs
+          test -s assets/js/workshop-passport.js
+          test -s tests/stadium-experience.test.mjs
           test -s docs/CITY_VENUES_AND_STADIUMS.md
           test -s schemas/place-catalog.schema.json
           test -s schemas/experience-entry.schema.json
@@ -273,6 +280,8 @@ jobs:
           node tests/validate-catalog.mjs
           node tests/place-experience-contracts.test.mjs
           node --test tests/city-venue-site-contract.test.mjs
+          node --check assets/js/stadium-explorer.mjs
+          node --test tests/stadium-experience.test.mjs
           node tests/commerce-route-fixture.test.mjs
           node tests/living-scene-manifest.test.mjs
           node tests/greenhollow-npc-generation.test.mjs
