@@ -542,7 +542,10 @@ function drawCity(w, h, t, now) {
     ctx.restore();
   }
 
-  drawLivingSystems(progress, now);\n  drawOrbitalInfrastructure(progress, now);\n\n  // Final reveal: many urban cores, protected green systems and the regional
+  drawLivingSystems(progress, now);
+  drawOrbitalInfrastructure(progress, now);
+
+  // Final reveal: many urban cores, protected green systems and the regional
   // transit web are visible at once. The pullback is the actual scale payoff.
   if (progress > 0.92) {
     const reveal = Math.min(1, (progress - 0.92) / 0.08);
