@@ -10,7 +10,7 @@ A venue can host independently owned Experiences. City must not absorb their sim
 
 [Singularity Stadium](../data/venues/singularity-stadium.proposal.json) is now an authored **synthetic spatial study** in the Transit Nexus area of the City blueprint. The design anchor remains (460, 365) in frame singularity-city-blueprint-local-v1. A venue-local metre frame defines a 105 × 68 m pitch, a perimeter site envelope, four entrances, two approach routes, a continuous concourse, four seating sections, and a west-grandstand visitor viewpoint. The venue-local to City-map transform is explicitly synthetic (0.3 map units per metre); it is not geospatial or surveyed.
 
-The detailed geometry is in [singularity-stadium.spatial-study.v1.json](../data/venues/singularity-stadium.spatial-study.v1.json), with its contract in [stadium-spatial-study.schema.json](../schemas/stadium-spatial-study.schema.json). It is a spatial design fixture, not a constructed or navigable stadium, and it makes no seat-count or venue-capacity claim.
+The detailed geometry is in [singularity-stadium.spatial-study.v1.json](../data/venues/singularity-stadium.spatial-study.v1.json), with its contract in [stadium-spatial-study.schema.json](../schemas/stadium-spatial-study.schema.json). The first-person [Singularity Arena scene](../stadium.html) now manifests this study with a small custom WebGL renderer, walkable visitor viewpoint, pitch, seating bowl, roof, entrances and concourse. It is still a synthetic browser presentation, not a surveyed/constructed venue, native Renderer/Visualize host path or match simulation, and it makes no seat-count or venue-capacity claim.
 
 ## Authority boundaries
 
@@ -35,7 +35,7 @@ City coordinates must not be silently reinterpreted as Physics world coordinates
 5. The match continues independently when the visitor stands, leaves, changes viewpoint or returns.
 6. The visitor can revisit the City and other destinations without losing the narrative thread.
 
-The sequence is a design target, not a current runtime capability.
+The first-person browser scene currently proves only spatial navigation through the synthetic venue. Seat-level identity, host authorization, accessible-route enforcement and match-session handoff remain future work.
 
 ## Implementation sequence
 
@@ -49,4 +49,4 @@ The sequence is a design target, not a current runtime capability.
 
 ## Evidence status
 
-The venue-site and stadium-spatial-study fixtures are validated by the Pages test suite. They prove stable City identity, explicit local/City coordinate frames, a synthetic spatial layout, and non-overlapping domain ownership. They do not prove a surveyed site, seat count, navigable 3D scene, match simulation, native host integration or deployment.
+The venue-site and stadium-spatial-study fixtures are validated by the Pages test suite. The first-person scene is syntax-checked and its source/data/passport boundary is contract-tested. This proves a navigable synthetic WebGL scene, not a surveyed site, seat count, match simulation, native Renderer/Visualize host integration or physical-GPU performance.
