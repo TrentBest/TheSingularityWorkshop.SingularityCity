@@ -24,6 +24,9 @@ test("diegetic destination map drills from city districts through neighborhood, 
  assert.match(taxi,/function neighborhoods\(\)/);
  assert.match(taxi,/state\.model\.parcels/);
  assert.match(taxi,/state\.neighborhood\.buildings/);
+ assert.match(taxi,/function activate\(node,label,action\)/);
+ assert.match(taxi,/event\.key===\"Enter\"\|\|event\.key===\" \\"/);
+ assert.match(taxi,/aria-label/);
  assert.match(taxi,/beginFlight\(\)/);
  assert.match(taxi,/getPointAtLength/);
  assert.match(taxi,/state\.phase="arrived"/);
