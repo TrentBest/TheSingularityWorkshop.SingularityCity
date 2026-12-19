@@ -23,7 +23,7 @@ test("regional plan is a versioned, non-georeferenced City concept", () => {
   assert.equal(schema.properties.planId.const, plan.planId);
   assert.equal(schema.required.includes("genesisPresentation"), false);
   assert.ok(schema.properties.genesisPresentation, "Genesis presentation data is a backward-compatible schema extension");
-  assert.equal(schema.properties.genesisPresentation.properties.durationMs.const, 18000);
+  assert.equal(schema.properties.genesisPresentation.properties.durationMs.const, 42000);
   assert.equal(schema.properties.genesisPresentation.properties.yearSpan.const, 300);
   assert.equal(schema.properties.genesisPresentation.properties.centers.minItems, 12);
   assert.equal(schema.properties.genesisPresentation.properties.centers.maxItems, 12);
