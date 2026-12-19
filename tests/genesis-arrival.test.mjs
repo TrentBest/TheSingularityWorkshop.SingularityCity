@@ -14,7 +14,7 @@ const pagesDoc=await readFile(new URL("../docs/PAGES_EXPERIENCE.md",import.meta.
 const inhabited=await readFile(new URL("../docs/INHABITED_GENESIS_AND_PHYSICS_HANDOFF.md",import.meta.url),"utf8");
 test("City opens with a silent nature-to-city genesis sequence and a real mode choice",()=>{
  assert.match(html,/id="genesis-world"/);assert.match(html,/id="replay-genesis"/);assert.match(html,/id="manifestation-choice"/);assert.match(html,/city-genesis\.mjs/);
- assert.match(html,/street\.html/);assert.match(html,/isometric\.html/);
+ assert.match(html,/street\.html/);assert.match(html,/isometric\.html/);assert.match(html,/MASSIVE_WORLD_SIMULATION_ARCHITECTURE\.md/);assert.match(html,/THE TECHNOLOGY/);
  assert.match(html,/id="genesis-caption"/);assert.match(genesis,/storyBeats/);assert.match(genesis,/THE ARRIVAL/);assert.match(genesis,/THE COLONY/);assert.match(genesis,/THE TOWN/);assert.match(genesis,/THE MEGACITY/);assert.match(genesis,/THE GIGACITY/);assert.match(genesis,/SINGULARITY CITY/);assert.match(genesis,/updateStoryBeat/);
  assert.match(genesis,/drawCloudLayers/);assert.match(genesis,/drawForestCanopy/);assert.match(genesis,/cameraPush/);
  assert.match(genesis,/singularity-city-arrival\.svg/);assert.match(genesis,/drawArrivalPlate/);assert.match(genesis,/ctx\.drawImage\(arrivalPlate/);
