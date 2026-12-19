@@ -1,0 +1,355 @@
+{
+  "schema": "singularity-city.stadium-spatial-study.v1",
+  "id": "singularity-stadium-spatial-study",
+  "placeId": "singularity-stadium",
+  "status": "synthetic-spatial-study",
+  "spatialFrames": {
+    "venue": {
+      "frameId": "singularity-stadium-local-v1",
+      "units": "metres",
+      "origin": "pitch-centre",
+      "axes": {
+        "x": "east",
+        "y": "up",
+        "z": "south"
+      }
+    },
+    "city": {
+      "frameId": "singularity-city-blueprint-local-v1",
+      "units": "map-units",
+      "origin": {
+        "x": 460,
+        "y": 365
+      },
+      "scaleMapUnitsPerMetre": 0.3,
+      "axisMapping": {
+        "venueX": "cityX-positive-east",
+        "venueZ": "cityY-positive-south"
+      },
+      "provenance": "synthetic-design-transform"
+    }
+  },
+  "siteBoundary": {
+    "polygon": [
+      [
+        -120,
+        -100
+      ],
+      [
+        120,
+        -100
+      ],
+      [
+        120,
+        100
+      ],
+      [
+        -120,
+        100
+      ]
+    ],
+    "status": "synthetic-fixture"
+  },
+  "approachRoutes": [
+    {
+      "id": "stadium-north-approach",
+      "kind": "public-pedestrian",
+      "points": [
+        [
+          0,
+          -155
+        ],
+        [
+          0,
+          -125
+        ],
+        [
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "id": "stadium-west-approach",
+      "kind": "public-accessible",
+      "points": [
+        [
+          -155,
+          0
+        ],
+        [
+          -135,
+          0
+        ],
+        [
+          -120,
+          0
+        ]
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": "north-public-gate",
+      "position": [
+        0,
+        0,
+        -100
+      ],
+      "kind": "public"
+    },
+    {
+      "id": "west-accessible-gate",
+      "position": [
+        -120,
+        0,
+        0
+      ],
+      "kind": "accessible-public"
+    },
+    {
+      "id": "south-public-gate",
+      "position": [
+        0,
+        0,
+        100
+      ],
+      "kind": "public"
+    },
+    {
+      "id": "east-service-gate",
+      "position": [
+        120,
+        0,
+        0
+      ],
+      "kind": "service-restricted"
+    }
+  ],
+  "concourse": {
+    "id": "stadium-perimeter-concourse",
+    "kind": "continuous-public-circulation",
+    "outerBounds": [
+      [
+        -102,
+        -82
+      ],
+      [
+        102,
+        82
+      ]
+    ],
+    "innerBounds": [
+      [
+        -78,
+        -62
+      ],
+      [
+        78,
+        62
+      ]
+    ],
+    "accessibleConnections": [
+      "north-public-gate",
+      "west-accessible-gate",
+      "south-public-gate"
+    ]
+  },
+  "field": {
+    "id": "stadium-pitch",
+    "lengthMetres": 105,
+    "widthMetres": 68,
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "longAxis": "z",
+    "surface": "presentation-grass-fixture",
+    "boundary": [
+      [
+        -34,
+        -52.5
+      ],
+      [
+        34,
+        -52.5
+      ],
+      [
+        34,
+        52.5
+      ],
+      [
+        -34,
+        52.5
+      ]
+    ]
+  },
+  "seatingSections": [
+    {
+      "id": "west-grandstand",
+      "side": "west",
+      "polygon": [
+        [
+          -82,
+          -62
+        ],
+        [
+          -48,
+          -62
+        ],
+        [
+          -48,
+          62
+        ],
+        [
+          -82,
+          62
+        ]
+      ],
+      "levels": 12,
+      "accessFrom": "stadium-perimeter-concourse"
+    },
+    {
+      "id": "east-grandstand",
+      "side": "east",
+      "polygon": [
+        [
+          48,
+          -62
+        ],
+        [
+          82,
+          -62
+        ],
+        [
+          82,
+          62
+        ],
+        [
+          48,
+          62
+        ]
+      ],
+      "levels": 12,
+      "accessFrom": "stadium-perimeter-concourse"
+    },
+    {
+      "id": "north-end-stand",
+      "side": "north",
+      "polygon": [
+        [
+          -48,
+          -82
+        ],
+        [
+          48,
+          -82
+        ],
+        [
+          48,
+          -62
+        ],
+        [
+          -48,
+          -62
+        ]
+      ],
+      "levels": 9,
+      "accessFrom": "stadium-perimeter-concourse"
+    },
+    {
+      "id": "south-end-stand",
+      "side": "south",
+      "polygon": [
+        [
+          -48,
+          62
+        ],
+        [
+          48,
+          62
+        ],
+        [
+          48,
+          82
+        ],
+        [
+          -48,
+          82
+        ]
+      ],
+      "levels": 9,
+      "accessFrom": "stadium-perimeter-concourse"
+    }
+  ],
+  "visitorViewpoint": {
+    "id": "west-grandstand-overlook",
+    "position": [
+      -66,
+      13,
+      0
+    ],
+    "lookAt": [
+      0,
+      0,
+      0
+    ],
+    "purpose": "first-person visitor orientation; synthetic sightline only"
+  },
+  "rabbitCameo": {
+    "experienceId": "singularity-bunnies",
+    "positions": [
+      [
+        -37,
+        0,
+        -8
+      ],
+      [
+        -37,
+        0,
+        8
+      ]
+    ],
+    "behavior": "bounded-presentation-only",
+    "actorReaction": "none",
+    "collision": "none",
+    "matchStateMutation": "none"
+  },
+  "authority": {
+    "city": [
+      "site boundary",
+      "entrances",
+      "public circulation",
+      "seating sections",
+      "visitor viewpoint",
+      "venue access"
+    ],
+    "storyBuilder": [
+      "canon",
+      "history",
+      "event framing"
+    ],
+    "matchConsumer": [
+      "teams",
+      "players",
+      "rules",
+      "clock",
+      "score",
+      "match lifecycle"
+    ],
+    "physics": [
+      "ball/player collision and physical outcomes"
+    ],
+    "fsmApi": [
+      "actor lifecycle and state transitions"
+    ]
+  },
+  "limitations": [
+    "This is an authored synthetic spatial study, not a surveyed parcel or constructed stadium.",
+    "The City-map transform is a design placement within the synthetic Transit Nexus blueprint; it is not geospatial.",
+    "Seating levels are spatial design groupings, not seat counts or venue capacity.",
+    "The field is presentation geometry only; no teams, players, ball, rules, clock, score or match simulation are included.",
+    "The Bunnies cameo is shown only when the local Workshop passport reports the singularity-bunnies visit; it is not identity, authorization or match state."
+  ]
+}
