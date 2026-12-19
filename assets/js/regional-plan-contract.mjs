@@ -9,7 +9,7 @@ export function validateRegionalPlan(plan) {
       plan.coordinateSpace.extent.width <= 0 || plan.coordinateSpace.extent.height <= 0) {
     throw new Error("The regional plan requires a bounded, explicitly non-georeferenced coordinate space.");
   }
-  if (plan.status !== "proposed" || plan.provenance?.authority !== "SingularityCity" ||
+  if (!["proposed", "accepted", "superseded"].includes(plan.status) || plan.provenance?.authority !== "SingularityCity" ||
       plan.provenance?.classification !== "authored-concept" ||
       !["not-reviewed-or-accepted", "reviewed-not-accepted", "accepted"].includes(plan.provenance?.storyBuilderCanon)) {
     throw new Error("The regional concept provenance or maturity declaration is invalid.");
@@ -61,6 +61,9 @@ export function validateRegionalPlan(plan) {
     if (presentation.classification !== "authored-presentation-massing" ||
         presentation.durationMs !== 18000 || presentation.yearSpan !== 300 ||
         !Number.isFinite(presentation.world?.width) || !Number.isFinite(presentation.world?.height) ||
+        !Number.isFinite(presentation.world?.founding?.x) || !Number.isFinite(presentation.world?.founding?.y) ||
+        presentation.world.founding.x < 0 || presentation.world.founding.x > presentation.world.width ||
+        presentation.world.founding.y < 0 || presentation.world.founding.y > presentation.world.height ||
         !Array.isArray(presentation.centers) || presentation.centers.length !== 12) {
       throw new Error("The optional Genesis presentation extension is malformed.");
     }
