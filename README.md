@@ -50,7 +50,7 @@ City does not absorb the simulation of every destination. The Underworks entranc
 
 ## City venues and stadiums
 
-The proposed [Singularity Stadium](docs/CITY_VENUES_AND_STADIUMS.md) begins as a City-owned destination contract with explicit spatial provenance and ownership boundaries; it is not yet a built or navigable stadium.
+The [Singularity Stadium](docs/CITY_VENUES_AND_STADIUMS.md) now has a City-owned synthetic spatial study: a 105 × 68 m pitch, site envelope, four entrances, approach routes, perimeter concourse, four seating sections and a visitor viewpoint. It is not surveyed or yet a navigable 3D venue; the Bunnies-gated cameo is presentation-only and does not affect match actors.
 
 ## Architecture
 
