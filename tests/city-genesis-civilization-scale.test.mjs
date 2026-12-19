@@ -58,8 +58,8 @@ test("the eight City chronology beats remain the shared timing source", () => {
   assert.deepEqual(chronology.growthStages.map(stage => stage.id), [
     "arrival", "first-footprint", "colony", "town", "city", "megacity", "gigacity", "singularity"
   ]);
-  assert.match(cinematic, /assets\\/data\\/regional-plan\\.v1\\.json/);
-  assert.match(landing, /assets\\/data\\/regional-plan\\.v1\\.json/);
+  assert.ok(cinematic.includes("assets/data/regional-plan.v1.json"));
+  assert.ok(landing.includes("assets/data/regional-plan.v1.json"));
 });
 
 test("the cinematic scale claim remains illustrative rather than a validated world simulation", () => {
