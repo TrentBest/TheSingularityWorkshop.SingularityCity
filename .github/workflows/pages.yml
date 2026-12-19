@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
         with:
           repository: TrentBest/TheSingularityWorkshop.Visualize
-          ref: development
+          ref: dbeb9239ac97f22b82751679505864eb8f318eb5
           path: _visualize
       - name: Verify Renderer-driven WebGPU lab
         run: |
@@ -41,7 +41,7 @@ jobs:
           test -s _visualize/samples/SoldierField/WebGpuRunner/renderer-policy.json
           git -C _visualize log -1 --format='Visualize WebGPU source: %H %s'
           node --test _visualize/samples/SoldierField/WebGpuRunner/renderer-policy.test.mjs
-          echo "Validated Renderer/FSM observer policy and representation-scaled dust detail from Visualize development."
+          echo "Validated Renderer/FSM observer policy and representation-scaled dust detail from Visualize dbeb9239ac97f22b82751679505864eb8f318eb5."
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -103,6 +103,7 @@ jobs:
           test -s assets/js/street-explorer.mjs
           test -s assets/js/city-experience.mjs
           test -s tests/city-experience-channels.test.mjs
+          test -s tests/city-visualize-source-pin.test.mjs
           test -s docs/CITY_EXPERIENCE_CHANNELS.md
           test -s assets/js/city-generator.mjs
           test -s assets/js/site-screening.mjs
@@ -264,6 +265,7 @@ jobs:
           node tests/mall-pavilion.test.mjs
           node --check assets/js/city-experience.mjs
           node tests/city-experience-channels.test.mjs
+          node --test tests/city-visualize-source-pin.test.mjs
           node tests/validate-catalog.mjs
           node tests/place-experience-contracts.test.mjs
           node tests/commerce-route-fixture.test.mjs
