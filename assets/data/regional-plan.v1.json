@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "planId": "singularity-city.regional-plan",
-  "revision": "concept-001",
+  "revision": "concept-002",
   "status": "proposed",
   "coordinateSpace": {
     "id": "singularity-city.regional-concept",
