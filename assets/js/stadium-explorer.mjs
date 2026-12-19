@@ -1,6 +1,13 @@
 const canvas=document.querySelector("#arena"),gl=canvas.getContext("webgl",{antialias:true,alpha:false});
 if(!gl)throw new Error("WebGL is unavailable for the stadium spatial study.");
 const $=id=>document.getElementById(id);
+const passport=window.WorkshopPassport;passport?.recordVisit("singularity-city");
+const journeyToggle=$("journeyToggle"),journeyPanel=$("journeyPanel"),journeySummary=$("journeySummary");
+function renderJourney(){const state=passport?.getSnapshot();if(!state){journeySummary.textContent="Local storage is unavailable; this visit will not be remembered.";return}const visited=Object.keys(state.visits||{});journeySummary.textContent=state.enabled?"Local memory active · "+visited.length+" Workshop experience"+(visited.length===1?"":"s")+" remembered.":"Local memory paused · this browser is not recording Workshop visits.";$("journeyPause").hidden=!state.enabled;$("journeyResume").hidden=state.enabled}
+journeyToggle?.addEventListener("click",()=>{const open=journeyPanel.hidden;journeyPanel.hidden=!open;journeyToggle.setAttribute("aria-expanded",String(open));renderJourney()});
+$("journeyPause")?.addEventListener("click",()=>{passport?.setEnabled(false,true);location.reload()});
+$("journeyResume")?.addEventListener("click",()=>{passport?.setEnabled(true,false);passport?.recordVisit("singularity-city");location.reload()});
+renderJourney();
 const vertexSource='attribute vec3 aPosition;attribute vec3 aColor;uniform mat4 uViewProjection;varying vec3 vColor;void main(){vColor=aColor;gl_Position=uViewProjection*vec4(aPosition,1.0);}';
 const fragmentSource='precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.0);}';
 function shader(type,source){const value=gl.createShader(type);gl.shaderSource(value,source);gl.compileShader(value);if(!gl.getShaderParameter(value,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(value));return value}
