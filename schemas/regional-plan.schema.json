@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/schemas/regional-plan.schema.json",
   "title": "Singularity City Regional Plan",
-  "description": "A versioned, explicitly schematic City-owned regional planning snapshot. This contract does not assert geographic authority or StoryBuilder canon.",
+  "description": "A versioned, explicitly schematic City-owned regional planning snapshot. Genesis presentation massing is an additive optional extension; this contract does not assert geographic authority or StoryBuilder canon.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -12,8 +12,7 @@
     "coordinateSpace",
     "provenance",
     "places",
-    "growthStages",
-    "genesisPresentation"
+    "growthStages"
   ],
   "properties": {
     "schemaVersion": {
