@@ -74,7 +74,7 @@ function buildWorld(data,progress=1){
 
     // Foundation and podium are established once. Each new floor is a module
     // stacked above the previous roof; existing lower floors never stretch.
-    box(m,buildingX,baseFloors*floorHeight/2,buildingZ,w,baseFloors*floorHeight,d,[.40,.51,.53]);
+    box(m,buildingX,.12,buildingZ,w+.24,.24,d+.24,[.40,.51,.53]);
     for(let floor=0;floor<visibleFloors;floor++){
       const floorY=floor*floorHeight;
       const floorColor=floor<baseFloors?color:[color[0]*.88,color[1]*.91,color[2]*.94];
