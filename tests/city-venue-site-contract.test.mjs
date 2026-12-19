@@ -13,7 +13,7 @@ test("Singularity Stadium is a clearly provisional City venue with explicit auth
   const place = catalog.places.find(item => item.id === venue.placeId);
   assert.ok(place, "venue must resolve to a stable City place identity");
   assert.equal(venue.cityId, catalog.city.id);
-  assert.equal(venue.status, "concept");
+  assert.equal(venue.status, "spatial-study");
   assert.equal(place.status, "concept");
   assert.equal(place.district, "Transit Nexus");
   const district = blueprint.districts.find(item => item.id === venue.districtId);
@@ -22,16 +22,34 @@ test("Singularity Stadium is a clearly provisional City venue with explicit auth
   assert.equal(venue.spatialBinding.units, blueprint.coordinateSpace.units);
   assert.ok(venue.spatialBinding.anchor.x >= 0 && venue.spatialBinding.anchor.x <= blueprint.coordinateSpace.width);
   assert.ok(venue.spatialBinding.anchor.y >= 0 && venue.spatialBinding.anchor.y <= blueprint.coordinateSpace.height);
-  assert.equal(venue.spatialBinding.provenance, "authored-concept");
-  assert.equal(venue.citySpatialScope.siteBoundary, "not-authored");
-  assert.deepEqual(venue.citySpatialScope.entrances, []);
-  assert.deepEqual(venue.citySpatialScope.circulationRoutes, []);
-  assert.deepEqual(venue.citySpatialScope.seatingSections, []);
-  assert.equal(venue.citySpatialScope.fieldGeometry, "not-authored");
+  assert.equal(venue.spatialBinding.provenance, "synthetic-fixture");
+  assert.equal(venue.citySpatialScope.siteBoundary, "synthetic-fixture");
+  assert.equal(venue.citySpatialScope.entrances.length, 4);
+  assert.equal(venue.citySpatialScope.circulationRoutes.length, 3);
+  assert.equal(venue.citySpatialScope.seatingSections.length, 4);
+  assert.equal(venue.citySpatialScope.fieldGeometry, "synthetic-fixture");
   assert.ok(venue.authority.city.includes("visitor access"));
   assert.ok(venue.authority.matchConsumer.includes("match lifecycle and persistent match state"));
   assert.ok(venue.authority.physics.some(item => item.includes("physical outcomes")));
   assert.ok(venue.authority.storyBuilder.includes("canon"));
-  assert.ok(venue.limitations.some(item => item.includes("not a surveyed site")));
-  assert.ok(venue.limitations.some(item => item.includes("No visitor navigation")));
+  assert.ok(venue.limitations.some(item => item.includes("not a surveyed parcel")));
+  assert.ok(venue.limitations.some(item => item.includes("No teams, players")));
+});
+
+
+test("Singularity Stadium spatial study closes its geometry and cameo boundaries", async () => {
+  const study = await readJson("data/venues/singularity-stadium.spatial-study.v1.json");
+  assert.equal(study.status, "synthetic-spatial-study");
+  assert.equal(study.spatialFrames.venue.frameId, "singularity-stadium-local-v1");
+  assert.equal(study.spatialFrames.city.frameId, "singularity-city-blueprint-local-v1");
+  assert.equal(study.spatialFrames.city.provenance, "synthetic-design-transform");
+  assert.equal(study.field.lengthMetres, 105);
+  assert.equal(study.field.widthMetres, 68);
+  assert.equal(study.seatingSections.length, 4);
+  assert.equal(study.entrances.length, 4);
+  assert.equal(study.rabbitCameo.experienceId, "singularity-bunnies");
+  assert.equal(study.rabbitCameo.actorReaction, "none");
+  assert.equal(study.rabbitCameo.collision, "none");
+  assert.equal(study.rabbitCameo.matchStateMutation, "none");
+  assert.ok(study.limitations.some(item => item.includes("not a surveyed parcel")));
 });
