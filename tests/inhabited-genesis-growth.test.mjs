@@ -21,5 +21,9 @@ test("inhabited Genesis adds upper floors above a stable two-floor podium", () =
   assert.match(world, /for\(let floor=0;floor<visibleFloors;floor\+\+\)/);
   assert.match(world, /floorY\+floorHeight\/2/);
   assert.match(world, /existing lower floors never stretch/i);
+  assert.match(world, /profile=buildingIndex%5/);
+  assert.match(world, /if\(profile===1/);
+  assert.match(world, /if\(terrace\)/);
+  assert.match(world, /if\(profile===3&&localProgress>\.72\)/);
   assert.match(world, /state\.buildings\.push/);
 });
