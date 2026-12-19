@@ -16,6 +16,7 @@ test("inhabited Genesis renders a landing craft and founding pad in the first-pe
 test("inhabited Genesis adds upper floors above a stable two-floor podium", () => {
   const world = scene.slice(scene.indexOf("function buildWorld("), scene.indexOf("\nfunction upload("));
   assert.match(world, /const floorHeight=\.92,baseFloors=Math\.min\(2,b\.floors\)/);
+  assert.match(world, /box\(m,buildingX,\.12,buildingZ,w\+\.24,\.24,d\+\.24/);
   assert.match(world, /const upperProgress=upperFloors\*localProgress/);
   assert.match(world, /for\(let floor=0;floor<visibleFloors;floor\+\+\)/);
   assert.match(world, /floorY\+floorHeight\/2/);
