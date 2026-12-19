@@ -21,6 +21,14 @@ test("Genesis is a compressed multi-century regional expansion, not a single ris
   assert.doesNotMatch(cinematic, /length: 1050/);
 });
 
+test("Genesis chronology captions are announced to assistive technology", async () => {
+  const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(home, /id="genesis-caption" role="status" aria-live="polite" aria-atomic="true"/);
+  assert.doesNotMatch(home, /id="genesis-caption"[^>]*aria-hidden="true"/);
+  assert.match(cinematic, /caption\.querySelector\("strong"\)\.textContent = beat\.title/);
+  assert.match(cinematic, /caption\.querySelector\("span"\)\.textContent = beat\.detail/);
+});
+
 test("the regional time-lapse develops twelve polycentric centers from the versioned City snapshot", () => {
   const centerIds = chronology.genesisPresentation.centers.map(center => center.id);
   assert.equal(centerIds.length, 12);
