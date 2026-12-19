@@ -9,12 +9,12 @@ const [cinematic, landing, chronology] = await Promise.all([
 ]);
 
 test("Genesis is a compressed multi-century regional expansion, not a single rising skyline", () => {
-  assert.match(cinematic, /const duration = 18000/);
+  assert.match(cinematic, /const duration = 42000/);
   assert.match(cinematic, /let CITY_WORLD = \{ width: 2600, height: 1500/);
   assert.match(cinematic, /cameraScale = baseScale \* \(2\.15 - 1\.15 \* ease\)/);
   assert.match(cinematic, /cameraX = CITY_WORLD\.founding\.x/);
   assert.match(cinematic, /cameraY = CITY_WORLD\.founding\.y/);
-  assert.match(cinematic, /300 YEARS LATER/);
+  assert.match(cinematic, /300 YEARS LATER/);\n  assert.match(cinematic, /function drawOrbitalInfrastructure/);\n  assert.match(cinematic, /function drawLivingSystems/);\n  assert.match(cinematic, /ORBITAL TRANSFER SPINES/);
   assert.match(cinematic, /FOUNDING YEAR/);
   assert.match(cinematic, /A CIVILIZATION STILL IN MOTION/);
   assert.doesNotMatch(cinematic, /arrivalPlate/);
@@ -34,8 +34,8 @@ test("the regional time-lapse develops twelve polycentric centers from the versi
   assert.equal(centerIds.length, 12);
   assert.equal(new Set(centerIds).size, 12);
   assert.equal(chronology.genesisPresentation.formsPerCenter, 520);
-  assert.equal(chronology.genesisPresentation.durationMs, 18000);
-  assert.equal(chronology.genesisPresentation.yearSpan, 300);
+  assert.equal(chronology.genesisPresentation.durationMs, 42000);
+  assert.equal(chronology.genesisPresentation.yearSpan, 300);\n  assert.match(chronology.growthStages.find(stage => stage.id === "singularity").spatialChange, /wildlife corridors/);
   assert.equal(chronology.genesisPresentation.world.width, 2600);
   assert.equal(chronology.genesisPresentation.world.height, 1500);
   assert.ok(chronology.genesisPresentation.centers.every(center =>
@@ -50,7 +50,7 @@ test("the regional time-lapse develops twelve polycentric centers from the versi
 });
 
 test("the colony ship lands first, holds at the founding pad, then departs as the city expands", () => {
-  assert.match(landing, /const duration = 18000/);
+  assert.match(landing, /const duration = 42000/);
   assert.match(landing, /FOUNDING SITE  \/  YEAR ZERO/);
   assert.match(landing, /landingEnd/);
   assert.match(landing, /departureStart/);
