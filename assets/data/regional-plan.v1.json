@@ -188,7 +188,7 @@
       "captionTitle": "THE ARRIVAL",
       "progress": 0,
       "classification": "illustrative",
-      "spatialChange": "A colony ship descends, touches down on the marked founding pad, and settles before the first habitat modules are built."
+      "spatialChange": "A colony ship descends through the atmosphere and lands on the founding pad; the camera holds on the arrival before history accelerates."
     },
     {
       "id": "first-footprint",
@@ -196,7 +196,7 @@
       "captionTitle": "THE FIRST FOOTPRINT",
       "progress": 0.12,
       "classification": "illustrative",
-      "spatialChange": "The landed ship anchors a receiving field while temporary habitats and shared life-support systems take shape."
+      "spatialChange": "The ship becomes the first landmark as receiving habitats, water, power, food production and a deliberate street framework establish the colony."
     },
     {
       "id": "colony",
@@ -204,7 +204,7 @@
       "captionTitle": "THE COLONY",
       "progress": 0.25,
       "classification": "illustrative",
-      "spatialChange": "Fixed-footprint habitats, workshops and food systems expand upward as new floors are added above established roofs."
+      "spatialChange": "A working colony grows from fixed-footprint homes, workshops, greenhouses and service networks; people and the first local wildlife corridors become visible."
     },
     {
       "id": "town",
@@ -212,7 +212,7 @@
       "captionTitle": "THE TOWN",
       "progress": 0.4,
       "classification": "illustrative",
-      "spatialChange": "A market, civic square, bridges and streets bind a growing community."
+      "spatialChange": "A town forms around a market, civic square, bridges and connected streets, with public spaces and utilities extending before density."
     },
     {
       "id": "city",
@@ -220,7 +220,7 @@
       "captionTitle": "THE CITY",
       "progress": 0.55,
       "classification": "illustrative",
-      "spatialChange": "Distinct civic districts, vertical arcologies, transit decks and public landscapes connect into a layered city."
+      "spatialChange": "A planned city emerges in distinct districts: civic institutions, research, industry, housing, transit, parks and layered public infrastructure."
     },
     {
       "id": "megacity",
@@ -228,7 +228,7 @@
       "captionTitle": "THE MEGACITY",
       "progress": 0.7,
       "classification": "illustrative",
-      "spatialChange": "Multiple urban centers grow through stepped towers, cantilevered landmarks and high-capacity movement corridors."
+      "spatialChange": "Multiple urban centers expand along high-capacity transit and freight corridors; vertical districts and large civic landmarks rise without erasing the watershed."
     },
     {
       "id": "gigacity",
@@ -236,7 +236,7 @@
       "captionTitle": "THE GIGACITY",
       "progress": 0.84,
       "classification": "illustrative",
-      "spatialChange": "A constellation of cities, inhabited megastructures, skybridges and living landscapes connects."
+      "spatialChange": "A constellation of megacities becomes a connected gigacity, with inhabited megastructures, skybridges, regional mobility and conceptual orbital transfer towers."
     },
     {
       "id": "singularity",
@@ -244,12 +244,12 @@
       "captionTitle": "SINGULARITY CITY",
       "progress": 0.95,
       "classification": "illustrative",
-      "spatialChange": "A civilization-scale world of differentiated habitats and infrastructure remains in motion, still becoming."
+      "spatialChange": "Singularity City reveals a civilization-scale network of differentiated urban centers, moving citizens, living landscapes, wildlife corridors and space-elevator concepts."
     }
   ],
   "genesisPresentation": {
     "classification": "authored-presentation-massing",
-    "durationMs": 18000,
+    "durationMs": 42000,
     "yearSpan": 300,
     "world": {
       "width": 2600,
