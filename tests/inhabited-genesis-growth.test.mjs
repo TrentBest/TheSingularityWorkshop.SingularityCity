@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const scene = await readFile(new URL("../assets/js/street-explorer.mjs", import.meta.url), "utf8");
+
+test("inhabited Genesis renders a landing craft and founding pad in the first-person world", () => {
+  const world = scene.slice(scene.indexOf("function buildWorld("), scene.indexOf("\nfunction upload("));
+  assert.match(world, /founding pad and arrival craft belong to the inhabited scene/i);
+  assert.match(world, /const padX=-6\.5,padZ=-5\.5/);
+  assert.match(world, /const altitude=progress<\.18/);
+  assert.match(world, /box\(m,padX,hullY,padZ,2\.5,\.72,4\.6/);
+  assert.match(world, /progress<\.48/);
+});
+
+test("inhabited Genesis adds upper floors above a stable two-floor podium", () => {
+  const world = scene.slice(scene.indexOf("function buildWorld("), scene.indexOf("\nfunction upload("));
+  assert.match(world, /const floorHeight=\.92,baseFloors=Math\.min\(2,b\.floors\)/);
+  assert.match(world, /const upperProgress=upperFloors\*localProgress/);
+  assert.match(world, /for\(let floor=0;floor<visibleFloors;floor\+\+\)/);
+  assert.match(world, /floorY\+floorHeight\/2/);
+  assert.match(world, /existing lower floors never stretch/i);
+  assert.match(world, /state\.buildings\.push/);
+});
