@@ -352,7 +352,7 @@ jobs:
           test -f _site/.nojekyll
           test ! -d _site/.github
           test ! -d _site/tests
-      - name: Validate inhabited Genesis, flying taxi and destination map
+      - name: Validate inhabited Genesis, flying taxi and civilization-scale Genesis
         run: |
           node --check assets/js/street-explorer.mjs
           node --check assets/js/taxi-experience.mjs
@@ -403,7 +403,7 @@ jobs:
                   "doesNotOwn": ["physical terrain generation and evolution", "rendering and visualization backends", "StoryBuilder narrative canon", "destination Experience runtime state"]
               },
               "beats": [
-                  {"order": 1, "name": "Colony ship arrival and eight-era founding chronology", "classification": "illustrative", "asset": "index.html#genesis and docs/GENESIS_AND_MANIFESTATION.md"},
+                  {"order": 1, "name": "18-second colony-ship landing and civilization-scale regional time-lapse", "classification": "illustrative", "asset": "index.html#genesis and docs/GENESIS_AND_MANIFESTATION.md"},
                   {"order": 2, "name": "Regional master plan: City, Megacity, Gigacity and Singularity City", "classification": "illustrative", "asset": "regional-plan.html"},
                   {"order": 3, "name": "One district, shared identity across manifestations", "classification": "implemented", "asset": "district.html?district=workshop, street.html?district=workshop and isometric.html?district=workshop"},
                   {"order": 4, "name": "Living spatial index and civic systems", "classification": "implemented", "asset": "index.html#systems"},
@@ -413,7 +413,7 @@ jobs:
               ],
               "proof": [
                   {"claim": "Pages artifact assembled and CiAi repository/progress contracts passed", "classification": "verified", "url": record["runUrl"]},
-                  {"claim": "Colony-ship landing, founding settlement overlays and eight-era captions", "classification": "illustrative", "url": "docs/GENESIS_AND_MANIFESTATION.md"},
+                  {"claim": "18-second colony-ship landing, camera pullback, twelve urban centers, 6,240 deterministic presentation forms and eight-era captions", "classification": "illustrative", "url": "docs/GENESIS_AND_MANIFESTATION.md"},
                   {"claim": "Civilization-scale regional concept map with polycentric centers, habitat corridors, transit hierarchy and future orbital gateway", "classification": "illustrative", "url": "docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md"},
                   {"claim": "Two connected synthetic district models with validated parcel, building, room, place, entrance, mobility, transit, utility and civic-service relationships, consumed by the district, first-person, isometric and nested building views through one catalog", "classification": "implemented", "url": "docs/WORKSHOP_CAMPUS_VERTICAL_SLICE.md"}
               ],
