@@ -260,7 +260,7 @@
           "const": "authored-presentation-massing"
         },
         "durationMs": {
-          "const": 18000
+          "const": 42000
         },
         "yearSpan": {
           "const": 300
