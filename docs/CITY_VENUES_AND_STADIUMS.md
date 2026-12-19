@@ -8,9 +8,9 @@ A venue can host independently owned Experiences. City must not absorb their sim
 
 ## First proposed destination: Singularity Stadium
 
-[Singularity Stadium](../data/venues/singularity-stadium.proposal.json) is registered as a **concept** in the Transit Nexus area of the current synthetic City blueprint. Its proposed anchor is (460, 365) in frame singularity-city-blueprint-local-v1, measured in map units. This is a planning marker only: Transit Nexus is currently blueprint-only, and the anchor is neither a surveyed location nor an approved parcel.
+[Singularity Stadium](../data/venues/singularity-stadium.proposal.json) is now an authored **synthetic spatial study** in the Transit Nexus area of the City blueprint. The design anchor remains (460, 365) in frame singularity-city-blueprint-local-v1. A venue-local metre frame defines a 105 × 68 m pitch, a perimeter site envelope, four entrances, two approach routes, a continuous concourse, four seating sections, and a west-grandstand visitor viewpoint. The venue-local to City-map transform is explicitly synthetic (0.3 map units per metre); it is not geospatial or surveyed.
 
-The venue-site contract deliberately records what is not yet present. There is no authored site boundary, entrance, concourse, accessible route, seating section, seat, sightline, pitch geometry or capacity. No stadium route or visitor journey is represented as implemented.
+The detailed geometry is in [singularity-stadium.spatial-study.v1.json](../data/venues/singularity-stadium.spatial-study.v1.json), with its contract in [stadium-spatial-study.schema.json](../schemas/stadium-spatial-study.schema.json). It is a spatial design fixture, not a constructed or navigable stadium, and it makes no seat-count or venue-capacity claim.
 
 ## Authority boundaries
 
@@ -39,9 +39,9 @@ The sequence is a design target, not a current runtime capability.
 
 ## Implementation sequence
 
-1. Confirm the site placement and connect it to a City district, parcel and approach route.
-2. Author the venue envelope, entrances and circulation with stable City identities.
-3. Add seating sections, seat identities, sightlines and access zones.
+1. Validate the synthetic spatial study against the City district model and refine the site placement/approach route.
+2. Manifest the authored venue envelope, entrances and circulation with stable City identities.
+3. Add seat-level identities, sightline validation and access-zone enforcement.
 4. Establish an explicit City-to-Physics spatial transform before physical geometry is shared.
 5. Define a host-mediated seat-occupancy event that requests a match session without owning match state.
 6. Prove that leaving/re-entering a seat or changing viewpoint does not restart a persistent match.
@@ -49,4 +49,4 @@ The sequence is a design target, not a current runtime capability.
 
 ## Evidence status
 
-The JSON Schema and proposal fixture are validated by the Pages test suite. They prove only that the City concept has stable identity, explicit frame/provenance, and non-overlapping domain ownership. They do not prove a stadium build, route, simulation, match integration, native 3D scene or deployment.
+The venue-site and stadium-spatial-study fixtures are validated by the Pages test suite. They prove stable City identity, explicit local/City coordinate frames, a synthetic spatial layout, and non-overlapping domain ownership. They do not prove a surveyed site, seat count, navigable 3D scene, match simulation, native host integration or deployment.
