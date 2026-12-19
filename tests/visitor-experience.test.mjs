@@ -14,7 +14,7 @@ test("interactive atlas exposes every blueprint district as a direct entry",asyn
 });
 test("civic district explorer is bound to authored parcel and building identities",async()=>{
  const model=await json("data/districts/civic-quarter.json"),explorer=await read("assets/js/district-explorer.mjs");
- assert.equal(model.buildings.length,3);assert.equal(model.parcels.filter(p=>p.buildingIds.length).length,3);
+ assert.equal(model.buildings.length,5);assert.equal(model.parcels.filter(p=>p.buildingIds.length).length,5);
  assert.ok(explorer.includes("buildingId"));assert.ok(explorer.includes("building.html?district="));assert.ok(explorer.includes("record.modelPath"));assert.ok(explorer.includes("transformSpatialPoint"));assert.ok(explorer.includes("districtTransform.sourceFrame.id"));
  for(const building of model.buildings)assert.ok(building.rooms.length>0);
 });
