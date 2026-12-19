@@ -50,7 +50,7 @@ City does not absorb the simulation of every destination. The Underworks entranc
 
 ## City venues and stadiums
 
-The [Singularity Stadium](docs/CITY_VENUES_AND_STADIUMS.md) now has a City-owned synthetic spatial study: a 105 × 68 m pitch, site envelope, four entrances, approach routes, perimeter concourse, four seating sections and a visitor viewpoint. It is not surveyed or yet a navigable 3D venue; the Bunnies-gated cameo is presentation-only and does not affect match actors.
+The [Singularity Stadium](docs/CITY_VENUES_AND_STADIUMS.md) now has a City-owned synthetic spatial study: a 105 × 68 m pitch, site envelope, four entrances, approach routes, perimeter concourse, four seating sections and a visitor viewpoint. The first-person synthetic WebGL scene is now linked from City navigation; two small rabbits appear only for visitors with a local Bunnies passport stamp and remain invisible to match actors.
 
 ## Architecture
 
