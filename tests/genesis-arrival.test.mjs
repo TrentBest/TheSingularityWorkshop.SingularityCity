@@ -66,6 +66,6 @@ test("growth and platform claims retain their evidence boundaries",()=>{
 
 test("inhabited Genesis reveals the selected district inside the walkable world",()=>{
  assert.ok(html.includes('href="street.html?genesis=1"'));assert.ok(html.includes("class=\"genesis-inhabit\""));assert.match(streetHtml,/id="genesis-controls"/);assert.match(streetHtml,/id="genesis-progress"/);assert.match(streetHtml,/id="genesis-stage"/);
- assert.match(street,/GENESIS_DURATION=60000/);assert.match(street,/function buildWorld\(data,progress=1\)/);assert.match(street,/genesisStarted=performance\.now\(\)/);assert.match(street,/function updateGenesis\(progress\)/);assert.match(street,/function setupGenesis\(\)/);assert.match(street,/progress<\.42\+buildingIndex\*\.2/);
+ assert.match(street,/GENESIS_DURATION=60000/);assert.match(street,/function buildWorld\(data,progress=1\)/);assert.match(street,/genesisStarted=performance\.now\(\)/);assert.match(street,/function updateGenesis\(progress\)/);assert.match(street,/function setupGenesis\(\)/);assert.match(street,/const revealStart=\.49\+buildingIndex\*\.045/);assert.match(street,/const localProgress=Math\.max\(0,Math\.min\(1,\(progress-revealStart\)\/\.36\)\)/);assert.match(street,/baseFloors=Math\.min\(2,b\.floors\)/);
  assert.match(inhabited,/presentation clock/);
 });
