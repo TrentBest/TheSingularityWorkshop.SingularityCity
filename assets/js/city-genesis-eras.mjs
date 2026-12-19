@@ -81,76 +81,90 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     const scale = 0.72 + ease * 0.38;
     const width = w * 0.105 * scale;
     const height = h * 0.075 * scale;
-    ctx.save();
-    ctx.globalAlpha = visible;
+    context.save();
+    context.globalAlpha = visible;
     // Landing beacon and pad become permanent spatial references.
-    ctx.strokeStyle = "rgba(236,211,157,.68)";
-    ctx.lineWidth = Math.max(1.5, w * 0.0018);
-    ctx.setLineDash([8, 9]);
-    ctx.beginPath();
-    ctx.ellipse(w * 0.54, h * 0.69, w * 0.105, h * 0.022, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(238,189,115,.1)";
-    ctx.beginPath();
-    ctx.ellipse(w * 0.54, h * 0.69, w * 0.105, h * 0.022, 0, 0, Math.PI * 2);
-    ctx.fill();
+    context.strokeStyle = "rgba(236,211,157,.68)";
+    context.lineWidth = Math.max(1.5, w * 0.0018);
+    context.setLineDash([8, 9]);
+    context.beginPath();
+    context.ellipse(w * 0.54, h * 0.69, w * 0.105, h * 0.022, 0, 0, Math.PI * 2);
+    context.stroke();
+    context.setLineDash([]);
+    context.fillStyle = "rgba(238,189,115,.1)";
+    context.beginPath();
+    context.ellipse(w * 0.54, h * 0.69, w * 0.105, h * 0.022, 0, 0, Math.PI * 2);
+    context.fill();
+    // Dust and contact shimmer make touchdown legible instead of implying a fly-by.
+    const touchdown = Math.max(0, Math.min(1, (progress - 0.145) / 0.045));
+    if (touchdown > 0) {
+      context.globalAlpha *= touchdown;
+      context.strokeStyle = "rgba(255,218,157,.62)";
+      context.lineWidth = Math.max(1, w * .0012);
+      for (let ring = 0; ring < 3; ring++) {
+        const radius = w * (.018 + ring * .018 + ((now * .000035) % .018));
+        context.beginPath();
+        context.ellipse(x, h * .695, radius, radius * .16, 0, 0, Math.PI * 2);
+        context.stroke();
+      }
+      context.globalAlpha = visible;
+    }
     // Descent plume, tapering as the craft settles.
-    const plume = ctx.createLinearGradient(x, y + height * .35, x, h * .69);
+    const plume = context.createLinearGradient(x, y + height * .35, x, h * .69);
     plume.addColorStop(0, "rgba(255,232,177,.72)");
     plume.addColorStop(0.35, "rgba(255,191,105,.32)");
     plume.addColorStop(1, "rgba(255,191,105,0)");
-    ctx.fillStyle = plume;
-    ctx.beginPath();
-    ctx.moveTo(x - width * .17, y + height * .28);
-    ctx.lineTo(x + width * .17, y + height * .28);
-    ctx.lineTo(x + width * .34, h * .69);
-    ctx.lineTo(x - width * .34, h * .69);
-    ctx.closePath();
-    ctx.fill();
-    // Hull, cockpit, side pods and landing legs.
-    ctx.fillStyle = "#b8c5bd";
-    ctx.strokeStyle = "#f0d8aa";
-    ctx.lineWidth = Math.max(1, w * .0014);
-    ctx.beginPath();
-    ctx.moveTo(x, y - height * .55);
-    ctx.lineTo(x + width * .17, y - height * .08);
-    ctx.lineTo(x + width * .5, y + height * .12);
-    ctx.lineTo(x + width * .43, y + height * .34);
-    ctx.lineTo(x - width * .43, y + height * .34);
-    ctx.lineTo(x - width * .5, y + height * .12);
-    ctx.lineTo(x - width * .17, y - height * .08);
-    ctx.closePath();
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#355c68";
-    ctx.beginPath();
-    ctx.ellipse(x, y - height * .13, width * .105, height * .13, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#d9c08e";
-    ctx.beginPath();
+    context.fillStyle = plume;
+    context.beginPath();
+    context.moveTo(x - width * .17, y + height * .28);
+    context.lineTo(x + width * .17, y + height * .28);
+    context.lineTo(x + width * .34, h * .69);
+    context.lineTo(x - width * .34, h * .69);
+    context.closePath();
+    context.fill();
+    // Hull, cockpit, side pods and landing legs; the gear visibly reaches the pad.
+    context.fillStyle = "#b8c5bd";
+    context.strokeStyle = "#f0d8aa";
+    context.lineWidth = Math.max(1, w * .0014);
+    context.beginPath();
+    context.moveTo(x, y - height * .55);
+    context.lineTo(x + width * .17, y - height * .08);
+    context.lineTo(x + width * .5, y + height * .12);
+    context.lineTo(x + width * .43, y + height * .34);
+    context.lineTo(x - width * .43, y + height * .34);
+    context.lineTo(x - width * .5, y + height * .12);
+    context.lineTo(x - width * .17, y - height * .08);
+    context.closePath();
+    context.fill(); context.stroke();
+    context.fillStyle = "#355c68";
+    context.beginPath();
+    context.ellipse(x, y - height * .13, width * .105, height * .13, 0, 0, Math.PI * 2);
+    context.fill();
+    context.strokeStyle = "#d9c08e";
+    context.beginPath();
     for (const side of [-1, 1]) {
-      ctx.moveTo(x + side * width * .29, y + height * .23);
-      ctx.lineTo(x + side * width * .37, y + height * .57);
-      ctx.lineTo(x + side * width * .25, y + height * .57);
+      context.moveTo(x + side * width * .29, y + height * .23);
+      context.lineTo(x + side * width * .37, y + height * .57);
+      context.lineTo(x + side * width * .25, y + height * .57);
     }
-    ctx.stroke();
-    ctx.fillStyle = "#ffe2a6";
-    ctx.shadowColor = "#ffc36d";
-    ctx.shadowBlur = 16;
+    context.stroke();
+    context.fillStyle = "#ffe2a6";
+    context.shadowColor = "#ffc36d";
+    context.shadowBlur = 16;
     for (const side of [-1, 1]) {
-      ctx.beginPath();
-      ctx.arc(x + side * width * .29, y + height * .36, Math.max(2, width * .025), 0, Math.PI * 2);
-      ctx.fill();
+      context.beginPath();
+      context.arc(x + side * width * .29, y + height * .36, Math.max(2, width * .025), 0, Math.PI * 2);
+      context.fill();
     }
-    ctx.shadowBlur = 0;
+    context.shadowBlur = 0;
     if (parked > 0) {
-      ctx.globalAlpha *= parked;
-      ctx.fillStyle = "rgba(246,209,142,.72)";
-      ctx.font = `10px 'DM Mono', monospace`;
-      ctx.textAlign = "center";
-      ctx.fillText("FOUNDING LANDING SITE", w * .54, h * .735);
+      context.globalAlpha *= parked;
+      context.fillStyle = "rgba(246,209,142,.72)";
+      context.font = `10px 'DM Mono', monospace`;
+      context.textAlign = "center";
+      context.fillText("FOUNDING LANDING SITE", w * .54, h * .735);
     }
-    ctx.restore();
+    context.restore();
   }
   function drawHouse(item, w, h, progress, now) {
     const reveal = Math.max(0, Math.min(1, (progress - item.phase) / .055));
@@ -159,23 +173,68 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     const x = w * (.5 + item.x * scale * .49);
     const ground = h * (.47 + item.depth * .4);
     const width = Math.max(3, w * item.width * scale);
-    const height = h * item.height * scale * reveal;
-    const y = ground - height;
+    const baseHeight = h * item.height * scale * .38;
+    const floorHeight = Math.max(2, h * item.height * scale * .155);
+    const baseTop = ground - baseHeight;
+    const upperProgress = Math.max(0, Math.min(4, (reveal - .12) / .19));
     context.save();
     context.globalAlpha = Math.min(1, reveal * 1.3) * Math.max(0, 1 - (progress - .43) * 1.8);
-    context.fillStyle = item.roof > .5 ? "#8b6548" : "#a77b55";
-    context.fillRect(x - width/2, y, width, height);
-    context.fillStyle = "#c18c5c";
+    // The founding structure and its windows are fixed. New habitat modules are
+    // added above the existing roof; nothing slides up through the ground.
+    context.fillStyle = item.roof > .5 ? "#173b50" : "#244b5d";
+    context.fillRect(x - width / 2, baseTop, width, baseHeight);
+    context.fillStyle = "#6c9ba0";
+    context.fillRect(x - width * .53, baseTop, width * 1.06, Math.max(1.5, h * .002));
+    context.fillStyle = "rgba(119,235,224,.88)";
+    for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) {
+      const wx = x - width * .34 + col * width * .31;
+      const wy = ground - baseHeight * .72 + row * baseHeight * .34;
+      context.fillRect(wx, wy, Math.max(1, width * .105), Math.max(1, h * .0032));
+    }
+    context.strokeStyle = "rgba(109,225,225,.58)";
+    context.lineWidth = Math.max(1, width * .025);
     context.beginPath();
-    context.moveTo(x - width*.62, y + 1);
-    context.lineTo(x, y - width*.34);
-    context.lineTo(x + width*.62, y + 1);
+    context.moveTo(x - width * .42, baseTop);
+    context.lineTo(x - width * .42, ground);
+    context.moveTo(x + width * .42, baseTop);
+    context.lineTo(x + width * .42, ground);
+    context.stroke();
+    const floors = Math.floor(upperProgress);
+    const partial = upperProgress - floors;
+    for (let floor = 0; floor < 4; floor++) {
+      const amount = floor < floors ? 1 : floor === floors ? partial : 0;
+      if (amount <= 0) continue;
+      const floorTop = baseTop - (floor + 1) * floorHeight;
+      const builtHeight = floorHeight * amount;
+      const inset = floor % 2 ? .08 : 0;
+      const left = x - width * (.5 - inset);
+      const moduleWidth = width * (1 - inset * 2);
+      context.fillStyle = floor % 2 ? "#315f70" : "#285367";
+      context.fillRect(left, floorTop + floorHeight - builtHeight, moduleWidth, builtHeight);
+      context.fillStyle = "rgba(143,245,231,.82)";
+      for (let col = 0; col < 3; col++) {
+        const windowY = floorTop + floorHeight * .27;
+        context.fillRect(left + moduleWidth * (.16 + col * .3), windowY, Math.max(1, moduleWidth * .1), Math.max(1, floorHeight * .28 * amount));
+      }
+      context.strokeStyle = "rgba(128,225,222,.8)";
+      context.lineWidth = Math.max(1, width * .018);
+      context.strokeRect(left, floorTop + floorHeight - builtHeight, moduleWidth, builtHeight);
+    }
+    const roofY = baseTop - Math.min(4, upperProgress) * floorHeight;
+    context.fillStyle = "#a5d8cf";
+    context.beginPath();
+    context.moveTo(x - width * .62, roofY);
+    context.lineTo(x - width * .34, roofY - floorHeight * .22);
+    context.lineTo(x + width * .42, roofY - floorHeight * .22);
+    context.lineTo(x + width * .62, roofY);
     context.closePath();
     context.fill();
-    context.fillStyle = "rgba(255,220,151,.88)";
-    for (let row = 0; row < 2; row++) for (let col = 0; col < 2; col++) {
-      context.fillRect(x - width*.28 + col*width*.36, ground - height*.68 + row*height*.31, Math.max(1,width*.12), Math.max(1,h*.0028));
-    }
+    // A small animated roof beacon gives each habitat a distinct sci-fi silhouette.
+    context.fillStyle = "#ffe3a0";
+    context.shadowColor = "#71eee1";
+    context.shadowBlur = 8;
+    context.fillRect(x - width * .035, roofY - floorHeight * .38, Math.max(1.5, width * .07), Math.max(2, floorHeight * .2));
+    context.shadowBlur = 0;
     context.restore();
   }
   function drawFactory(item, w, h, progress, now) {
@@ -185,28 +244,52 @@ if (section && base && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     const x = w * (.5 + item.x * scale * .48);
     const ground = h * (.47 + item.depth * .4);
     const width = Math.max(4, w * item.width * scale);
-    const height = h * item.height * scale * reveal;
-    const y = ground - height;
+    const baseHeight = h * item.height * scale * .52;
+    const floorHeight = Math.max(2, h * item.height * scale * .16);
+    const baseTop = ground - baseHeight;
+    const upperProgress = Math.max(0, Math.min(3, (reveal - .18) / .25));
     context.save();
     context.globalAlpha = reveal * Math.max(0, 1 - (progress - .67) * 2.1);
-    context.fillStyle = "#59636a";
-    context.fillRect(x - width/2, y, width, height);
-    context.fillStyle = "#89918d";
-    context.fillRect(x - width/2, y, width, Math.max(2,h*.004));
+    // The industrial shell is anchored to its original foundation. Production
+    // bays and service decks are craned onto the roof in successive modules.
+    context.fillStyle = "#263f4b";
+    context.fillRect(x - width / 2, baseTop, width, baseHeight);
+    context.fillStyle = "#6d9297";
+    context.fillRect(x - width / 2, baseTop, width, Math.max(2, h * .004));
+    context.fillStyle = "rgba(255,197,113,.8)";
+    for (let col = 0; col < 4; col++) {
+      context.fillRect(x - width * .36 + col * width * .23, ground - baseHeight * .62, Math.max(1, width * .09), Math.max(1, h * .004));
+    }
+    const floors = Math.floor(upperProgress);
+    const partial = upperProgress - floors;
+    for (let floor = 0; floor < 3; floor++) {
+      const amount = floor < floors ? 1 : floor === floors ? partial : 0;
+      if (!amount) continue;
+      const floorTop = baseTop - (floor + 1) * floorHeight;
+      const builtHeight = floorHeight * amount;
+      context.fillStyle = floor % 2 ? "#536d76" : "#405b68";
+      context.fillRect(x - width * .46, floorTop + floorHeight - builtHeight, width * .92, builtHeight);
+      context.fillStyle = "rgba(255,190,111,.82)";
+      for (let col = 0; col < 4; col++) context.fillRect(x - width * .35 + col * width * .22, floorTop + floorHeight * .28, Math.max(1, width * .07), Math.max(1, floorHeight * .25 * amount));
+    }
+    const roofY = baseTop - Math.min(3, upperProgress) * floorHeight;
+    context.fillStyle = "#a5b9b5";
+    context.fillRect(x - width * .52, roofY - h * .003, width * 1.04, h * .004);
     if (item.chimney) {
-      const chimneyX = x + width*.25;
+      const chimneyX = x + width * .25;
       context.fillStyle = "#39464d";
-      context.fillRect(chimneyX, y - height*.42, Math.max(2,width*.12), height*.42);
+      context.fillRect(chimneyX, roofY - floorHeight * .65, Math.max(2, width * .12), floorHeight * .65);
       context.fillStyle = "rgba(190,198,190,.18)";
-      for (let puff=0; puff<3; puff++) {
-        const drift = (now*.008 + puff*13 + item.x*100) % 24;
+      for (let puff = 0; puff < 3; puff++) {
+        const drift = (now * .008 + puff * 13 + item.x * 100) % 24;
         context.beginPath();
-        context.arc(chimneyX + drift, y - height*.48 - puff*5, Math.max(2,width*.12-puff), 0, Math.PI*2);
+        context.arc(chimneyX + drift, roofY - floorHeight * .72 - puff * 5, Math.max(2, width * .12 - puff), 0, Math.PI * 2);
         context.fill();
       }
     }
-    context.fillStyle = "rgba(255,197,113,.75)";
-    for (let col=0; col<3; col++) context.fillRect(x-width*.34+col*width*.3, y+height*.35, Math.max(1,width*.08), Math.max(1,h*.003));
+    context.strokeStyle = "rgba(113,225,224,.72)";
+    context.lineWidth = Math.max(1, width * .018);
+    context.strokeRect(x - width * .46, baseTop - Math.min(3, upperProgress) * floorHeight, width * .92, baseHeight + Math.min(3, upperProgress) * floorHeight);
     context.restore();
   }
   function drawCranes(w,h,progress,now) {
