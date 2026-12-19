@@ -12,40 +12,62 @@ const doc=await readFile(new URL("../docs/GENESIS_AND_MANIFESTATION.md",import.m
 const workflow=await readFile(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
 const pagesDoc=await readFile(new URL("../docs/PAGES_EXPERIENCE.md",import.meta.url),"utf8");
 const inhabited=await readFile(new URL("../docs/INHABITED_GENESIS_AND_PHYSICS_HANDOFF.md",import.meta.url),"utf8");
-test("City opens with a silent nature-to-city genesis sequence and a real mode choice",()=>{
- assert.match(html,/id="genesis-world"/);assert.match(html,/id="replay-genesis"/);assert.match(html,/id="manifestation-choice"/);assert.match(html,/city-genesis\.mjs/);
- assert.match(html,/street\.html/);assert.match(html,/isometric\.html/);assert.match(html,/MASSIVE_WORLD_SIMULATION_ARCHITECTURE\.md/);assert.match(html,/THE TECHNOLOGY/);
- assert.match(html,/id="genesis-caption"/);assert.match(genesis,/storyBeats/);assert.match(genesis,/THE ARRIVAL/);assert.match(genesis,/THE COLONY/);assert.match(genesis,/THE TOWN/);assert.match(genesis,/THE MEGACITY/);assert.match(genesis,/THE GIGACITY/);assert.match(genesis,/SINGULARITY CITY/);assert.match(genesis,/updateStoryBeat/);
- assert.match(genesis,/drawCloudLayers/);assert.match(genesis,/drawForestCanopy/);assert.match(genesis,/cameraPush/);
- assert.match(genesis,/singularity-city-arrival\.svg/);assert.match(genesis,/drawArrivalPlate/);assert.match(genesis,/ctx\.drawImage\(arrivalPlate/);
- assert.match(genesis,/drawNature/);assert.match(genesis,/drawCity/);assert.match(genesis,/duration\s*=\s*42000/);
- assert.match(genesis,/length: 1050/);assert.match(genesis,/drawSkylineAtmosphere/);assert.match(genesis,/drawInfrastructure/);
- assert.match(genesis,/drawRiver/);assert.match(genesis,/prefers-reduced-motion/);assert.match(genesis,/const floorHeight/);assert.match(genesis,/const foundationFloors/);assert.match(genesis,/const visibleFloors/);assert.match(genesis,/profile: Math\.floor/);assert.match(genesis,/lower floors and their window coordinates never move/);
- assert.match(html,/city-genesis-eras\.mjs/);assert.match(eras,/prefers-reduced-motion/);assert.match(eras,/drawShip/);assert.match(eras,/drawHouse/);assert.match(eras,/drawFactory/);assert.match(eras,/context\.save\(\)/);assert.match(eras,/const baseHeight/);assert.match(eras,/const floorHeight/);assert.match(eras,/upperProgress/);assert.match(eras,/FOUNDING LANDING SITE/);assert.match(eras,/drawCranes/);assert.match(eras,/length: 64/);assert.match(eras,/length: 34/);assert.match(genesis,/showFinalCity/);assert.match(genesis,/replayGenesis/);assert.match(genesis,/replay\.addEventListener\("click", replayGenesis\)/);
+test("City opens with an 18-second ship landing and civilization-scale regional reveal", () => {
+  assert.match(html, /id="genesis-world"/);
+  assert.match(html, /id="replay-genesis"/);
+  assert.match(html, /id="manifestation-choice"/);
+  assert.match(html, /city-genesis\.mjs/);
+  assert.match(html, /city-genesis-eras\.mjs/);
+  assert.match(html, /300 illustrative years/);
+  assert.match(genesis, /const duration = 18000/);
+  assert.match(genesis, /const CITY_WORLD = \{ width: 2600, height: 1500/);
+  assert.match(genesis, /const CITY_CENTERS = \[/);
+  assert.match(genesis, /const CITY_BUILDINGS = CITY_CENTERS\.flatMap/);
+  assert.match(genesis, /length: 520/);
+  assert.match(genesis, /cameraScale = baseScale \* \(2\.15 - 1\.15 \* ease\)/);
+  assert.match(genesis, /300 YEARS LATER/);
+  assert.match(genesis, /FOUNDING YEAR/);
+  assert.doesNotMatch(genesis, /arrivalPlate/);
+  assert.doesNotMatch(genesis, /length: 1050/);
+  assert.match(genesis, /drawNature/);
+  assert.match(genesis, /drawCity/);
+  assert.match(genesis, /prefers-reduced-motion/);
+  assert.match(genesis, /showFinalCity/);
+  assert.match(genesis, /replayGenesis/);
+  assert.match(genesis, /replay\.addEventListener\("click", replayGenesis\)/);
+  assert.match(genesis, /THE ARRIVAL/);
+  assert.match(genesis, /THE COLONY/);
+  assert.match(genesis, /THE MEGACITY/);
+  assert.match(genesis, /THE GIGACITY/);
 });
 
-test("the landing renderer uses its owned context and holds a visible touchdown", () => {
-  const shipStart = eras.indexOf("function drawShip(");
-  const shipEnd = eras.indexOf("function drawHouse(", shipStart);
-  assert.ok(shipStart >= 0 && shipEnd > shipStart, "ship renderer must exist");
-  const ship = eras.slice(shipStart, shipEnd);
-  assert.equal(ship.includes("ctx"), false, "landing renderer must not reference an undefined ctx");
-  assert.ok(ship.includes("context.save()"));
-  assert.match(ship, /touchdown/);
-  assert.match(ship, /FOUNDING LANDING SITE/);
-  assert.match(ship, /parked/);
+test("the landing craft is a single chronology-driven event synchronized with skip and replay", () => {
+  assert.match(eras, /const duration = 18000/);
+  assert.match(eras, /alignLandingToCitySnapshot/);
+  assert.match(eras, /FOUNDING SITE  \/  YEAR ZERO/);
+  assert.match(eras, /departureStart/);
+  assert.match(eras, /departureEnd/);
+  assert.match(eras, /context\.save\(\)/);
+  assert.match(eras, /touchdown/);
+  assert.match(eras, /city:genesis-finish/);
+  assert.match(eras, /city:genesis-replay/);
+  assert.match(genesis, /city:genesis-finish/);
+  assert.match(genesis, /city:genesis-replay/);
+  assert.doesNotMatch(eras, /drawHouse|drawFactory|drawCranes/);
 });
-test("habitat and industrial construction preserve the foundation while adding roof modules", () => {
-  for (const [name, nextName] of [["drawHouse", "drawFactory"], ["drawFactory", "drawCranes"]]) {
-    const rendererStart = eras.indexOf("function " + name + "(");
-    const rendererEnd = eras.indexOf("function " + nextName + "(", rendererStart);
-    assert.ok(rendererStart >= 0 && rendererEnd > rendererStart, name + " renderer must exist");
-    const renderer = eras.slice(rendererStart, rendererEnd);
-    assert.match(renderer, /const baseHeight/);
-    assert.match(renderer, /const floorHeight/);
-    assert.match(renderer, /upperProgress/);
-    assert.match(renderer, /baseTop = ground - baseHeight/);
-  }
+
+test("regional growth preserves multiple centers, transit links, watershed and protected habitat", () => {
+  const centers = [...genesis.matchAll(/\{ id: "([^"]+)", x:/g)].map(match => match[1]);
+  assert.equal(centers.length, 12);
+  assert.equal(new Set(centers).size, 12);
+  assert.match(genesis, /river basin/);
+  assert.match(genesis, /Protected ecological corridors/);
+  assert.match(genesis, /rapid-transit and freight spines/);
+  assert.match(genesis, /local street grids/);
+  assert.match(genesis, /not authoritative parcels, surveyed geography, or a growth solver/);
+  assert.match(doc, /18-second/);
+  assert.match(doc, /6,240 deterministic building forms/);
+  assert.match(inhabited, /300 YEARS LATER/);
 });
 
 test("first-person and isometric manifestations are separately reachable and share district records",()=>{
