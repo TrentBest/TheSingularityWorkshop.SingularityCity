@@ -21,14 +21,21 @@ test("Genesis is a compressed multi-century regional expansion, not a single ris
   assert.doesNotMatch(cinematic, /length: 1050/);
 });
 
-test("the regional time-lapse develops twelve polycentric centers and more than six thousand authored forms", () => {
-  const centerIds = [...cinematic.matchAll(/\{ id: "([^"]+)", x:/g)].map(match => match[1]);
+test("the regional time-lapse develops twelve polycentric centers from the versioned City snapshot", () => {
+  const centerIds = chronology.genesisPresentation.centers.map(center => center.id);
   assert.equal(centerIds.length, 12);
   assert.equal(new Set(centerIds).size, 12);
-  assert.match(cinematic, /formsPerCenter: 520/);
-  assert.match(cinematic, /plan\\.genesisPresentation/);
-  assert.match(cinematic, /CITY_CENTERS = presentation\\.centers/);
-  assert.match(cinematic, /buildCityBuildings\\(CITY_CENTERS, presentation\\.formsPerCenter\\)/);
+  assert.equal(chronology.genesisPresentation.formsPerCenter, 520);
+  assert.equal(chronology.genesisPresentation.durationMs, 18000);
+  assert.equal(chronology.genesisPresentation.yearSpan, 300);
+  assert.equal(chronology.genesisPresentation.world.width, 2600);
+  assert.equal(chronology.genesisPresentation.world.height, 1500);
+  assert.ok(chronology.genesisPresentation.centers.every(center =>
+    Number.isFinite(center.x) && Number.isFinite(center.y) &&
+    Number.isFinite(center.phase) && Number.isFinite(center.radius)));
+  assert.ok(cinematic.includes("plan.genesisPresentation"));
+  assert.ok(cinematic.includes("CITY_CENTERS = presentation.centers"));
+  assert.ok(cinematic.includes("buildCityBuildings(CITY_CENTERS, presentation.formsPerCenter)"));
   assert.match(cinematic, /CITY_BUILDINGS/);
   assert.match(cinematic, /Protected ecological corridors/);
   assert.match(cinematic, /rapid-transit and freight spines/);
@@ -48,24 +55,11 @@ test("the colony ship lands first, holds at the founding pad, then departs as th
 
 test("the eight City chronology beats remain the shared timing source", () => {
   assert.equal(chronology.growthStages.length, 8);
-  assert.equal(chronology.genesisPresentation.durationMs, 18000);
-  assert.equal(chronology.genesisPresentation.yearSpan, 300);
-  assert.equal(chronology.genesisPresentation.formsPerCenter, 520);
-  assert.equal(chronology.genesisPresentation.centers.length, 12);\n  assert.equal(new Set(chronology.genesisPresentation.centers.map(center => center.id)).size, 12);
-  assert.equal(chronology.genesisPresentation.world.width, 2600);
-  assert.equal(chronology.genesisPresentation.world.height, 1500);
-  assert.equal(chronology.genesisPresentation.durationMs, 18000);
-  assert.equal(chronology.genesisPresentation.yearSpan, 300);
-  assert.equal(chronology.genesisPresentation.formsPerCenter, 520);
-  assert.equal(chronology.genesisPresentation.centers.length, 12);
-  assert.equal(new Set(chronology.genesisPresentation.centers.map(center => center.id)).size, 12);
-  assert.equal(chronology.genesisPresentation.world.width, 2600);
-  assert.equal(chronology.genesisPresentation.world.height, 1500);
   assert.deepEqual(chronology.growthStages.map(stage => stage.id), [
     "arrival", "first-footprint", "colony", "town", "city", "megacity", "gigacity", "singularity"
   ]);
-  assert.match(cinematic, /assets\/data\/regional-plan\.v1\.json/);
-  assert.match(landing, /assets\/data\/regional-plan\.v1\.json/);
+  assert.match(cinematic, /assets\\/data\\/regional-plan\\.v1\\.json/);
+  assert.match(landing, /assets\\/data\\/regional-plan\\.v1\\.json/);
 });
 
 test("the cinematic scale claim remains illustrative rather than a validated world simulation", () => {
