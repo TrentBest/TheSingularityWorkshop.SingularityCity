@@ -12,7 +12,8 @@
     "coordinateSpace",
     "provenance",
     "places",
-    "growthStages"
+    "growthStages",
+    "genesisPresentation"
   ],
   "properties": {
     "schemaVersion": {
@@ -244,6 +245,121 @@
         "additionalProperties": false
       },
       "maxItems": 8
+    },
+    "genesisPresentation": {
+      "type": "object",
+      "required": [
+        "classification",
+        "durationMs",
+        "yearSpan",
+        "world",
+        "formsPerCenter",
+        "centers"
+      ],
+      "properties": {
+        "classification": {
+          "const": "authored-presentation-massing"
+        },
+        "durationMs": {
+          "const": 18000
+        },
+        "yearSpan": {
+          "const": 300
+        },
+        "world": {
+          "type": "object",
+          "required": [
+            "width",
+            "height",
+            "founding"
+          ],
+          "properties": {
+            "width": {
+              "const": 2600
+            },
+            "height": {
+              "const": 1500
+            },
+            "founding": {
+              "type": "object",
+              "required": [
+                "x",
+                "y"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2600
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1500
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "formsPerCenter": {
+          "const": 520
+        },
+        "centers": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "x",
+              "y",
+              "phase",
+              "radius",
+              "density",
+              "height"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2600
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1500
+              },
+              "phase": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "density": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
