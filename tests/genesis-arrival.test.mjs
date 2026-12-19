@@ -12,14 +12,14 @@ const doc=await readFile(new URL("../docs/GENESIS_AND_MANIFESTATION.md",import.m
 const workflow=await readFile(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
 const pagesDoc=await readFile(new URL("../docs/PAGES_EXPERIENCE.md",import.meta.url),"utf8");
 const inhabited=await readFile(new URL("../docs/INHABITED_GENESIS_AND_PHYSICS_HANDOFF.md",import.meta.url),"utf8");
-test("City opens with an 18-second ship landing and civilization-scale regional reveal", () => {
+test("City opens with an 42-second ship landing and civilization-scale regional reveal", () => {
   assert.match(html, /id="genesis-world"/);
   assert.match(html, /id="replay-genesis"/);
   assert.match(html, /id="manifestation-choice"/);
   assert.match(html, /city-genesis\.mjs/);
   assert.match(html, /city-genesis-eras\.mjs/);
   assert.match(html, /300 illustrative years/);
-  assert.match(genesis, /const duration = 18000/);
+  assert.match(genesis, /const duration = 42000/);
   assert.match(genesis, /let CITY_WORLD = \{ width: 2600, height: 1500/);
   assert.match(genesis, /let CITY_CENTERS = \[/);
   assert.match(genesis, /function buildCityBuildings\(centers, formsPerCenter\)/);
@@ -42,7 +42,7 @@ test("City opens with an 18-second ship landing and civilization-scale regional 
 });
 
 test("the landing craft is a single chronology-driven event synchronized with skip and replay", () => {
-  assert.match(eras, /const duration = 18000/);
+  assert.match(eras, /const duration = 42000/);
   assert.match(eras, /alignLandingToCitySnapshot/);
   assert.match(eras, /FOUNDING SITE  \/  YEAR ZERO/);
   assert.match(eras, /departureStart/);
@@ -65,7 +65,7 @@ test("regional growth preserves multiple centers, transit links, watershed and p
   assert.match(genesis, /rapid-transit and freight spines/);
   assert.match(genesis, /local street grids/i);
   assert.match(genesis, /not authoritative parcels, surveyed geography, or a growth solver/);
-  assert.match(doc, /18-second/);
+  assert.match(doc, /42-second/);
   assert.match(doc, /6,240 deterministic building forms/);
   assert.match(inhabited, /300 YEARS LATER/);
 });
