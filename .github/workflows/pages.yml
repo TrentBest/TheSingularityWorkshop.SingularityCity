@@ -349,6 +349,11 @@ jobs:
           test -f _site/.nojekyll
           test ! -d _site/.github
           test ! -d _site/tests
+      - name: Validate inhabited Genesis landing and construction
+        run: |
+          node --check assets/js/street-explorer.mjs
+          node --test tests/inhabited-genesis-growth.test.mjs
+
       - name: Stamp StoryBuilder Jazz Hands on every published HTML page
         run: |
           python3 scripts/stamp-jazz-hands.py _site
