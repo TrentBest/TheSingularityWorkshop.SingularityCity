@@ -10,6 +10,8 @@ test("stadium destination consumes the City spatial study and local Bunnies pass
   ]);
   const data = JSON.parse(study);
   assert.match(page, /Singularity Arena/);
+  assert.match(page, /journeyToggle/);
+  assert.match(script, /recordVisit\("singularity-city"\)/);
   assert.match(page, /stadium-explorer\.mjs/);
   assert.match(script, /data\/venues\/singularity-stadium\.spatial-study\.v1\.json/);
   assert.match(script, /hasVisited\("singularity-bunnies"\)/);
