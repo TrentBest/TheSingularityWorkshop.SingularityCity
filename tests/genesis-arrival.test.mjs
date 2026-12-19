@@ -20,10 +20,10 @@ test("City opens with an 18-second ship landing and civilization-scale regional 
   assert.match(html, /city-genesis-eras\.mjs/);
   assert.match(html, /300 illustrative years/);
   assert.match(genesis, /const duration = 18000/);
-  assert.match(genesis, /const CITY_WORLD = \{ width: 2600, height: 1500/);
-  assert.match(genesis, /const CITY_CENTERS = \[/);
-  assert.match(genesis, /const CITY_BUILDINGS = CITY_CENTERS\.flatMap/);
-  assert.match(genesis, /length: 520/);
+  assert.match(genesis, /let CITY_WORLD = \{ width: 2600, height: 1500/);
+  assert.match(genesis, /let CITY_CENTERS = \[/);
+  assert.match(genesis, /function buildCityBuildings\(centers, formsPerCenter\)/);
+  assert.match(genesis, /length: formsPerCenter/);
   assert.match(genesis, /cameraScale = baseScale \* \(2\.15 - 1\.15 \* ease\)/);
   assert.match(genesis, /300 YEARS LATER/);
   assert.match(genesis, /FOUNDING YEAR/);
