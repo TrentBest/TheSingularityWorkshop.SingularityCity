@@ -29,8 +29,8 @@ test("the landing renderer uses its owned context and holds a visible touchdown"
   const shipEnd = eras.indexOf("function drawHouse(", shipStart);
   assert.ok(shipStart >= 0 && shipEnd > shipStart, "ship renderer must exist");
   const ship = eras.slice(shipStart, shipEnd);
-  assert.doesNotMatch(ship, /\\bctx\\b/, "landing renderer must not reference an undefined ctx");
-  assert.match(ship, /context\\.save\\(\\)/);
+  assert.equal(ship.includes("ctx"), false, "landing renderer must not reference an undefined ctx");
+  assert.ok(ship.includes("context.save()"));
   assert.match(ship, /touchdown/);
   assert.match(ship, /FOUNDING LANDING SITE/);
   assert.match(ship, /parked/);
