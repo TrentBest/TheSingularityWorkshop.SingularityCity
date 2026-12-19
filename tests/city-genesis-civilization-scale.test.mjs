@@ -14,7 +14,10 @@ test("Genesis is a compressed multi-century regional expansion, not a single ris
   assert.match(cinematic, /cameraScale = baseScale \* \(2\.15 - 1\.15 \* ease\)/);
   assert.match(cinematic, /cameraX = CITY_WORLD\.founding\.x/);
   assert.match(cinematic, /cameraY = CITY_WORLD\.founding\.y/);
-  assert.match(cinematic, /300 YEARS LATER/);\n  assert.match(cinematic, /function drawOrbitalInfrastructure/);\n  assert.match(cinematic, /function drawLivingSystems/);\n  assert.match(cinematic, /ORBITAL TRANSFER SPINES/);
+  assert.match(cinematic, /300 YEARS LATER/);
+  assert.match(cinematic, /function drawOrbitalInfrastructure/);
+  assert.match(cinematic, /function drawLivingSystems/);
+  assert.match(cinematic, /ORBITAL TRANSFER SPINES/);
   assert.match(cinematic, /FOUNDING YEAR/);
   assert.match(cinematic, /A CIVILIZATION STILL IN MOTION/);
   assert.doesNotMatch(cinematic, /arrivalPlate/);
