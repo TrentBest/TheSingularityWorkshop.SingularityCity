@@ -50,6 +50,22 @@ async function loadAuthoredChronology() {
     previous = stage.progress;
     return { at: stage.progress, title: stage.captionTitle, detail: stage.spatialChange };
   });
+  const presentation = plan.genesisPresentation;
+  if (!presentation || presentation.classification !== "authored-presentation-massing" ||
+      presentation.durationMs !== duration || presentation.yearSpan !== 300 ||
+      presentation.centers?.length !== 12 || presentation.formsPerCenter !== 520) {
+    throw new TypeError("Regional City snapshot does not satisfy the Genesis presentation contract.");
+  }
+  const centerIds = new Set();
+  for (const center of presentation.centers) {
+    if (!center.id || centerIds.has(center.id) || ![center.x,center.y,center.phase,center.radius,center.density,center.height].every(Number.isFinite)) {
+      throw new TypeError("Genesis centers require unique IDs and finite spatial/massing values.");
+    }
+    centerIds.add(center.id);
+  }
+  CITY_WORLD = presentation.world;
+  CITY_CENTERS = presentation.centers;
+  CITY_BUILDINGS = buildCityBuildings(CITY_CENTERS, presentation.formsPerCenter);
   updateStoryBeat(Math.min(1, (performance.now() - start) / duration));
 }
 loadAuthoredChronology().catch(error => {
@@ -123,8 +139,8 @@ function drawForestCanopy(w, h, now) {
 // The Genesis finale is a regional aerial manifestation, not a single skyline.
 // These deterministic centers and structures are authored cinematic massing;
 // they are not authoritative parcels, surveyed geography, or a growth solver.
-const CITY_WORLD = { width: 2600, height: 1500, founding: { x: 1290, y: 760 } };
-const CITY_CENTERS = [
+let CITY_WORLD = { width: 2600, height: 1500, founding: { x: 1290, y: 760 } };
+let CITY_CENTERS = [
   { id: "founding", x: 1290, y: 760, phase: 0.02, radius: 235, density: 0.72, height: 0.35 },
   { id: "workshop", x: 850, y: 840, phase: 0.34, radius: 300, density: 0.82, height: 0.46 },
   { id: "civic", x: 1080, y: 470, phase: 0.43, radius: 315, density: 0.88, height: 0.78 },
@@ -138,29 +154,31 @@ const CITY_CENTERS = [
   { id: "greenbelt", x: 620, y: 1170, phase: 0.86, radius: 245, density: 0.46, height: 0.32 },
   { id: "gateway", x: 2350, y: 180, phase: 0.91, radius: 205, density: 0.54, height: 0.76 }
 ];
-const CITY_BUILDINGS = CITY_CENTERS.flatMap((center, district) =>
-  Array.from({ length: 520 }, (_, index) => {
-    const seed = district * 1000 + index;
-    const angle = rand(seed + 31) * Math.PI * 2;
-    const radial = Math.sqrt(rand(seed + 71));
-    const spread = center.radius * radial;
-    const industrial = district === 1 || (district === 4 && rand(seed + 91) > 0.7);
-    const landmark = rand(seed + 111) > 0.982;
-    return {
-      x: center.x + Math.cos(angle) * spread,
-      y: center.y + Math.sin(angle) * spread * 0.68,
-      phase: Math.min(0.985, center.phase + radial * 0.13 + rand(seed + 151) * 0.12),
-      width: 5 + rand(seed + 181) * (industrial ? 13 : 10),
-      depth: 4 + rand(seed + 211) * (industrial ? 10 : 8),
-      height: (3 + rand(seed + 241) * 15) * center.height * (landmark ? 2.5 : 1),
-      hue: rand(seed + 271),
-      industrial,
-      landmark,
-      profile: Math.floor(rand(seed + 301) * 5)
-    };
-  })
-).sort((a, b) => a.y - b.y);
-
+function buildCityBuildings(centers, formsPerCenter) {
+  return centers.flatMap((center, district) =>
+    Array.from({ length: formsPerCenter }, (_, index) => {
+      const seed = district * 1000 + index;
+      const angle = rand(seed + 31) * Math.PI * 2;
+      const radial = Math.sqrt(rand(seed + 71));
+      const spread = center.radius * radial;
+      const industrial = district === 1 || (district === 4 && rand(seed + 91) > 0.7);
+      const landmark = rand(seed + 111) > 0.982;
+      return {
+        x: center.x + Math.cos(angle) * spread,
+        y: center.y + Math.sin(angle) * spread * 0.68,
+        phase: Math.min(0.985, center.phase + radial * 0.13 + rand(seed + 151) * 0.12),
+        width: 5 + rand(seed + 181) * (industrial ? 13 : 10),
+        depth: 4 + rand(seed + 211) * (industrial ? 10 : 8),
+        height: (3 + rand(seed + 241) * 15) * center.height * (landmark ? 2.5 : 1),
+        hue: rand(seed + 271),
+        industrial,
+        landmark,
+        profile: Math.floor(rand(seed + 301) * 5)
+      };
+    })
+  ).sort((a, b) => a.y - b.y);
+}
+let CITY_BUILDINGS = buildCityBuildings(CITY_CENTERS, 520);
 function resize() {
   pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
   const width = canvas.clientWidth;
