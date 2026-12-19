@@ -137,6 +137,7 @@ const towers = Array.from({ length: 1050 }, (_, i) => {
     width: 0.006 + rand(i + 400) * 0.009,
     hue: rand(i + 500),
     landmark,
+    profile: Math.floor(rand(i + 1200) * 5),
     antenna: landmark && rand(i + 900) > 0.45
   };
 }).sort((a, b) => a.depth - b.depth);
@@ -335,52 +336,105 @@ function drawTower(b, w, h, progress, time) {
   const x = w * (0.5 + b.x * perspective * 0.49);
   const base = h * (0.435 + b.depth * 0.42);
   const width = Math.max(2, w * b.width * perspective);
-  const height = h * b.height * perspective * age;
-  const depth = width * 0.34;
+  const fullHeight = h * b.height * perspective;
+  const floorHeight = Math.max(3.2, h * 0.009);
+  const totalFloors = Math.max(3, Math.min(34, Math.floor(fullHeight / floorHeight)));
+  const foundationFloors = Math.min(totalFloors, Math.max(2, Math.ceil(totalFloors * 0.24)));
+  // The podium is established first. Every later floor is attached above the
+  // existing roofline; lower floors and their window coordinates never move.
+  const addedFloors = (totalFloors - foundationFloors) * age;
+  const completeAddedFloors = Math.floor(addedFloors);
+  const partialFloor = addedFloors - completeAddedFloors;
+  const visibleFloors = foundationFloors + completeAddedFloors;
+  const height = Math.min(fullHeight, (visibleFloors + partialFloor) * floorHeight);
   const top = base - height;
+  const depth = width * 0.34;
+  const profile = b.profile ?? 0;
   const palette = b.hue < 0.25 ? ["#263f51", "#172d3d"] :
     b.hue < 0.5 ? ["#315a68", "#1a3948"] :
     b.hue < 0.75 ? ["#536b78", "#283e4c"] : ["#365c62", "#193c49"];
   const front = palette[0];
   const side = palette[1];
+  const setback = profile === 1 ? 0.28 : profile === 4 ? 0.16 : 0.06;
+  const cantilever = profile === 2 ? width * 0.2 : 0;
+  const crownOffset = profile === 3 ? width * 0.12 : 0;
+  const left = x - width / 2;
+  const right = x + width / 2;
+  const upperLeft = left + width * setback + cantilever;
+  const upperRight = right - width * setback + cantilever;
+  const crownY = top + (profile === 4 ? floorHeight * 0.5 : 0);
+  polygon([[left,base],[left,top+depth*.18],[x+crownOffset,crownY],[right,top+depth*.18],[right,base]], front, "rgba(151,214,218,.34)", 0.8);
+  polygon([[right,top+depth*.18],[right+depth,top+depth*.5],[right+depth,base+depth*.3],[right,base]], side);
+  polygon([[left,top+depth*.18],[x+crownOffset,crownY],[right,top+depth*.18],[right+depth,top+depth*.5],[x+depth*.1,top+depth*.38]], "#527a83");
 
-  polygon([[x-width/2,base],[x-width/2,top+depth*.18],[x,top],[x+width/2,top+depth*.18],[x+width/2,base]], front, "rgba(151,214,218,.18)", 0.65);
-  polygon([[x+width/2,top+depth*.18],[x+width/2+depth,top+depth*.5],[x+width/2+depth,base+depth*.3],[x+width/2,base]], side);
-  polygon([[x-width/2,top+depth*.18],[x,top],[x+width/2,top+depth*.18],[x+width/2+depth,top+depth*.5],[x+depth*.1,top+depth*.38]], "#527a83");
+  // Setback/cantilever silhouettes are layered above a stable podium.
+  if (profile === 1 || profile === 2 || profile === 4) {
+    const tierY = base - height * (profile === 4 ? 0.58 : 0.68);
+    const tierWidth = width * (1 - setback);
+    polygon([[x-tierWidth/2+cantilever,tierY],[x-tierWidth/2+cantilever,top+depth*.2],[x+crownOffset,toptop(top,depth,profile)],[x+tierWidth/2+cantilever,top+depth*.2],[x+tierWidth/2+cantilever,tierY]], profile === 4 ? "#3b7180" : "#315a6c", "rgba(131,229,226,.32)", 0.7);
+  }
 
-  const floors = Math.min(34, Math.floor(height / Math.max(5, h * 0.012)));
-  const columns = width > 16 ? 3 : 2;
-  for (let floor = 0; floor < floors; floor++) {
-    const y = top + depth * 0.2 + (height / Math.max(1, floors)) * (floor + 0.45);
+  for (let floor = 0; floor < visibleFloors; floor++) {
+    const y = base - floorHeight * (floor + 0.46);
+    const floorWidth = floor < foundationFloors ? width : width * (1 - setback * 0.6);
+    const shift = floor >= foundationFloors && profile === 2 ? cantilever : 0;
+    const columns = floorWidth > 16 ? 3 : 2;
     for (let column = 0; column < columns; column++) {
       const lit = rand(floor * 43 + column * 13 + b.phase * 900) > 0.27;
       if (!lit) continue;
-      const wx = x - width * 0.39 + column * (width * 0.34);
+      const wx = x + shift - floorWidth * 0.39 + column * (floorWidth * 0.34);
       const flicker = 0.72 + Math.sin(time * 0.001 + floor * 0.4 + column) * 0.12;
       ctx.fillStyle = b.hue > 0.72 ? `rgba(112,232,221,${flicker})` : `rgba(226,211,163,${flicker * 0.76})`;
-      ctx.fillRect(wx, y, Math.max(1, width * 0.105), Math.max(1.2, h * 0.0035));
+      ctx.fillRect(wx, y, Math.max(1, floorWidth * 0.105), Math.max(1.2, h * 0.0035));
     }
   }
+  if (partialFloor > 0.04) {
+    ctx.save();
+    ctx.globalAlpha *= partialFloor;
+    ctx.fillStyle = "#77b8bd";
+    ctx.fillRect(x - width * 0.43, top, width * 0.86, floorHeight * partialFloor);
+    ctx.restore();
+  }
 
+  // Structural light ribs, sky-garden bands and profile-specific crowns.
+  ctx.strokeStyle = "rgba(117,235,227,.62)";
+  ctx.lineWidth = Math.max(1, w * 0.0011);
+  ctx.beginPath();
+  ctx.moveTo(left + width * 0.12, base);
+  ctx.lineTo(left + width * 0.12, top + depth * 0.2);
+  ctx.moveTo(right - width * 0.12, base);
+  ctx.lineTo(right - width * 0.12, top + depth * 0.2);
+  ctx.stroke();
+  if (profile === 0 || profile === 4) {
+    ctx.strokeStyle = "rgba(171,248,229,.55)";
+    ctx.lineWidth = Math.max(1, width * 0.025);
+    ctx.beginPath();
+    ctx.ellipse(x, base - height * 0.58, width * 0.56, Math.max(2, width * 0.12), -0.12, Math.PI, Math.PI * 2);
+    ctx.stroke();
+  }
   if (b.landmark && height > h * 0.09) {
-    ctx.strokeStyle = "rgba(117,235,227,.82)";
+    ctx.strokeStyle = "rgba(117,235,227,.9)";
     ctx.lineWidth = Math.max(1, w * 0.0012);
     ctx.beginPath();
-    ctx.moveTo(x, top);
-    ctx.lineTo(x, top - h * 0.045);
+    ctx.moveTo(x + crownOffset, top);
+    ctx.lineTo(x + crownOffset, top - h * 0.045);
     ctx.stroke();
     ctx.fillStyle = "#a8fff1";
     ctx.beginPath();
-    ctx.arc(x, top - h * 0.046, Math.max(1.5, w * 0.002), 0, Math.PI * 2);
+    ctx.arc(x + crownOffset, top - h * 0.046, Math.max(1.5, w * 0.002), 0, Math.PI * 2);
     ctx.fill();
   }
   if (b.antenna && height > h * 0.13) {
-    ctx.strokeStyle = "rgba(115,226,235,.65)";
+    ctx.strokeStyle = "rgba(115,226,235,.8)";
     ctx.beginPath();
     ctx.moveTo(x + width * 0.18, top + depth * 0.12);
     ctx.lineTo(x + width * 0.18, top - h * 0.035);
     ctx.stroke();
   }
+}
+
+function toptop(top, depth, profile) {
+  return top + (profile === 4 ? depth * 0.5 : 0);
 }
 
 function drawArrivalPlate(w, h, progress, now) {
