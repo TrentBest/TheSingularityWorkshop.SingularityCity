@@ -188,7 +188,7 @@
       "captionTitle": "THE ARRIVAL",
       "progress": 0,
       "classification": "illustrative",
-      "spatialChange": "A colony ship descends toward the place that will become home."
+      "spatialChange": "A colony ship descends, touches down on the marked founding pad, and settles before the first habitat modules are built."
     },
     {
       "id": "first-footprint",
@@ -196,7 +196,7 @@
       "captionTitle": "THE FIRST FOOTPRINT",
       "progress": 0.12,
       "classification": "illustrative",
-      "spatialChange": "A landing field, temporary habitats and the first shared systems."
+      "spatialChange": "The landed ship anchors a receiving field while temporary habitats and shared life-support systems take shape."
     },
     {
       "id": "colony",
@@ -204,7 +204,7 @@
       "captionTitle": "THE COLONY",
       "progress": 0.25,
       "classification": "illustrative",
-      "spatialChange": "New arrivals build homes, workshops, food systems and a commons."
+      "spatialChange": "Fixed-footprint habitats, workshops and food systems expand upward as new floors are added above established roofs."
     },
     {
       "id": "town",
@@ -220,7 +220,7 @@
       "captionTitle": "THE CITY",
       "progress": 0.55,
       "classification": "illustrative",
-      "spatialChange": "Districts, institutions, transit and public landscapes take shape."
+      "spatialChange": "Distinct civic districts, vertical arcologies, transit decks and public landscapes connect into a layered city."
     },
     {
       "id": "megacity",
@@ -228,7 +228,7 @@
       "captionTitle": "THE MEGACITY",
       "progress": 0.7,
       "classification": "illustrative",
-      "spatialChange": "Several centers rise along high-capacity movement corridors."
+      "spatialChange": "Multiple urban centers grow through stepped towers, cantilevered landmarks and high-capacity movement corridors."
     },
     {
       "id": "gigacity",
@@ -236,7 +236,7 @@
       "captionTitle": "THE GIGACITY",
       "progress": 0.84,
       "classification": "illustrative",
-      "spatialChange": "A constellation of cities, arcologies and living landscapes connects."
+      "spatialChange": "A constellation of cities, inhabited megastructures, skybridges and living landscapes connects."
     },
     {
       "id": "singularity",
@@ -244,7 +244,7 @@
       "captionTitle": "SINGULARITY CITY",
       "progress": 0.95,
       "classification": "illustrative",
-      "spatialChange": "A civilization-scale world, still becoming."
+      "spatialChange": "A civilization-scale world of differentiated habitats and infrastructure remains in motion, still becoming."
     }
   ]
 }
