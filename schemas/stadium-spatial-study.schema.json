@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/schemas/stadium-spatial-study.schema.json",
+  "title": "Singularity Stadium Spatial Study",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "placeId",
+    "status",
+    "spatialFrames",
+    "siteBoundary",
+    "approachRoutes",
+    "entrances",
+    "concourse",
+    "field",
+    "seatingSections",
+    "visitorViewpoint",
+    "rabbitCameo",
+    "authority",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "singularity-city.stadium-spatial-study.v1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "placeId": {
+      "const": "singularity-stadium"
+    },
+    "status": {
+      "const": "synthetic-spatial-study"
+    },
+    "spatialFrames": {
+      "type": "object",
+      "required": [
+        "venue",
+        "city"
+      ],
+      "properties": {
+        "venue": {
+          "type": "object",
+          "required": [
+            "frameId",
+            "units",
+            "origin",
+            "axes"
+          ]
+        },
+        "city": {
+          "type": "object",
+          "required": [
+            "frameId",
+            "units",
+            "origin",
+            "scaleMapUnitsPerMetre",
+            "axisMapping",
+            "provenance"
+          ]
+        }
+      }
+    },
+    "siteBoundary": {
+      "type": "object",
+      "required": [
+        "polygon",
+        "status"
+      ],
+      "properties": {
+        "polygon": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "status": {
+          "const": "synthetic-fixture"
+        }
+      }
+    },
+    "approachRoutes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "points"
+        ]
+      }
+    },
+    "entrances": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "position",
+          "kind"
+        ]
+      }
+    },
+    "concourse": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "outerBounds",
+        "innerBounds",
+        "accessibleConnections"
+      ]
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "id",
+        "lengthMetres",
+        "widthMetres",
+        "center",
+        "longAxis",
+        "surface",
+        "boundary"
+      ]
+    },
+    "seatingSections": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "side",
+          "polygon",
+          "levels",
+          "accessFrom"
+        ]
+      }
+    },
+    "visitorViewpoint": {
+      "type": "object",
+      "required": [
+        "id",
+        "position",
+        "lookAt",
+        "purpose"
+      ]
+    },
+    "rabbitCameo": {
+      "type": "object",
+      "required": [
+        "experienceId",
+        "positions",
+        "behavior",
+        "actorReaction",
+        "collision",
+        "matchStateMutation"
+      ],
+      "properties": {
+        "experienceId": {
+          "const": "singularity-bunnies"
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "behavior": {
+          "const": "bounded-presentation-only"
+        },
+        "actorReaction": {
+          "const": "none"
+        },
+        "collision": {
+          "const": "none"
+        },
+        "matchStateMutation": {
+          "const": "none"
+        }
+      }
+    },
+    "authority": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
