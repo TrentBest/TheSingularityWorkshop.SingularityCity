@@ -15,9 +15,9 @@ The atlas is a conceptual systems illustration; the browser proof and Visualize'
 
 ## Preview status
 
-The existing public preview was produced by an earlier successful Pages deployment. The current development workflow now builds and validates the site, packages the Visualize-owned WebGPU lab with its source revision, and uploads an artifact; **it does not publish automatically**. Publication requires a manual `workflow_dispatch` on `development` with `deploy=true`, after the CiAi repository and progress contracts pass.
+The `development` branch is the live preview source. Every push now builds and validates the City experience, packages the pinned Visualize-owned WebGPU lab with its source revision, and deploys automatically when the City build and CiAi repository/progress contracts pass. A manual `workflow_dispatch` with `deploy=true` remains available for an explicit redeployment.
 
-The Pages artifact now carries exact build provenance and the CiAi declarations. City keeps its site-specific validation and assembly local, then calls CiAi's reusable `deploy-pages.yml` at an immutable revision. See the [Pages experience contract](docs/PAGES_EXPERIENCE.md). No deployment was initiated as part of the governance update.
+The Pages artifact carries exact build provenance and CiAi declarations. City keeps site-specific validation and assembly local, then calls CiAi's reusable `deploy-pages.yml` at an immutable revision. See the [Pages experience contract](docs/PAGES_EXPERIENCE.md).
 
 - **Explore the existing preview:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
 - [Regional master-plan concept](regional-plan.html) — the first civilization-scale map study, explicitly schematic and not georeferenced.
