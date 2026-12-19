@@ -262,7 +262,7 @@ The regional page is part of the Pages artifact and its contract test checks ide
 1. **Accept the conceptual geography:** decide the world/site and establish authoritative physical/ecological baselines before assigning real coordinates.
 2. **Create the regional master-plan data contract:** scale hierarchy, centers, corridors, reserves, infrastructure reservations, eras, stable IDs and provenance. (Initial v1 contract and place register are now implemented.)
 3. **Build the regional map view:** full-screen, semantic zoom, large geographic canvas, layers and clear schematic/verified status. (The first model-driven marker/relationship overlay is implemented; semantic zoom and evidence-backed layers remain.)
-4. **Replace the current opening's generic skyline progression:** add the ship landing and the eight-stage historical reveal, with every beat tied to the same spatial entities and explicit authored-history status.
+4. **Make Genesis physically legible and visually distinctive:** the authored arrival layer now depicts the ship touching down and holding on its pad before departure; the founding and industrial structures preserve their foundations/lower windows while new modules are added above the roofline; the 1,050-form skyline uses five deterministic profiles (tapered crowns, stepped arcologies, cantilevered volumes, split landmarks and sky-garden rings). The eight-stage captions and descriptions remain sourced from this plan. These are deterministic presentation effects, not a validated landing/structural-construction simulation or accepted historical record.
 5. **Coordinate StoryBuilder:** agree chronology, canon status, event/place references, revision pins and dual engineering/fictional timelines.
 6. **Grow a detailed founding district:** blocks, parcels, buildings, rooms, utilities, residents, pets, wildlife, public realm and daily activity.
 7. **Add ecological and urban scenario analysis:** habitat connectivity, access, mobility, water, energy, waste, service capacity and density.
@@ -273,7 +273,8 @@ The regional page is part of the Pages artifact and its contract test checks ide
 
 - The regional map is visibly larger and shows the proposed civilization-scale context, not just the five local blueprint districts.
 - The current connected districts remain identifiable and are not falsely repositioned into an unvalidated regional coordinate frame.
-- The cinematic begins with a spacecraft landing and clearly distinguishes Colony, Town, City, Megacity, Gigacity and Singularity City.
+- The cinematic visibly lands the colony ship on its pad before departure; the founding structures retain fixed lower windows and grow by adding upper modules; the skyline has multiple authored architectural profiles rather than uniform boxes.
+- The eight stages distinguish Colony, Town, City, Megacity, Gigacity and Singularity City and describe the same authored visual sequence.
 - Map and cinematic share stable authored IDs and the same versioned concept snapshot.
 - The historical sequence is labelled proposed until StoryBuilder authors/reviews canon.
 - Wildlife corridors, habitat cores, crossings and disturbance buffers are first-class layers, not decorative park polygons.
