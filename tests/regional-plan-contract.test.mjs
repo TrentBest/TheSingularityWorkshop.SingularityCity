@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 const plan = JSON.parse(await readFile(new URL("../assets/data/regional-plan.v1.json", import.meta.url), "utf8"));
 const schema = JSON.parse(await readFile(new URL("../schemas/regional-plan.schema.json", import.meta.url), "utf8"));
 const page = await readFile(new URL("../regional-plan.html", import.meta.url), "utf8");
+const mapBackdrop = await readFile(new URL("../assets/images/singularity-city-regional-masterplan.svg", import.meta.url), "utf8");
 const renderer = await readFile(new URL("../assets/js/regional-plan.mjs", import.meta.url), "utf8");
 const genesis = await readFile(new URL("../assets/js/city-genesis.mjs", import.meta.url), "utf8");
 const eras = await readFile(new URL("../assets/js/city-genesis-eras.mjs", import.meta.url), "utf8");
@@ -66,6 +67,17 @@ test("growth sequence and browser register consume the same model contract", () 
   assert.match(renderer, /place\.connectsTo/);
   assert.match(renderer, /not georeferenced/);
   assert.match(renderer, /textContent/);
+});
+
+
+test("regional place geometry is projected from the shared model, not duplicated in the backdrop", () => {
+  assert.match(mapBackdrop, /viewBox="0 0 1000 620"/);
+  assert.match(mapBackdrop, /landscape-only illustrative substrate|landscape backdrop/i);
+  assert.doesNotMatch(mapBackdrop, /FOUNDERS' QUARTER|CIVIC \+ KNOWLEDGE CORE|WORKSHOP \+ INNOVATION|ORBITAL GATEWAY/);
+  assert.match(page, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(page, /model-driven place positions/);
+  assert.match(renderer, /place\.position\.x/);
+  assert.match(renderer, /place\.position\.y/);
 });
 
 test("Genesis cinematic captions and settlement reveals consume the regional snapshot", () => {
