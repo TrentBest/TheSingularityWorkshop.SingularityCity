@@ -23,6 +23,27 @@ test("City opens with a silent nature-to-city genesis sequence and a real mode c
  assert.match(genesis,/drawRiver/);assert.match(genesis,/prefers-reduced-motion/);
  assert.match(html,/city-genesis-eras\.mjs/);assert.match(eras,/prefers-reduced-motion/);assert.match(eras,/drawShip/);assert.match(eras,/drawHouse/);assert.match(eras,/drawFactory/);assert.match(eras,/context\.save\(\)/);assert.match(eras,/const baseHeight/);assert.match(eras,/const floorHeight/);assert.match(eras,/upperProgress/);assert.match(eras,/FOUNDING LANDING SITE/);assert.match(eras,/drawCranes/);assert.match(eras,/length: 64/);assert.match(eras,/length: 34/);assert.match(genesis,/showFinalCity/);assert.match(genesis,/replayGenesis/);assert.match(genesis,/replay\.addEventListener\("click", replayGenesis\)/);
 });
+
+test("the landing renderer uses its owned context and holds a visible touchdown", () => {
+  const ship = eras.match(/function drawShip\\([\\s\\S]*?\\n  }/);
+  assert.ok(ship, "ship renderer must exist");
+  assert.doesNotMatch(ship[0], /\\bctx\\b/, "landing renderer must not reference an undefined ctx");
+  assert.match(ship[0], /context\\.save\\(\\)/);
+  assert.match(ship[0], /touchdown/);
+  assert.match(ship[0], /FOUNDING LANDING SITE/);
+  assert.match(ship[0], /parked/);
+});
+test("habitat and industrial construction preserve the foundation while adding roof modules", () => {
+  for (const name of ["drawHouse", "drawFactory"]) {
+    const renderer = eras.match(new RegExp("function " + name + "\\\\([\\s\\S]*?\\\\n  }"));
+    assert.ok(renderer, name + " renderer must exist");
+    assert.match(renderer[0], /const baseHeight/);
+    assert.match(renderer[0], /const floorHeight/);
+    assert.match(renderer[0], /upperProgress/);
+    assert.match(renderer[0], /baseTop = ground - baseHeight/);
+  }
+});
+
 test("first-person and isometric manifestations are separately reachable and share district records",()=>{
  assert.match(isoHtml,/iso-world/);assert.match(isoHtml,/isometric-city\.mjs/);assert.match(iso,/canvas\.addEventListener\("click"/);assert.match(iso,/target=\{/);
  assert.match(iso,/model\.buildings/);assert.match(iso,/model\.parcels/);assert.match(iso,/data\/districts\/catalog\.json/);assert.match(iso,/record\.modelPath/);assert.match(iso,/get\("district"\)/);
