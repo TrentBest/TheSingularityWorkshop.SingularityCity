@@ -1,0 +1,36 @@
+{
+  "schema": "singularity-city.venue-site.v1",
+  "id": "singularity-stadium-site",
+  "cityId": "singularity-city",
+  "placeId": "singularity-stadium",
+  "districtId": "transit",
+  "status": "concept",
+  "spatialBinding": {
+    "status": "proposed-anchor",
+    "frameId": "singularity-city-blueprint-local-v1",
+    "units": "map-units",
+    "anchor": { "x": 460, "y": 365 },
+    "provenance": "authored-concept"
+  },
+  "citySpatialScope": {
+    "siteBoundary": "not-authored",
+    "entrances": [],
+    "circulationRoutes": [],
+    "seatingSections": [],
+    "fieldGeometry": "not-authored"
+  },
+  "authority": {
+    "city": ["place identity", "district placement", "site boundary", "entrances", "circulation", "seating and sightlines", "visitor access"],
+    "storyBuilder": ["authored history", "canon", "campaign and event narrative"],
+    "matchConsumer": ["teams", "lineups", "formations", "tactics", "ruleset", "clock", "score", "match lifecycle and persistent match state"],
+    "physics": ["ball and player contact", "collision", "friction", "bounce and physical outcomes"],
+    "fsmApi": ["actor and behaviour lifecycle", "state transitions"]
+  },
+  "limitations": [
+    "The anchor is a proposed point in the synthetic City blueprint frame, not a surveyed site or approved parcel.",
+    "Transit Nexus is currently blueprint-only; no connected district model, parcel or street-to-stadium route is claimed.",
+    "No stadium envelope, entrances, concourses, ramps, stairs, lifts, seating sections, seats, sightlines, pitch geometry or capacity is authored.",
+    "No visitor navigation, seat occupancy, host authorization, match session or runtime handoff is implemented.",
+    "The fixture defines City spatial ownership boundaries only; it is not a sports simulation or fictional canon record."
+  ]
+}

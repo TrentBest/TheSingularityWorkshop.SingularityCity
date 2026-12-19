@@ -121,6 +121,10 @@ jobs:
           test -s tests/physics-terrain-overlay.test.mjs
           test -s tests/physics-terrain-snapshot.test.mjs
           test -s data/places.json
+          test -s schemas/city-venue-site.schema.json
+          test -s data/venues/singularity-stadium.proposal.json
+          test -s tests/city-venue-site-contract.test.mjs
+          test -s docs/CITY_VENUES_AND_STADIUMS.md
           test -s schemas/place-catalog.schema.json
           test -s schemas/experience-entry.schema.json
           test -s tests/fixtures/underworks.experience-entry.json
@@ -268,6 +272,7 @@ jobs:
           node --test tests/city-visualize-source-pin.test.mjs
           node tests/validate-catalog.mjs
           node tests/place-experience-contracts.test.mjs
+          node --test tests/city-venue-site-contract.test.mjs
           node tests/commerce-route-fixture.test.mjs
           node tests/living-scene-manifest.test.mjs
           node tests/greenhollow-npc-generation.test.mjs

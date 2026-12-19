@@ -265,6 +265,34 @@
       ],
       "status": "interactive-prototype",
       "entryUrl": "district.html?district=workshop"
+    },
+    {
+      "id": "singularity-stadium",
+      "code": "SS",
+      "icon": "◉",
+      "type": "SPORT / SINGULARITY STADIUM",
+      "title": "Singularity Stadium",
+      "description": "A proposed City-owned sports destination. Its site anchor is conceptual; stadium geometry, access routes, seating and match runtime are not yet implemented.",
+      "access": "Concept only — no visitor access policy is implemented.",
+      "domain": "Singularity City spatial destination",
+      "entry": "Review the proposed stadium site",
+      "detail": "The City will own the placed venue, entrances, circulation and spectator spaces. Match rules and persistent match state remain with the match consumer; Physics owns physical outcomes.",
+      "action": "Inspect the proposed stadium concept",
+      "district": "Transit Nexus",
+      "coordinates": {
+        "x": 460,
+        "y": 365
+      },
+      "owner": {
+        "repository": "TrentBest/TheSingularityWorkshop.SingularityCity",
+        "path": "docs/CITY_VENUES_AND_STADIUMS.md"
+      },
+      "capabilities": [
+        "stadium-destination",
+        "venue-navigation",
+        "spectator-space"
+      ],
+      "status": "concept"
     }
   ]
 }

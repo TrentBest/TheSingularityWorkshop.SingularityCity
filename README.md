@@ -48,6 +48,10 @@ City does not absorb the simulation of every destination. The Underworks entranc
 
 **Physics owns terrain generation and physical evolution.** City consumes Physics-produced terrain datasets and builds civic geography around them; the current synthetic terrain file is only a labelled presentation fixture. See [Physics terrain and worldbuilding](docs/PHYSICS_TERRAIN_AND_WORLDBUILDING.md).
 
+## City venues and stadiums
+
+The proposed [Singularity Stadium](docs/CITY_VENUES_AND_STADIUMS.md) begins as a City-owned destination contract with explicit spatial provenance and ownership boundaries; it is not yet a built or navigable stadium.
+
 ## Architecture
 
 `Workshop → Singularity Transit → Singularity City → World`
