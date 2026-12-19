@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [scene, district] = await Promise.all([\n  readFile(new URL("../assets/js/street-explorer.mjs", import.meta.url), "utf8"),\n  readFile(new URL("../data/districts/civic-quarter.json", import.meta.url), "utf8").then(JSON.parse)\n]);
+const [scene, district] = await Promise.all([
+  readFile(new URL("../assets/js/street-explorer.mjs", import.meta.url), "utf8"),
+  readFile(new URL("../data/districts/civic-quarter.json", import.meta.url), "utf8").then(JSON.parse)
+]);
 
 test("inhabited Genesis renders a landing craft and founding pad in the first-person world", () => {
   const world = scene.slice(scene.indexOf("function buildWorld("), scene.indexOf("\nfunction upload("));
@@ -13,7 +16,17 @@ test("inhabited Genesis renders a landing craft and founding pad in the first-pe
   assert.match(world, /progress<\.48/);
 });
 
-test("the default Civic Quarter exercises all five inhabited skyline profile families", () => {\n  assert.equal(district.buildings.length, 5);\n  assert.deepEqual(district.buildings.map(building => building.id), [\n    "civic-building-hall", "civic-building-library", "civic-building-clinic",\n    "civic-building-archive", "civic-building-exchange"\n  ]);\n  assert.ok(district.buildings.every(building => building.floors >= 2));\n  assert.match(scene, /profile=buildingIndex%5/);\n});\n\ntest("inhabited Genesis adds upper floors above a stable two-floor podium", () => {
+test("the default Civic Quarter exercises all five inhabited skyline profile families", () => {
+  assert.equal(district.buildings.length, 5);
+  assert.deepEqual(district.buildings.map(building => building.id), [
+    "civic-building-hall", "civic-building-library", "civic-building-clinic",
+    "civic-building-archive", "civic-building-exchange"
+  ]);
+  assert.ok(district.buildings.every(building => building.floors >= 2));
+  assert.match(scene, /profile=buildingIndex%5/);
+});
+
+test("inhabited Genesis adds upper floors above a stable two-floor podium", () => {
   const world = scene.slice(scene.indexOf("function buildWorld("), scene.indexOf("\nfunction upload("));
   assert.match(world, /floorHeight=\.92,baseFloors=Math\.min\(2,b\.floors\)/);
   assert.match(world, /box\(m,buildingX,\.12,buildingZ,w\+\.24,\.24,d\+\.24/);
