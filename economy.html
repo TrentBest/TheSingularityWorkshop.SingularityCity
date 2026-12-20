@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071522">
+  <title>Economy Institutions | Singularity City</title>
+  <style>
+    :root{color-scheme:dark;background:#071522;color:#edf5fa;font:16px/1.55 system-ui,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#19384a,#071522 65%);min-height:100vh}
+    main{width:min(1180px,calc(100% - 32px));margin:auto;padding:24px 0 64px}
+    a{color:#70e2d3;text-decoration:none}a:hover{text-decoration:underline}
+    .eyebrow{color:#70e2d3;font:11px monospace;letter-spacing:.16em;text-transform:uppercase}
+    header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #28465a;padding-bottom:18px}
+    h1{font-size:clamp(36px,7vw,76px);line-height:.98;max-width:850px;margin:22px 0}
+    .intro{color:#adc2cf;max-width:800px;font-size:18px}
+    .notice{margin:28px 0;padding:18px;border:1px solid #846b3a;background:#2b2415;color:#f2dfb4}
+    .notice strong{display:block;margin-bottom:5px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+    article{border:1px solid #28465a;background:linear-gradient(145deg,#102638,#0a1a29);padding:20px;min-height:250px}
+    article h2{font-size:23px;margin:8px 0}article p{color:#adc2cf}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{border:1px solid #36576a;border-radius:99px;padding:3px 9px;color:#9edbd5;font:11px monospace}
+    ul{padding-left:20px;color:#c4d4dc;font-size:13px}
+    .vault{border-color:#8b7542}.vault .pill{border-color:#8b7542;color:#f2d79a}
+    .foot{margin-top:28px;border-top:1px solid #28465a;padding-top:18px;color:#8fa8b6;font-size:13px}
+    @media(max-width:600px){main{width:calc(100% - 20px)}}
+  </style>
+  <script type="module" src="assets/js/economy-institutions.mjs"></script>
+</head>
+<body>
+<main>
+  <header><a href="index.html">← Return to Singularity City</a><span class="eyebrow">CITY REGISTER / ECONOMY DOMAIN</span></header>
+  <p class="eyebrow">A DISTRICT TAKING SHAPE</p>
+  <h1>Economic institutions, discovered.</h1>
+  <p class="intro">The City has discovered six institution offerings owned by the Workshop Economy domain. This register makes those destinations inspectable without pretending their buildings, parcels or streets have already been placed.</p>
+  <section class="notice" aria-label="Spatial status">
+    <strong>Not yet a walkable district.</strong>
+    These are source-backed institutional identities and capabilities—not surveyed locations, building geometry, live accounts or permission to execute economic actions. City placement comes next.
+  </section>
+  <p class="eyebrow" id="source-line">Loading source provenance…</p>
+  <section class="grid" id="institution-grid" aria-live="polite"><p>Loading institution offerings…</p></section>
+  <footer class="foot">City owns place identity, placement, entrances and visitor navigation. Economy owns institution capabilities and economic execution. The host owns authentication, authorization and durable persistence. All values are fictional and non-redeemable.</footer>
+</main>
+</body>
+</html>
