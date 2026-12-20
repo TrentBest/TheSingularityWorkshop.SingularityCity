@@ -20,14 +20,14 @@ The `development` branch is the live preview source. Every push now builds and v
 The Pages artifact carries exact build provenance and CiAi declarations. City keeps site-specific validation and assembly local, then calls CiAi's reusable `deploy-pages.yml` at an immutable revision. See the [Pages experience contract](docs/PAGES_EXPERIENCE.md).
 
 - **Explore the existing preview:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
-- **Explore the new 3D Genesis proof:** [Workshop-native WebGPU city scene](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/genesis-3d.html) — 22 stable City entities, explicit synthetic 3D coordinate semantics, depth-tested Visualize commands and three observer viewpoints.
+- **Explore the planetary-arrival WebGPU preview:** [A living world begins](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/genesis-3d.html) — procedural planet and atmosphere, synthetic visitor craft/re-entry plume, the 22-entity founding district, a deterministic 60-second timeline and six cinematic camera shots.
 - **Next experience direction:** [Cinematic planetary arrival and living settlement](docs/CINEMATIC_PLANETARY_ARRIVAL.md) — continuous orbital approach, atmospheric entry, landing, ship-interior exploration, camera direction and colony time-lapse.
 - [Regional master-plan concept](regional-plan.html) — the first civilization-scale map study, explicitly schematic and not georeferenced.
 - [Regional master plan and history](docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md) — scale ladder, polycentric geography, transit, wildlife harmony, orbital gateway, founding chronology and implementation sequence. The regional page now reads a versioned City-owned concept snapshot (`assets/data/regional-plan.v1.json`) validated by `schemas/regional-plan.schema.json`; its place register, growth sequence and SVG marker/relationship overlay are generated from that data, while remaining explicitly schematic and non-canonical.
 - [Current field notes](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/thinking.html)
 - Proposed handoff to an experience such as [FSM_Dungeon](https://github.com/TrentBest/FSM_Dungeon).
 
-The main City browser experience remains a static, interactive navigation fixture. The separate 3D Genesis page is a deterministic synthetic WebGPU geometry proof using Visualize's pinned browser backend; it is not yet a live Renderer-selected world, persistent simulation, multiplayer runtime or connected dungeon.
+The main City browser experience remains a static, interactive navigation fixture. The separate 3D planetary-arrival page is now a deterministic synthetic WebGPU presentation proof using Visualize's pinned browser backend. It is not yet a Physics-validated flight, Ship Builder vessel, Renderer-selected world, construction-growth simulation, walkable ship interior, persistent multiplayer runtime or connected dungeon.
 
 ## Dwarven visitors and neighboring strongholds
 
