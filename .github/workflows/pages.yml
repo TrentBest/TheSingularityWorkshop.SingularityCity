@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
         with:
           repository: TrentBest/TheSingularityWorkshop.Visualize
-          ref: 8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e
+          ref: 23e9ecf1150153df191b8b125373a27231339acf
           path: _visualize
       - name: Verify Renderer-driven WebGPU lab
         run: |
@@ -44,7 +44,7 @@ jobs:
           test -s _visualize/samples/SoldierField/WebGpuRunner/renderer-policy.json
           git -C _visualize log -1 --format='Visualize WebGPU source: %H %s'
           node --test _visualize/samples/SoldierField/WebGpuRunner/renderer-policy.test.mjs
-          echo "Validated Renderer/FSM observer policy and representation-scaled dust detail from Visualize 8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e."
+          echo "Validated Renderer/FSM observer policy and representation-scaled dust detail from Visualize 23e9ecf1150153df191b8b125373a27231339acf."
           python3 - <<'PY'
           from pathlib import Path
           import re
