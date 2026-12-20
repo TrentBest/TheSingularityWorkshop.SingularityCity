@@ -13,6 +13,9 @@ test("City Genesis WebGPU source preserves City identity and explicit spatial se
  assert.equal(scene.coordinateSpace.unit,"city-unit");
  assert.equal(scene.coordinateSpace.handedness,"right-handed");
  assert.equal(scene.coordinateSpace.upAxis,"+Y");
+ assert.equal(scene.observer.id,"singularity-city.genesis.visitor-camera");
+ assert.equal(scene.observer.initialRevision,0);
+ assert.equal(scene.observer.coordinateSpaceId,scene.coordinateSpace.id);
  assert.match(scene.coordinateSpace.note,/not surveyed metres/);
  assert.equal(scene.visualizeSubmission.schema,"visualize.browser-submission.v1");
  assert.equal(scene.visualizeSubmission.source.sourceId,scene.source.sourceId);
