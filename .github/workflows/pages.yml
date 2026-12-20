@@ -80,6 +80,9 @@ jobs:
           test -s tests/city-notebook-contract.test.mjs
           test -s docs/PERSISTENCE_AND_WORLD_CONTINUITY.md
           test -s schemas/visitor-notebook.schema.json
+          test -s economy.html
+          test -s assets/js/economy-institutions.mjs
+          test -s tests/economy-institution-register.test.mjs
           test -s mall.html
           test -s assets/css/mall.css
           test -s assets/js/mall.mjs
@@ -286,6 +289,7 @@ jobs:
           node --check assets/js/mall.mjs
           node tests/proof-review-contract.test.mjs
           node tests/mall-pavilion.test.mjs
+          node --test tests/economy-institution-register.test.mjs
           node --check assets/js/city-experience.mjs
           node tests/city-experience-channels.test.mjs
           node --test tests/city-visualize-source-pin.test.mjs
