@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const root = new URL("../", import.meta.url);
+const readJson = async path => JSON.parse(await readFile(new URL(path, root), "utf8"));
+const catalog = await readJson("data/economy/institution-offerings.v1.json");
+const schema = await readJson("schemas/economy-institution-discovery.schema.json");
+
+assert.equal(catalog.schema, schema.properties.schema.const);
+assert.equal(catalog.cityId, "singularity-city");
+assert.equal(catalog.integrationStatus, "discovered-unplaced");
+assert.equal(catalog.source.repository, "TrentBest/TheSingularityWorkshop.Economy");
+assert.equal(catalog.source.artifact, "EconomyInstitutionOfferings.CreateWorkshopDistrict");
+assert.match(catalog.source.revision, /^[a-f0-9]{40}$/);
+assert.equal(schema.properties.source.properties.revision.pattern, "^[a-f0-9]{40}$");
+
+const expected = new Map([
+  ["institution.exchange", ["Singularity Exchange", "Exchange", "Specified"]],
+  ["institution.casino", ["Singularity Casino", "Casino", "Experimental"]],
+  ["institution.bank", ["Singularity Bank", "Bank", "Experimental"]],
+  ["institution.market-hall", ["Market Hall", "MarketHall", "Specified"]],
+  ["institution.surps-shop", ["SURPS Shop", "TabletopShop", "Specified"]],
+  ["institution.personal-vault", ["Personal Gold Vaults", "PersonalVault", "Specified"]]
+]);
+assert.equal(catalog.offerings.length, expected.size, "all six Economy offerings must be represented");
+const ids = catalog.offerings.map(item => item.id);
+const placeIds = catalog.offerings.map(item => item.cityPlaceId);
+assert.equal(new Set(ids).size, ids.length, "Economy offering identities must be unique");
+assert.equal(new Set(placeIds).size, placeIds.length, "City place identities must be unique");
+
+for (const offering of catalog.offerings) {
+  const declaration = expected.get(offering.id);
+  assert.ok(declaration, `unexpected Economy offering: ${offering.id}`);
+  assert.deepEqual([offering.name, offering.kind, offering.maturity], declaration);
+  assert.equal(offering.revision, 1);
+  assert.equal(offering.integrationStatus, "discovered-unplaced");
+  assert.ok(offering.capabilities.length > 0);
+  assert.ok(offering.supportedIntents.length > 0);
+  for (const forbidden of ["footprint", "dimensions", "entrance", "coordinates", "geometry", "parcelId", "districtId"]) {
+    assert.ok(!(forbidden in offering), `${offering.id} must not invent City placement field ${forbidden}`);
+  }
+}
+
+const vault = catalog.offerings.find(item => item.id === "institution.personal-vault");
+assert.deepEqual(vault.authorizationRequirements, [
+  "AuthenticatedHostPrincipal",
+  "TrustedProfileIdentity",
+  "HostAuthorization",
+  "DurableHostPersistence"
+]);
+assert.equal(vault.accessPolicy, "deny-until-host-authorized");
+assert.deepEqual(vault.supportedIntents, ["InspectOffering"]);
+assert.ok(catalog.limitations.some(item => item.includes("ProfileId is never an access credential")));
+
+console.log("Validated six source-pinned Economy offerings, distinct City place identities, unplaced spatial status, and fail-closed personal vault prerequisites.");
