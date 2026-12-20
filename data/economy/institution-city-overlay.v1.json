@@ -32,27 +32,33 @@
   "places": {
     "institution.exchange": {
       "cityPlaceId": "singularity-exchange",
-      "integrationStatus": "discovered-unplaced"
+      "integrationStatus": "discovered-unplaced",
+      "cityBuildingId": "building-singularity-exchange"
     },
     "institution.casino": {
       "cityPlaceId": "singularity-casino",
-      "integrationStatus": "discovered-unplaced"
+      "integrationStatus": "discovered-unplaced",
+      "cityBuildingId": "building-singularity-casino"
     },
     "institution.bank": {
       "cityPlaceId": "singularity-bank",
-      "integrationStatus": "discovered-unplaced"
+      "integrationStatus": "discovered-unplaced",
+      "cityBuildingId": "building-singularity-bank"
     },
     "institution.market-hall": {
       "cityPlaceId": "singularity-market-hall",
-      "integrationStatus": "discovered-unplaced"
+      "integrationStatus": "discovered-unplaced",
+      "cityBuildingId": "building-singularity-market-hall"
     },
     "institution.surps-shop": {
       "cityPlaceId": "singularity-surps-shop",
-      "integrationStatus": "discovered-unplaced"
+      "integrationStatus": "discovered-unplaced",
+      "cityBuildingId": "building-singularity-surps-shop"
     },
     "institution.personal-vault": {
       "cityPlaceId": "personal-gold-vault",
-      "integrationStatus": "discovered-unplaced"
+      "integrationStatus": "discovered-unplaced",
+      "cityBuildingId": "building-personal-gold-vault"
     }
   },
   "limitations": [
@@ -61,6 +67,7 @@
     "Economic capability maturity does not establish City building, Renderer, host, or deployment readiness.",
     "No City-owned ledger, currency balance, casino rule, shop catalog, vault custody, or economic execution is introduced.",
     "Personal Gold Vaults remain inaccessible until every declared trusted-host prerequisite is satisfied; a ProfileId is never an access credential.",
-    "All Economy values remain fictional and non-redeemable."
+    "All Economy values remain fictional and non-redeemable.",
+    "City building IDs are reserved semantic instance identities only; they do not assign a parcel, district, footprint, entrance, dimensions, coordinates, or constructed geometry."
   ]
 }
