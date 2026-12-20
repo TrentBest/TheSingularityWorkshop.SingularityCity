@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07121b">
-<title>Singularity City — Genesis 3D</title>
+<title>Singularity City — Planetary Arrival</title>
 <style>
 :root{color-scheme:dark;font:15px/1.5 system-ui,sans-serif;background:#07121b;color:#e7f0f5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#173447,#07121b 70%);min-height:100vh}
@@ -17,25 +17,36 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#02070d
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 button{font:inherit;color:#e7f0f5;background:#123246;border:1px solid #4b7185;padding:9px 15px;cursor:pointer}
 button[aria-pressed=true]{background:#286078;border-color:#9bd6e5}
+.timeline{display:grid;grid-template-columns:auto minmax(120px,1fr) auto;gap:12px;align-items:center;margin-top:16px}
+input[type=range]{width:100%;accent-color:#7bc8dc}
+#time-label{font:12px ui-monospace,monospace;color:#b9d4df;white-space:nowrap}
 #status{margin-top:14px;padding:12px;background:#0b1b28;border-left:2px solid #69b8c7;color:#c8dbe3;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace}
-.note{font-size:12px;color:#819aaa}
-a{color:#9bd6e5}
+.note{font-size:12px;color:#819aaa}a{color:#9bd6e5}
+@media(max-width:600px){.timeline{grid-template-columns:1fr}.timeline button{justify-self:start}}
 </style>
 </head>
 <body>
 <main>
 <div class="kicker">Singularity City · Workshop-native WebGPU · development preview</div>
-<h1>A city begins to occupy space.</h1>
-<p>This is the first City-owned 3D geometry slice, manifested by Visualize's browser WebGPU backend. The scene has stable City entity identities, explicit synthetic coordinate semantics, a depth-tested ground plane, water corridor, streets, green space, sixteen habitat blocks and a civic tower. Change observer viewpoints to inspect the same immutable source revision.</p>
-<section class="panel" aria-label="Singularity City three-dimensional scene">
-<canvas id="city-surface" width="1440" height="810" aria-label="Depth-tested three-dimensional founding district"></canvas>
-<div class="controls" role="group" aria-label="Observer viewpoints">
-<button type="button" data-camera="aerial" aria-pressed="true">Aerial</button>
-<button type="button" data-camera="street" aria-pressed="false">Street approach</button>
-<button type="button" data-camera="north" aria-pressed="false">North overlook</button>
+<h1>Arrival at a living world.</h1>
+<p>A deterministic first planetary-arrival slice: a generated spherical world and atmosphere, a visitor craft descending toward the founding district, a re-entry plume, and the existing City settlement. Change the camera without changing simulation time, or scrub the same arrival forward and backward.</p>
+<section class="panel" aria-label="Singularity City planetary arrival scene">
+<canvas id="city-surface" width="1440" height="810" aria-label="Planet, atmosphere, settlement and visitor craft rendered in three dimensions"></canvas>
+<div class="controls" role="group" aria-label="Cinematic camera shots">
+<button type="button" data-camera="orbital-establishing" aria-pressed="true">Orbital</button>
+<button type="button" data-camera="approach-chase" aria-pressed="false">Approach chase</button>
+<button type="button" data-camera="reentry-profile" aria-pressed="false">Re-entry</button>
+<button type="button" data-camera="landing-ground" aria-pressed="false">Landing ground</button>
+<button type="button" data-camera="colony-overview" aria-pressed="false">Colony overview</button>
+<button type="button" data-camera="craft-close" aria-pressed="false">Craft close-up</button>
+</div>
+<div class="timeline">
+<button id="play" type="button">Play arrival</button>
+<input id="timeline" type="range" min="0" max="60000" step="100" value="0" aria-label="Planetary arrival simulation time">
+<span id="time-label">0.0s / 60s · orbital arrival</span>
 </div>
 <div id="status" role="status" aria-live="polite">Loading City source and initializing Visualize WebGPU…</div>
-<p class="note">Deterministic synthetic scene proof. Coordinates use the City-local <code>city-unit</code> frame, not surveyed metres. The current Visualize browser-submission v1 path renders ordered non-instanced commands; this slice does not yet claim live Renderer observer decisions, Physics collision, population simulation, instancing, retained-image payloads or physical-GPU performance.</p>
+<p class="note">Presentation geometry and trajectory are deterministic synthetic proxies, not Ship Builder vessel geometry or Physics-validated flight. The camera close-up is an exterior proxy; a true walkable ship interior awaits a revisioned Ship Builder projection. Colony buildings are the existing City fixture, not yet a time-lapse construction solver. WebGPU submission proves browser GPU command submission, not physical-device performance.</p>
 </section>
 <p><a href="./index.html">Return to Singularity City</a></p>
 </main>
