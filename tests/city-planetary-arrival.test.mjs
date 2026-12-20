@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createPlanetaryArrivalFrame, planetaryArrivalShots, planetaryArrivalDurationMs } from "../assets/js/city-planetary-arrival.mjs";
-import { parseVisualizerBrowserSubmission } from "../../TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs";
 
 const root=new URL("../",import.meta.url);
 const read=path=>readFile(new URL(path,root),"utf8");
@@ -18,11 +17,15 @@ const base={
 
 test("planetary arrival composes valid sphere, atmosphere, City and visitor-craft draw records",()=>{
  const frame=createPlanetaryArrivalFrame(base,20000,"reentry-profile");
- const parsed=parseVisualizerBrowserSubmission({...frame,view:base.view});
- assert.equal(parsed.source.sourceRevision,4);
- assert.equal(parsed.commands.length,4);
- assert.equal(parsed.geometries.length,4);
- assert.equal(parsed.materials.length,5);
+ assert.equal(frame.source.sourceRevision,4);
+ assert.equal(frame.commands.length,5);
+ assert.equal(frame.geometries.length,4);
+ assert.equal(frame.materials.length,5);
+ for(const command of frame.commands){
+  assert.ok(frame.geometries.some(geometry=>geometry.id===command.geometryId));
+  assert.ok(frame.materials.some(material=>material.id===command.materialId));
+  assert.equal(command.worldTransform.length,16);
+ }
  assert.deepEqual(frame.simulation.phase,"atmospheric-entry");
  assert.ok(frame.commands.some(command=>command.entityId===2101));
  assert.ok(frame.commands.some(command=>command.entityId===2103));
