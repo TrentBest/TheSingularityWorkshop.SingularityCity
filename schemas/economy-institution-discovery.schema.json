@@ -12,13 +12,14 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repository", "artifact", "artifactPath", "revision", "contractPath"],
+      "required": ["repository", "artifact", "artifactPath", "revision", "contractPath", "schemaPath"],
       "properties": {
         "repository": { "const": "TrentBest/TheSingularityWorkshop.Economy" },
-        "artifact": { "const": "EconomyInstitutionOfferings.CreateWorkshopDistrict" },
-        "artifactPath": { "const": "EconomyInstitutionOfferings.cs" },
+        "artifact": { "const": "InstitutionOfferingCatalogExport.Create" },
+        "artifactPath": { "const": "exports/institution-offerings.v1.json" },
         "revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
-        "contractPath": { "const": "docs/API/InstitutionOfferingCatalog.md" }
+        "contractPath": { "const": "docs/API/InstitutionOfferingCatalog.md" },
+        "schemaPath": { "const": "schemas/institution-offerings.v1.schema.json" }
       }
     },
     "ownership": { "type": "object" },
@@ -27,7 +28,7 @@
       "minItems": 6,
       "items": {
         "type": "object",
-        "required": ["id", "name", "kind", "revision", "maturity", "cityPlaceId", "integrationStatus", "capabilities", "supportedIntents"],
+        "required": ["id", "name", "kind", "revision", "maturity", "cityPlaceId", "integrationStatus", "capabilities", "capabilityEvidence", "supportedIntents", "authorizationRequirements", "economyProvenance"],
         "properties": {
           "id": { "type": "string", "pattern": "^institution\\.[a-z0-9.-]+$" },
           "name": { "type": "string", "minLength": 1 },
@@ -37,6 +38,29 @@
           "cityPlaceId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "integrationStatus": { "const": "discovered-unplaced" },
           "capabilities": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "capabilityEvidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["capabilityId", "maturity", "evidence"],
+              "properties": {
+                "capabilityId": { "type": "string", "minLength": 1 },
+                "maturity": { "enum": ["Concept", "Experimental", "Preview", "Stable"] },
+                "evidence": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "economyProvenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sourceRepository", "sourceArtifact", "sourceRevision"],
+            "properties": {
+              "sourceRepository": { "const": "https://github.com/TrentBest/TheSingularityWorkshop.Economy" },
+              "sourceArtifact": { "type": "string", "minLength": 1 },
+              "sourceRevision": { "type": "string", "pattern": "^[a-f0-9]{40}$" }
+            }
+          },
           "supportedIntents": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
           "authorizationRequirements": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
           "accessPolicy": { "const": "deny-until-host-authorized" }
