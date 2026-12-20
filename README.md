@@ -21,6 +21,7 @@ The Pages artifact carries exact build provenance and CiAi declarations. City ke
 
 - **Explore the existing preview:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
 - **Explore the new 3D Genesis proof:** [Workshop-native WebGPU city scene](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/genesis-3d.html) — 22 stable City entities, explicit synthetic 3D coordinate semantics, depth-tested Visualize commands and three observer viewpoints.
+- **Next experience direction:** [Cinematic planetary arrival and living settlement](docs/CINEMATIC_PLANETARY_ARRIVAL.md) — continuous orbital approach, atmospheric entry, landing, ship-interior exploration, camera direction and colony time-lapse.
 - [Regional master-plan concept](regional-plan.html) — the first civilization-scale map study, explicitly schematic and not georeferenced.
 - [Regional master plan and history](docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md) — scale ladder, polycentric geography, transit, wildlife harmony, orbital gateway, founding chronology and implementation sequence. The regional page now reads a versioned City-owned concept snapshot (`assets/data/regional-plan.v1.json`) validated by `schemas/regional-plan.schema.json`; its place register, growth sequence and SVG marker/relationship overlay are generated from that data, while remaining explicitly schematic and non-canonical.
 - [Current field notes](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/thinking.html)
