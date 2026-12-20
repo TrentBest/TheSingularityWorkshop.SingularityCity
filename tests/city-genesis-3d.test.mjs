@@ -47,6 +47,8 @@ test("City Genesis browser host delegates rendering to the pinned Visualize back
  const page=await read("genesis-3d.html");
  assert.match(host,/parseVisualizerBrowserSubmission/);
  assert.match(host,/createVisualizerWebGpuBackend/);
+ assert.match(host,/observerRevision\+\+/);
+ assert.match(host,/scene\.observer\.id/);
  assert.match(host,/browser-submission\.mjs/);
  assert.match(host,/browser-webgpu-backend\.mjs/);
  assert.match(page,/Workshop-native WebGPU/);
