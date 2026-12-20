@@ -68,6 +68,7 @@ The current district fixtures satisfy only the authored source-identity and revi
 |---|---|---|
 | Stable City identities | District/parcel/building/room/place records | Implemented in connected synthetic fixtures |
 | Explicit source lineage | `sourceId`, numeric `sourceRevision`, provenance | Implemented for Civic Quarter and Workshop Campus |
+| Host observer provenance | Stable City observer ID and incrementing view revision | Implemented in the City Genesis host wrapper; not yet a Renderer-issued frame token |
 | Explicit spatial mapping | Validated 2D transforms plus named City-local 3D frame/unit | Implemented for synthetic presentation; not surveyed/geodetic truth |
 | Live world snapshot | Authoritative producer and monotonic runtime revision | Not implemented |
 | Renderer snapshot adapter | Typed geometry/material resources and `RenderSceneSnapshot` | Not implemented |
