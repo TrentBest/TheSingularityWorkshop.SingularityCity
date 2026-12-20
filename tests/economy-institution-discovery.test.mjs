@@ -33,8 +33,10 @@ const expected = new Map([
 assert.equal(catalog.offerings.length, expected.size, "all six Economy offerings must be represented");
 const ids = catalog.offerings.map(item => item.id);
 const placeIds = catalog.offerings.map(item => item.cityPlaceId);
+const buildingIds = catalog.offerings.map(item => item.cityBuildingId);
 assert.equal(new Set(ids).size, ids.length, "Economy offering identities must be unique");
 assert.equal(new Set(placeIds).size, placeIds.length, "City place identities must be unique");
+assert.equal(new Set(buildingIds).size, buildingIds.length, "City building identities must be unique");
 
 for (const offering of catalog.offerings) {
   const declaration = expected.get(offering.id);
@@ -42,6 +44,9 @@ for (const offering of catalog.offerings) {
   assert.deepEqual([offering.name, offering.kind, offering.maturity], declaration);
   assert.equal(offering.revision, 1);
   assert.equal(offering.integrationStatus, "discovered-unplaced");
+  assert.match(offering.cityBuildingId, /^[a-z0-9-]+$/);
+  assert.equal(overlay.places[offering.id].cityBuildingId, offering.cityBuildingId);
+  assert.equal(schema.properties.offerings.items.required.includes("cityBuildingId"), true);
   assert.ok(offering.capabilities.length > 0);
   assert.equal(offering.capabilityEvidence.length, offering.capabilities.length);
   assert.equal(offering.economyProvenance.sourceRepository, provider.provider);
@@ -64,7 +69,7 @@ assert.equal(vault.accessPolicy, "deny-until-host-authorized");
 assert.deepEqual(vault.supportedIntents, ["InspectOffering"]);
 assert.ok(catalog.limitations.some(item => item.includes("ProfileId is never an access credential")));
 
-console.log("Validated six source-pinned Economy offerings, distinct City place identities, unplaced spatial status, and fail-closed personal vault prerequisites.");
+console.log("Validated six source-pinned Economy offerings, distinct City place/building identities, unplaced spatial status, and fail-closed personal vault prerequisites.");
 
 assert.throws(
   () => buildEconomyInstitutionDiscovery({ ...provider, schemaVersion: 2 }, overlay),
@@ -78,4 +83,4 @@ assert.throws(
   /require all trusted-host prerequisites/
 );
 
-console.log("Validated reproducible provider-to-City projection, source provenance, unique unplaced City anchors, and fail-closed vault prerequisites.");
+console.log("Validated reproducible provider-to-City projection, source provenance, unique unplaced City place/building anchors, and fail-closed vault prerequisites.");
