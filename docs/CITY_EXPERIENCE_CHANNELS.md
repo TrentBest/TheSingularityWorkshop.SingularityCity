@@ -74,3 +74,17 @@ The current textual observer is a small browser proof, not yet the complete shar
 5. Add listener position, distance attenuation, occlusion and mute/volume/accessibility controls.
 6. Verify all three presentation modes against the same source revision and entity identities.
 7. Integrate the shared Renderer and Visualize packages through their published contracts rather than copying their implementation into City.
+
+
+## City Genesis 3D WebGPU proof
+
+The separate [3D Genesis preview](../genesis-3d.html) is the first City-owned geometry consumed by Visualize's browser WebGPU backend. It is not the Soldier Field demo and does not route City presentation through SVG or Canvas2D.
+
+The City source wrapper `data/visualization/city-genesis.v1.json` declares:
+- stable semantic City entity IDs and a deterministic source identity/revision;
+- explicit synthetic City-local coordinate frame, unit, handedness and up axis;
+- one shared cube geometry, typed material resources and ordered draw commands for terrain, water, roads, green space, sixteen habitat blocks and a civic landmark.
+
+The host imports Visualize's exact-pinned browser decoder and WebGPU backend. It validates the City source wrapper, passes the nested `visualize.browser-submission.v1` payload through the provider decoder, and submits all commands in one depth-tested pass. The three observer presets change the view/projection while preserving the same source revision and entity identities.
+
+This is the first actual City WebGPU scene slice. It is intentionally narrower than a full living world: the geometry is synthetic, commands are non-instanced, and there is no live Renderer horizon/bucket decision, Physics collision, live world clock, population simulation, retained-image payload resolution or physical-GPU performance claim. Coordinate semantics remain in the City-owned wrapper because the current provider v1 envelope does not yet carry a named coordinate frame/unit or explicit observer ID/revision pair. Those provider-contract gaps are tracked in Visualize #61/#62 and Renderer #29.
