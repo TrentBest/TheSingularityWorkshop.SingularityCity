@@ -77,7 +77,8 @@
         "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
         "sourceArtifact": "BankDepositAccounts.cs",
         "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
-      }
+      },
+      "cityBuildingId": "building-singularity-bank"
     },
     {
       "id": "institution.casino",
@@ -125,7 +126,8 @@
         "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
         "sourceArtifact": "CasinoWagerBook.cs",
         "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
-      }
+      },
+      "cityBuildingId": "building-singularity-casino"
     },
     {
       "id": "institution.exchange",
@@ -159,7 +161,8 @@
         "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
         "sourceArtifact": "docs/PAGES_EXPERIENCE.md",
         "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
-      }
+      },
+      "cityBuildingId": "building-singularity-exchange"
     },
     {
       "id": "institution.market-hall",
@@ -200,7 +203,8 @@
         "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
         "sourceArtifact": "docs/CREATOR_SHOP_CATALOG_CONTRACT.md",
         "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
-      }
+      },
+      "cityBuildingId": "building-singularity-market-hall"
     },
     {
       "id": "institution.personal-vault",
@@ -240,7 +244,8 @@
         "sourceArtifact": "docs/PAGES_EXPERIENCE.md",
         "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
       },
-      "accessPolicy": "deny-until-host-authorized"
+      "accessPolicy": "deny-until-host-authorized",
+      "cityBuildingId": "building-personal-gold-vault"
     },
     {
       "id": "institution.surps-shop",
@@ -281,7 +286,8 @@
         "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
         "sourceArtifact": "docs/PAGES_EXPERIENCE.md",
         "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
-      }
+      },
+      "cityBuildingId": "building-singularity-surps-shop"
     }
   ],
   "limitations": [
