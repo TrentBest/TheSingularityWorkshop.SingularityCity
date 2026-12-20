@@ -1,0 +1,101 @@
+{
+  "schema": "singularity-city.economy-institution-discovery.v1",
+  "cityId": "singularity-city",
+  "integrationStatus": "discovered-unplaced",
+  "source": {
+    "repository": "TrentBest/TheSingularityWorkshop.Economy",
+    "artifact": "EconomyInstitutionOfferings.CreateWorkshopDistrict",
+    "artifactPath": "EconomyInstitutionOfferings.cs",
+    "revision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900",
+    "contractPath": "docs/API/InstitutionOfferingCatalog.md"
+  },
+  "ownership": {
+    "city": ["place identity", "district and parcel placement", "building instances", "footprints", "entrances", "circulation", "visitor navigation"],
+    "economy": ["institution offering identity", "economic capabilities", "maturity", "supported economic interaction intents", "ledger and receipts"],
+    "host": ["authentication", "authorization", "session lifecycle", "durable persistence"],
+    "renderer": ["spatial representation and manifestation"]
+  },
+  "offerings": [
+    {
+      "id": "institution.exchange",
+      "name": "Singularity Exchange",
+      "kind": "Exchange",
+      "revision": 1,
+      "maturity": "Specified",
+      "cityPlaceId": "singularity-exchange",
+      "integrationStatus": "discovered-unplaced",
+      "capabilities": ["ledger.simulation", "market.exchange"],
+      "supportedIntents": ["InspectOffering"]
+    },
+    {
+      "id": "institution.casino",
+      "name": "Singularity Casino",
+      "kind": "Casino",
+      "revision": 1,
+      "maturity": "Experimental",
+      "cityPlaceId": "singularity-casino",
+      "integrationStatus": "discovered-unplaced",
+      "capabilities": ["ledger.simulation", "casino.cashier", "casino.blackjack", "casino.slot-rules"],
+      "supportedIntents": ["InspectOffering", "PlayWithoutWager", "PlaceSimulatedWager"]
+    },
+    {
+      "id": "institution.bank",
+      "name": "Singularity Bank",
+      "kind": "Bank",
+      "revision": 1,
+      "maturity": "Experimental",
+      "cityPlaceId": "singularity-bank",
+      "integrationStatus": "discovered-unplaced",
+      "capabilities": ["ledger.simulation", "bank.deposit-metadata", "bank.fixed-term-loans"],
+      "supportedIntents": ["InspectOffering", "InspectAccountMetadata"]
+    },
+    {
+      "id": "institution.market-hall",
+      "name": "Market Hall",
+      "kind": "MarketHall",
+      "revision": 1,
+      "maturity": "Specified",
+      "cityPlaceId": "singularity-market-hall",
+      "integrationStatus": "discovered-unplaced",
+      "capabilities": ["ledger.simulation", "commerce.shop-catalog", "commerce.simulated-purchases"],
+      "supportedIntents": ["InspectOffering", "BrowseCatalog"]
+    },
+    {
+      "id": "institution.surps-shop",
+      "name": "SURPS Shop",
+      "kind": "TabletopShop",
+      "revision": 1,
+      "maturity": "Specified",
+      "cityPlaceId": "singularity-surps-shop",
+      "integrationStatus": "discovered-unplaced",
+      "capabilities": ["commerce.shop-catalog", "commerce.simulated-purchases", "surps.book-semantics"],
+      "supportedIntents": ["InspectOffering", "BrowseCatalog"]
+    },
+    {
+      "id": "institution.personal-vault",
+      "name": "Personal Gold Vaults",
+      "kind": "PersonalVault",
+      "revision": 1,
+      "maturity": "Specified",
+      "cityPlaceId": "personal-gold-vault",
+      "integrationStatus": "discovered-unplaced",
+      "capabilities": ["ledger.simulation", "vault.personal-custody"],
+      "supportedIntents": ["InspectOffering"],
+      "authorizationRequirements": [
+        "AuthenticatedHostPrincipal",
+        "TrustedProfileIdentity",
+        "HostAuthorization",
+        "DurableHostPersistence"
+      ],
+      "accessPolicy": "deny-until-host-authorized"
+    }
+  ],
+  "limitations": [
+    "This is a City-side discovery snapshot of Economy's source-backed offerings, not a live runtime adapter.",
+    "City place IDs are reserved semantic anchors; no district, parcel, footprint, entrance, dimensions, schedule, or building geometry is assigned yet.",
+    "Economic capability maturity does not establish City building, Renderer, host, or deployment readiness.",
+    "No City-owned ledger, currency balance, casino rule, shop catalog, vault custody, or economic execution is introduced.",
+    "Personal Gold Vaults remain inaccessible until every declared trusted-host prerequisite is satisfied; a ProfileId is never an access credential.",
+    "All Economy values remain fictional and non-redeemable."
+  ]
+}
