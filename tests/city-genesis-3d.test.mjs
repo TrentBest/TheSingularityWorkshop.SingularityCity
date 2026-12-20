@@ -46,7 +46,7 @@ test("City Genesis browser host delegates rendering to the pinned Visualize back
  assert.match(host,/createVisualizerWebGpuBackend/);
  assert.match(host,/browser-submission\.mjs/);
  assert.match(host,/browser-webgpu-backend\.mjs/);
- assert.match(host,/visualize\.browser-submission\.v1/);
+ assert.match(page,/Workshop-native WebGPU/);
  assert.match(page,/<canvas id="city-surface"/);
  assert.doesNotMatch(host,/three\.js|three\/|WebGLRenderingContext/i);
 });
