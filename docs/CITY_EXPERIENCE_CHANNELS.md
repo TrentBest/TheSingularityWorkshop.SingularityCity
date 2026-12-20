@@ -67,13 +67,13 @@ The current textual observer is a small browser proof, not yet the complete shar
 
 ## Next vertical slice
 
-1. Replace illustrative massing with richer district-owned building and street geometry, then add camera viewpoints (street, window and aerial) without inventing missing source data.
-2. Replace DOM-derived text with a versioned observer input contract over stable City entity IDs.
-3. Add a small event stream for a single district (for example, transit arrival, pedestrian activity and water flow), with explicit synthetic provenance.
-4. Map those events to independently testable audio cues and a spatial mix.
-5. Add listener position, distance attenuation, occlusion and mute/volume/accessibility controls.
-6. Verify all three presentation modes against the same source revision and entity identities.
-7. Integrate the shared Renderer and Visualize packages through their published contracts rather than copying their implementation into City.
+1. Replace the current shared-cube proxy with richer source-backed building, street, terrain and hydrology geometry from City-owned records; preserve synthetic provenance wherever authoritative records do not exist.
+2. Promote the City host's observer ID/revision and named coordinate frame/unit through the shared Renderer/Visualize frame contract; Renderer owns observer-relative representation and refresh/reuse decisions.
+3. Feed the same immutable City source revision through Renderer and prove that moving between street, window and aerial viewpoints changes the selected representation/workload while stable entity/resource identities remain intact.
+4. Add a City-specific Chromium/SwiftShader browser pixel/depth-order smoke test for the full multi-command scene, rather than relying only on Visualize's provider fixture pixel evidence.
+5. Connect Physics-owned terrain/collision and authoritative environmental outcomes only through their published contracts; City must not invent physical truth.
+6. Add a small event stream for one district (transit arrival, pedestrian activity and water flow), with explicit synthetic provenance, then map those events to independently testable audio cues.
+7. Add listener position, distance attenuation, occlusion and mute/volume/accessibility controls; verify visual, textual and audio observers against the same source revision.
 
 
 ## City Genesis 3D WebGPU proof
