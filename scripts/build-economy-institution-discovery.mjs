@@ -67,7 +67,7 @@ export function buildEconomyInstitutionDiscovery(provider, overlay) {
     "City place overlay must map every provider offering exactly once.");
 
   const offerings = provider.offerings.map(item => {
-    requireValue(typeof item.id === "string" && /^institution\\.[a-z0-9.-]+$/.test(item.id), "Invalid Economy offering ID.");
+    requireValue(typeof item.id === "string" && /^institution\.[a-z0-9.-]+$/.test(item.id), "Invalid Economy offering ID.");
     requireValue(Number.isInteger(item.revision) && item.revision > 0, `Invalid offering revision: ${item.id}`);
     requireValue(typeof item.name === "string" && item.name.trim().length > 0, `Missing offering name: ${item.id}`);
     requireValue(Object.hasOwn(kinds, item.kind), `Unknown offering kind: ${item.kind}`);
@@ -153,8 +153,8 @@ async function main() {
   const overlay = JSON.parse(await readFile(new URL("../data/economy/institution-city-overlay.v1.json", import.meta.url), "utf8"));
   const discovery = buildEconomyInstitutionDiscovery(provider, overlay);
   await writeFile(new URL("../data/economy/institution-offerings.v1.json", import.meta.url),
-    JSON.stringify(discovery, null, 2) + "\\n", "utf8");
-  process.stdout.write(`Generated ${discovery.offerings.length} City institution projections from Economy commit ${provider.providerRevision}.\\n`);
+    JSON.stringify(discovery, null, 2) + "\n", "utf8");
+  process.stdout.write(`Generated ${discovery.offerings.length} City institution projections from Economy commit ${provider.providerRevision}.\n`);
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
