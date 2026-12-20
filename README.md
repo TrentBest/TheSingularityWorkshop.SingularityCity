@@ -20,12 +20,13 @@ The `development` branch is the live preview source. Every push now builds and v
 The Pages artifact carries exact build provenance and CiAi declarations. City keeps site-specific validation and assembly local, then calls CiAi's reusable `deploy-pages.yml` at an immutable revision. See the [Pages experience contract](docs/PAGES_EXPERIENCE.md).
 
 - **Explore the existing preview:** [Singularity City](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/)
+- **Explore the new 3D Genesis proof:** [Workshop-native WebGPU city scene](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/genesis-3d.html) — 22 stable City entities, explicit synthetic 3D coordinate semantics, depth-tested Visualize commands and three observer viewpoints.
 - [Regional master-plan concept](regional-plan.html) — the first civilization-scale map study, explicitly schematic and not georeferenced.
 - [Regional master plan and history](docs/SINGULARITY_CITY_REGIONAL_MASTER_PLAN.md) — scale ladder, polycentric geography, transit, wildlife harmony, orbital gateway, founding chronology and implementation sequence. The regional page now reads a versioned City-owned concept snapshot (`assets/data/regional-plan.v1.json`) validated by `schemas/regional-plan.schema.json`; its place register, growth sequence and SVG marker/relationship overlay are generated from that data, while remaining explicitly schematic and non-canonical.
 - [Current field notes](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/thinking.html)
 - Proposed handoff to an experience such as [FSM_Dungeon](https://github.com/TrentBest/FSM_Dungeon).
 
-The browser proof is a static, interactive navigation fixture. It does not claim live persistence, multiplayer, authoritative simulation or a connected dungeon runtime.
+The main City browser experience remains a static, interactive navigation fixture. The separate 3D Genesis page is a deterministic synthetic WebGPU geometry proof using Visualize's pinned browser backend; it is not yet a live Renderer-selected world, persistent simulation, multiplayer runtime or connected dungeon.
 
 ## Dwarven visitors and neighboring strongholds
 
