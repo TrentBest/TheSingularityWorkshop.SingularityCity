@@ -1,0 +1,66 @@
+{
+  "schema": "singularity-city.economy-institution-overlay.v1",
+  "cityId": "singularity-city",
+  "integrationStatus": "discovered-unplaced",
+  "ownership": {
+    "city": [
+      "place identity",
+      "district and parcel placement",
+      "building instances",
+      "footprints",
+      "entrances",
+      "circulation",
+      "visitor navigation"
+    ],
+    "economy": [
+      "institution offering identity",
+      "economic capabilities",
+      "maturity",
+      "supported economic interaction intents",
+      "ledger and receipts"
+    ],
+    "host": [
+      "authentication",
+      "authorization",
+      "session lifecycle",
+      "durable persistence"
+    ],
+    "renderer": [
+      "spatial representation and manifestation"
+    ]
+  },
+  "places": {
+    "institution.exchange": {
+      "cityPlaceId": "singularity-exchange",
+      "integrationStatus": "discovered-unplaced"
+    },
+    "institution.casino": {
+      "cityPlaceId": "singularity-casino",
+      "integrationStatus": "discovered-unplaced"
+    },
+    "institution.bank": {
+      "cityPlaceId": "singularity-bank",
+      "integrationStatus": "discovered-unplaced"
+    },
+    "institution.market-hall": {
+      "cityPlaceId": "singularity-market-hall",
+      "integrationStatus": "discovered-unplaced"
+    },
+    "institution.surps-shop": {
+      "cityPlaceId": "singularity-surps-shop",
+      "integrationStatus": "discovered-unplaced"
+    },
+    "institution.personal-vault": {
+      "cityPlaceId": "personal-gold-vault",
+      "integrationStatus": "discovered-unplaced"
+    }
+  },
+  "limitations": [
+    "This is a City-side discovery projection generated from Economy's versioned provider export, not a live runtime adapter.",
+    "City place IDs are reserved semantic anchors; no district, parcel, footprint, entrance, dimensions, schedule, or building geometry is assigned yet.",
+    "Economic capability maturity does not establish City building, Renderer, host, or deployment readiness.",
+    "No City-owned ledger, currency balance, casino rule, shop catalog, vault custody, or economic execution is introduced.",
+    "Personal Gold Vaults remain inaccessible until every declared trusted-host prerequisite is satisfied; a ProfileId is never an access credential.",
+    "All Economy values remain fictional and non-redeemable."
+  ]
+}
