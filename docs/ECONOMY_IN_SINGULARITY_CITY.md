@@ -108,3 +108,14 @@ For creator commerce, the host can consume the optional ShopConnectors companion
 - [Economy #16: deterministic Digiten work-to-commerce loop](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/16) is the cross-domain economic behavior target; City has posted its fixture mapping and requested API review there.
 - [Economy #24: provider-neutral shop connector boundary](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/24) tracks canonical shop/item import, provenance and provider capability boundaries.
 - [City #2: execute the first Economy-backed City market-day vertical slice](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/issues/2) tracks the host-side integration and its acceptance criteria.
+
+## Versioned institution discovery import
+
+The institution register is now generated from two separate inputs:
+
+- `data/economy/provider-institution-offerings.v1.json` — pinned Economy v1 provider snapshot, including canonical offering IDs, capability evidence, supported intents, authorization requirements, and per-offering source provenance.
+- `data/economy/institution-city-overlay.v1.json` — City-owned place IDs, placement status, ownership declarations, and City limitations.
+
+Run `node scripts/build-economy-institution-discovery.mjs` to regenerate `data/economy/institution-offerings.v1.json`. The generator rejects unsupported provider schema versions, unknown enum tokens, duplicate identities, incomplete City overlays, malformed provenance, and Personal Gold Vault declarations missing any trusted-host prerequisite. CI regenerates the file and requires a clean diff; tests compare the generated projection with the committed fixture.
+
+City's projection retains Economy provenance and capability evidence while adding only City-owned place identity and placement status. The provider snapshot's `providerRevision` is distinct from each offering's historical `sourceRevision`. The current City overlay deliberately keeps all six places `discovered-unplaced`; no geometry, parcel, entrance, or live runtime execution is implied.
