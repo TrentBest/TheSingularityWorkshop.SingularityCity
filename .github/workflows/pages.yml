@@ -150,7 +150,14 @@ jobs:
           test -s tests/vehicle-construction-capabilities.test.mjs
           test -s data/economy/civic-quarter-market.json
           test -s data/economy/institution-offerings.v1.json
+          test -s data/economy/provider-institution-offerings.v1.json
+          test -s data/economy/institution-city-overlay.v1.json
           test -s schemas/economy-institution-discovery.schema.json
+          test -s schemas/economy-institution-provider.v1.schema.json
+          test -s scripts/build-economy-institution-discovery.mjs
+          node --check scripts/build-economy-institution-discovery.mjs
+          node scripts/build-economy-institution-discovery.mjs
+          git diff --exit-code -- data/economy/institution-offerings.v1.json
           test -s tests/economy-institution-discovery.test.mjs
           test -s tests/economy-scenario.test.mjs
           test -s docs/ECONOMY_IN_SINGULARITY_CITY.md
