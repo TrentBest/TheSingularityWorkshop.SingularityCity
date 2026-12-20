@@ -1029,5 +1029,12 @@
     ],
     "instances": [],
     "imageCompositions": []
+  },
+  "observer": {
+    "id": "singularity-city.genesis.visitor-camera",
+    "initialRevision": 0,
+    "owner": "City browser host",
+    "coordinateSpaceId": "singularity-city.genesis.local",
+    "note": "Host-owned observer identity/revision; Visualize browser-submission v1 does not yet serialize this pair."
   }
 }
