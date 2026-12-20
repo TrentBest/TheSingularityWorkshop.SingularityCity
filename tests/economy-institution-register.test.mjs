@@ -12,7 +12,7 @@ assert.ok(page.includes('id="institution-grid"'));
 assert.ok(page.includes('assets/js/economy-institutions.mjs'));
 assert.ok(page.includes("Not yet a walkable district"));
 assert.ok(index.includes('href="economy.html"'));
-assert.ok(moduleSource.includes('data-economy'));
+assert.ok(moduleSource.includes('dataset.offeringId'));
 assert.ok(moduleSource.includes("catalog.offerings.map(renderOffering)"));
 assert.ok(moduleSource.includes("deny-until-host-authorized"));
 assert.ok(moduleSource.includes("authorizationRequirements"));
