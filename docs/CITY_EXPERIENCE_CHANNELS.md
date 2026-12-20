@@ -81,6 +81,7 @@ The current textual observer is a small browser proof, not yet the complete shar
 The separate [3D Genesis preview](../genesis-3d.html) is the first City-owned geometry consumed by Visualize's browser WebGPU backend. It is not the Soldier Field demo and does not route City presentation through SVG or Canvas2D.
 
 The City source wrapper `data/visualization/city-genesis.v1.json` declares:
+- a host-owned observer identity and monotonically incremented observer revision for the three camera presets (retained in the City wrapper until the provider envelope supports the pair);
 - stable semantic City entity IDs and a deterministic source identity/revision;
 - explicit synthetic City-local coordinate frame, unit, handedness and up axis;
 - one shared cube geometry, typed material resources and ordered draw commands for terrain, water, roads, green space, sixteen habitat blocks and a civic landmark.
