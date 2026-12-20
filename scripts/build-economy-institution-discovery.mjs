@@ -91,6 +91,8 @@ export function buildEconomyInstitutionDiscovery(provider, overlay) {
     const place = overlay.places[item.id];
     requireValue(typeof place?.cityPlaceId === "string" && /^[a-z0-9-]+$/.test(place.cityPlaceId),
       `Missing City place identity: ${item.id}`);
+    requireValue(typeof place.cityBuildingId === "string" && /^[a-z0-9-]+$/.test(place.cityBuildingId),
+      `Missing City building identity: ${item.id}`);
     requireValue(place.integrationStatus === "discovered-unplaced",
       `City placement status must remain discovered-unplaced: ${item.id}`);
 
@@ -107,6 +109,7 @@ export function buildEconomyInstitutionDiscovery(provider, overlay) {
       revision: item.revision,
       maturity: offeringMaturities[item.maturity],
       cityPlaceId: place.cityPlaceId,
+      cityBuildingId: place.cityBuildingId,
       integrationStatus: place.integrationStatus,
       capabilities: item.capabilities.map(capability => capability.capabilityId),
       capabilityEvidence: item.capabilities.map(capability => ({
@@ -128,6 +131,8 @@ export function buildEconomyInstitutionDiscovery(provider, overlay) {
 
   const placeIds = offerings.map(item => item.cityPlaceId);
   requireValue(new Set(placeIds).size === placeIds.length, "City place identities must be unique.");
+  const buildingIds = offerings.map(item => item.cityBuildingId);
+  requireValue(new Set(buildingIds).size === buildingIds.length, "City building identities must be unique.");
 
   return {
     schema: "singularity-city.economy-institution-discovery.v1",
