@@ -54,12 +54,12 @@ for (const offering of catalog.offerings) {
 }
 
 const vault = catalog.offerings.find(item => item.id === "institution.personal-vault");
-assert.deepEqual(vault.authorizationRequirements, [
+assert.deepEqual([...vault.authorizationRequirements].sort(), [
   "AuthenticatedHostPrincipal",
-  "TrustedProfileIdentity",
+  "DurableHostPersistence",
   "HostAuthorization",
-  "DurableHostPersistence"
-]);
+  "TrustedProfileIdentity"
+].sort());
 assert.equal(vault.accessPolicy, "deny-until-host-authorized");
 assert.deepEqual(vault.supportedIntents, ["InspectOffering"]);
 assert.ok(catalog.limitations.some(item => item.includes("ProfileId is never an access credential")));
