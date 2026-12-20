@@ -38,6 +38,9 @@ jobs:
       - name: Verify Renderer-driven WebGPU lab
         run: |
           test -s _visualize/samples/SoldierField/WebGpuRunner/index.html
+          test -s _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs
+          test -s _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs
+          node --test _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.test.mjs _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.test.mjs
           test -s _visualize/samples/SoldierField/WebGpuRunner/renderer-policy.json
           git -C _visualize log -1 --format='Visualize WebGPU source: %H %s'
           node --test _visualize/samples/SoldierField/WebGpuRunner/renderer-policy.test.mjs
@@ -56,6 +59,7 @@ jobs:
       - name: Validate static experience
         run: |
           test -s index.html
+          test -s genesis-3d.html
           test -s street.html
           test -s isometric.html
           test -s assets/js/isometric-city.mjs
@@ -239,6 +243,9 @@ jobs:
           node --check assets/js/city-genesis.mjs
           test -s tests/genesis-arrival.test.mjs
           test -s tests/city-genesis-civilization-scale.test.mjs
+          test -s data/visualization/city-genesis.v1.json
+          test -s assets/js/city-genesis-3d.mjs
+          test -s tests/city-genesis-3d.test.mjs
           test -s schemas/city-systems.schema.json
           test -s schemas/city-blueprint.schema.json
           test -s schemas/source-observation.schema.json
@@ -309,18 +316,23 @@ jobs:
           node tests/genesis-arrival.test.mjs
           node --test tests/regional-plan-contract.test.mjs
           node --test tests/city-genesis-civilization-scale.test.mjs
+          node --check assets/js/city-genesis-3d.mjs
+          node --test tests/city-genesis-3d.test.mjs
       - name: Assemble the public City experience
         run: |
           set -euxo pipefail
           mkdir -p _site
-          cp index.html street.html isometric.html mall.html thinking.html maps.html atlas.html district.html building.html concept.html sourcebooks.html sourcebook.html regional-plan.html _site/
+          cp index.html genesis-3d.html street.html isometric.html mall.html thinking.html maps.html atlas.html district.html building.html concept.html sourcebooks.html sourcebook.html regional-plan.html _site/
           cp -R assets data docs schemas _site/
           mkdir -p _site/visualization-lab
           cp -R _visualize/samples/SoldierField/WebGpuRunner/. _site/visualization-lab/
+          cp _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs _site/visualization-lab/
+          cp _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs _site/visualization-lab/
           git -C _visualize rev-parse HEAD > _site/visualization-lab/source-revision.txt
           if [ -f AgentOnboarding.md ]; then cp AgentOnboarding.md _site/; fi
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/genesis-3d.html
           test -s _site/street.html
           test -s _site/isometric.html
           test -s _site/assets/js/isometric-city.mjs
@@ -360,6 +372,8 @@ jobs:
           test -s _site/docs/MAP_COMPOSITION_AND_NESTED_MAPS.md
           test -s _site/docs/MALL_MANAGEMENT_AND_TENANT_DESIGN.md
           test -s _site/visualization-lab/index.html
+          test -s _site/visualization-lab/browser-submission.mjs
+          test -s _site/visualization-lab/browser-webgpu-backend.mjs
           test -s _site/visualization-lab/renderer-policy.json
           test -s _site/visualization-lab/soldier-geometry.js
           test -s _site/visualization-lab/soldier-cut-sheet.mjs
