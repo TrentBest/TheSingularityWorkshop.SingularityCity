@@ -146,6 +146,9 @@ jobs:
           test -s data/construction/capability-profiles.json
           test -s tests/vehicle-construction-capabilities.test.mjs
           test -s data/economy/civic-quarter-market.json
+          test -s data/economy/institution-offerings.v1.json
+          test -s schemas/economy-institution-discovery.schema.json
+          test -s tests/economy-institution-discovery.test.mjs
           test -s tests/economy-scenario.test.mjs
           test -s docs/ECONOMY_IN_SINGULARITY_CITY.md
           test -s docs/GREENHOLLOW_CIVIC_STRESS_TEST.md
@@ -297,6 +300,7 @@ jobs:
           node tests/map-tile-catalog.test.mjs
           node tests/map-composition.test.mjs
           node tests/economy-scenario.test.mjs
+          node --test tests/economy-institution-discovery.test.mjs
           node tests/vehicle-construction-capabilities.test.mjs
           node tests/underworld-sourcebooks.test.mjs
           node tests/civic-governance-sourcebooks.test.mjs
