@@ -4,7 +4,7 @@ import { createVisualizerWebGpuBackend } from "../../visualization-lab/browser-w
 const canvas=document.querySelector("#city-surface");
 const status=document.querySelector("#status");
 const buttons=[...document.querySelectorAll("[data-camera]")];
-let device=null,context=null,backend=null,scene=null,baseSubmission=null,disposed=false;
+let device=null,context=null,backend=null,scene=null,baseSubmission=null,disposed=false,observerRevision=0;
 
 function normalize(v){const n=Math.hypot(...v);if(!Number.isFinite(n)||n===0)throw new Error("Invalid camera basis.");return v.map(x=>x/n);}
 function subtract(a,b){return a.map((x,i)=>x-b[i]);}
@@ -44,6 +44,7 @@ async function initialize(){
 function render(name){
  if(!backend||!baseSubmission)return;
  const camera=cameras[name]??cameras.aerial;
+ observerRevision++;
  resize();
  const aspect=canvas.width/canvas.height;
  const submission=parseVisualizerBrowserSubmission({
@@ -57,7 +58,7 @@ function render(name){
   "Coordinate space: "+scene.coordinateSpace.id+" ("+scene.coordinateSpace.unit+", "+scene.coordinateSpace.handedness+", up "+scene.coordinateSpace.upAxis+")\n"+
   "Stable City entities: "+scene.entities.length+"\n"+
   "Depth-tested ordered draws: "+result.drawCalls+" · indices: "+result.indexCount+"\n"+
-  "Observer: "+name+" · GPU geometry uploads: "+result.geometryUploadCount+"\n"+
+  "Observer: "+scene.observer.id+" @ "+observerRevision+" · view: "+name+" · GPU geometry uploads: "+result.geometryUploadCount+"\n"+
   "Visualize backend: "+result.draws.length+" entity/part records preserved.";
 }
 async function start(){
