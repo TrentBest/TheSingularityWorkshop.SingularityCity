@@ -31,6 +31,6 @@ test("the isometric view resolves district catalog models and preserves shared i
 test("Pages artifact includes the isometric entrance and its runtime module", () => {
   assert.match(workflow, /test -s isometric\.html/);
   assert.match(workflow, /test -s _site\/isometric\.html/);
-  assert.match(workflow, /cp index\.html street\.html isometric\.html/);
+  assert.match(workflow, /cp index\.html genesis-3d\.html street\.html isometric\.html/);
   assert.match(workflow, /node tests\/isometric-city\.test\.mjs/);
 });
