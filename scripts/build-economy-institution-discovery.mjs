@@ -109,7 +109,6 @@ export function buildEconomyInstitutionDiscovery(provider, overlay) {
       revision: item.revision,
       maturity: offeringMaturities[item.maturity],
       cityPlaceId: place.cityPlaceId,
-      cityBuildingId: place.cityBuildingId,
       integrationStatus: place.integrationStatus,
       capabilities: item.capabilities.map(capability => capability.capabilityId),
       capabilityEvidence: item.capabilities.map(capability => ({
@@ -126,6 +125,7 @@ export function buildEconomyInstitutionDiscovery(provider, overlay) {
       }
     };
     if (item.kind === "personalVault") result.accessPolicy = "deny-until-host-authorized";
+    result.cityBuildingId = place.cityBuildingId;
     return result;
   });
 
