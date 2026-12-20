@@ -1,6 +1,6 @@
 # Cinematic planetary arrival and living settlement
 
-**Status:** City-owned experience specification and first integration gate  
+**Status:** first deterministic WebGPU planetary-arrival slice implemented; deeper domain integrations remain open  
 **Source branch:** `development`  
 **Rendering direction:** Workshop Renderer + Visualize; no SVG/Canvas2D/Three.js scene path
 
@@ -17,6 +17,14 @@ The visitor sees:
 5. An optional transition into the vessel interior, with camera/observer movement through supported spaces.
 6. A time-lapse of the same settlement: landing infrastructure, scaffolding, construction equipment, habitats, roads and civic buildings appearing in stages.
 7. Persistent traffic: later arrivals, departures, surface vehicles and other settlement activity.
+
+## First running slice (City `development`)
+
+The current `genesis-3d.html` page now composes a procedural spherical planet, translucent atmosphere shell, the existing 22-entity City settlement, a synthetic visitor-craft mesh and a deterministic re-entry plume through the pinned Visualize browser WebGPU backend. A 60-second simulation timeline can be played or scrubbed, and six named camera shots can change independently of simulation time. The City host increments its observer revision on each rendered shot/time update.
+
+This is a presentation proof, not a completed planetary simulation. The craft mesh/trajectory and atmospheric effect are authored synthetic proxies; no flight dynamics, thermal state, collision, terrain conformity, or ship engineering properties are asserted. The existing settlement is shifted onto the synthetic planet's visible upper hemisphere but does not yet grow through construction stages. The close-up is still an exterior view, not a walkable ship interior. The scene is not yet driven by Renderer horizon decisions or a Ship Builder design projection.
+
+The slice is covered by `tests/city-planetary-arrival.test.mjs` and the City Pages workflow now runs that test. Open the [planetary arrival WebGPU preview](https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/genesis-3d.html).
 
 ## Non-negotiable continuity
 
@@ -88,7 +96,7 @@ Keep the initial scope intentionally small:
 - one later ship arrival/departure;
 - stable IDs and deterministic timeline replay.
 
-The current 22-entity Genesis WebGPU scene remains a useful starting base, but its shared-cube proxy geometry is not the final visual quality bar. Replace it progressively with source-backed/procedural geometry for planet, atmosphere, terrain, vessel, landing site, scaffolding and buildings.
+The current 22-entity Genesis settlement remains the starting district. The first planet/atmosphere/craft meshes are procedural, but the settlement still uses shared-cube proxy geometry. Replace it progressively with source-backed/procedural terrain, vessel, landing site, scaffolding and building geometry.
 
 ## Evidence gates
 
