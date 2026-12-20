@@ -245,7 +245,9 @@ jobs:
           test -s tests/city-genesis-civilization-scale.test.mjs
           test -s data/visualization/city-genesis.v1.json
           test -s assets/js/city-genesis-3d.mjs
+          test -s assets/js/city-planetary-arrival.mjs
           test -s tests/city-genesis-3d.test.mjs
+          test -s tests/city-planetary-arrival.test.mjs
           test -s schemas/city-systems.schema.json
           test -s schemas/city-blueprint.schema.json
           test -s schemas/source-observation.schema.json
@@ -317,7 +319,8 @@ jobs:
           node --test tests/regional-plan-contract.test.mjs
           node --test tests/city-genesis-civilization-scale.test.mjs
           node --check assets/js/city-genesis-3d.mjs
-          node --test tests/city-genesis-3d.test.mjs
+          node --check assets/js/city-planetary-arrival.mjs
+          node --test tests/city-genesis-3d.test.mjs tests/city-planetary-arrival.test.mjs
       - name: Assemble the public City experience
         run: |
           set -euxo pipefail
